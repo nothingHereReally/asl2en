@@ -85,6 +85,35 @@ before
     dataset/hybrid_ds_asl_38/videos/05736.mp4    p10 test
 
 chair
+    dataset/hybrid_ds_asl_38/videos/09850.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/09851.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/09856.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/65328.mp4     p4
+    dataset/hybrid_ds_asl_38/videos/67483.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/68019.mp4     p6
+    dataset/hybrid_ds_asl_38/videos/68580.mp4     p7
+    dataset/hybrid_ds_asl_38/videos/70230.mp4     p8
+    dataset/hybrid_ds_asl_38/videos/70263.mp4     p8
+    dataset/hybrid_ds_asl_38/videos/09857.mp4     p9
+    dataset/hybrid_ds_asl_38/videos/09858.mp4     p9
+    dataset/hybrid_ds_asl_38/videos/09859.mp4     p9
+    dataset/hybrid_ds_asl_38/videos/09860.mp4     p9
+    dataset/hybrid_ds_asl_38/videos/09861.mp4     p9
+    dataset/hybrid_ds_asl_38/videos/09862.mp4     p9
+    dataset/hybrid_ds_asl_38/videos/09863.mp4     p9
+    dataset/hybrid_ds_asl_38/videos/09865.mp4     p9
+    dataset/hybrid_ds_asl_38/videos/09866.mp4     p9
+    dataset/hybrid_ds_asl_38/videos/09867.mp4     p9
+
+    dataset/hybrid_ds_asl_38/videos/09854.mp4    p10
+    dataset/hybrid_ds_asl_38/videos/09849.mp4    p11
+
+    dataset/hybrid_ds_asl_38/videos/09848.mp4    p12
+    dataset/hybrid_ds_asl_38/videos/09855.mp4    p13
+    dataset/hybrid_ds_asl_38/videos/09847.mp4    p14
+    dataset/hybrid_ds_asl_38/videos/09869.mp4    p15
+    dataset/hybrid_ds_asl_38/videos/09853.mp4    p16
+
 go
 clothes
 who
