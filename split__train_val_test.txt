@@ -207,31 +207,31 @@ candy
     dataset/hybrid_ds_asl_38/videos/08915.mp4    p14 test
 
 cousin
-    dataset/hybrid_ds_asl_38/videos/13640.mp4 -->  p1
-    dataset/hybrid_ds_asl_38/videos/13641.mp4 -->  p1
-    dataset/hybrid_ds_asl_38/videos/13642.mp4 -->  p1
-    dataset/hybrid_ds_asl_38/videos/13631.mp4 -->  p2
-    dataset/hybrid_ds_asl_38/videos/13632.mp4 -->  p2
-    dataset/hybrid_ds_asl_38/videos/13647.mp4 -->  p3
-    dataset/hybrid_ds_asl_38/videos/13648.mp4 -->  p3
-    dataset/hybrid_ds_asl_38/videos/13646.mp4 -->  p3
-    dataset/hybrid_ds_asl_38/videos/13634.mp4 -->  p4
-    dataset/hybrid_ds_asl_38/videos/13635.mp4 -->  p4
-    dataset/hybrid_ds_asl_38/videos/13636.mp4 -->  p4
-    dataset/hybrid_ds_asl_38/videos/68592.mp4 -->  p5
-    dataset/hybrid_ds_asl_38/videos/70332.mp4 -->  p6
-    dataset/hybrid_ds_asl_38/videos/13637.mp4 -->  p7 not good
-    dataset/hybrid_ds_asl_38/videos/13638.mp4 -->  p7 not good
-    dataset/hybrid_ds_asl_38/videos/13639.mp4 -->  p7 not good
+    dataset/hybrid_ds_asl_38/videos/13640.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/13641.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/13642.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/13631.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/13632.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/13647.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/13648.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/13646.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/13634.mp4     p4
+    dataset/hybrid_ds_asl_38/videos/13635.mp4     p4
+    dataset/hybrid_ds_asl_38/videos/13636.mp4     p4
+    dataset/hybrid_ds_asl_38/videos/68592.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/70332.mp4     p6
+    dataset/hybrid_ds_asl_38/videos/13637.mp4     p7 not good
+    dataset/hybrid_ds_asl_38/videos/13638.mp4     p7 not good
+    dataset/hybrid_ds_asl_38/videos/13639.mp4     p7 not good
 
-    dataset/hybrid_ds_asl_38/videos/13644.mp4 -->  p8 val
-    dataset/hybrid_ds_asl_38/videos/13645.mp4 -->  p8 val
+    dataset/hybrid_ds_asl_38/videos/13644.mp4     p8 val
+    dataset/hybrid_ds_asl_38/videos/13645.mp4     p8 val
 
-    dataset/hybrid_ds_asl_38/videos/13643.mp4 -->  p9 test
-    dataset/hybrid_ds_asl_38/videos/13630.mp4 --> p10 test
-    dataset/hybrid_ds_asl_38/videos/13633.mp4 --> p11 test
-    dataset/hybrid_ds_asl_38/videos/65415.mp4 --> p12 test
-    dataset/hybrid_ds_asl_38/videos/67535.mp4 --> p13 test
+    dataset/hybrid_ds_asl_38/videos/13643.mp4     p9 test
+    dataset/hybrid_ds_asl_38/videos/13630.mp4    p10 test
+    dataset/hybrid_ds_asl_38/videos/13633.mp4    p11 test
+    dataset/hybrid_ds_asl_38/videos/65415.mp4    p12 test
+    dataset/hybrid_ds_asl_38/videos/67535.mp4    p13 test
 
 mine_my
     dataset/hybrid_ds_asl_38/videos/37471.mp4     p1
