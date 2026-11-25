@@ -1,47 +1,84 @@
 -- 38 ASL gloss
 -----------------
 book
-    dataset/clean_dataset/videos/69241.mp4    p1
-    dataset/clean_dataset/videos/68011.mp4    p2
-    dataset/clean_dataset/videos/68208.mp4    p3
-    dataset/clean_dataset/videos/70212.mp4    p4
-    dataset/clean_dataset/videos/70266.mp4    p4
-    dataset/clean_dataset/videos/67424.mp4    p5
-    dataset/clean_dataset/videos/07075.mp4    p6
-    dataset/clean_dataset/videos/07076.mp4    p6
+    dataset/hybrid_ds_asl_38/videos/69241.mp4    p1
+    dataset/hybrid_ds_asl_38/videos/68011.mp4    p2
+    dataset/hybrid_ds_asl_38/videos/68208.mp4    p3
+    dataset/hybrid_ds_asl_38/videos/70212.mp4    p4
+    dataset/hybrid_ds_asl_38/videos/70266.mp4    p4
+    dataset/hybrid_ds_asl_38/videos/67424.mp4    p5
+    dataset/hybrid_ds_asl_38/videos/07075.mp4    p6
+    dataset/hybrid_ds_asl_38/videos/07076.mp4    p6
 
-    dataset/clean_dataset/videos/07069.mp4    p7 val
-    dataset/clean_dataset/videos/07071.mp4    p8 val
+    dataset/hybrid_ds_asl_38/videos/07069.mp4    p7 val
+    dataset/hybrid_ds_asl_38/videos/07071.mp4    p8 val
 
-    dataset/clean_dataset/videos/65225.mp4    p9 test
-    dataset/clean_dataset/videos/68012.mp4   p10 test
-    dataset/clean_dataset/videos/07068.mp4   p11 test
-    dataset/clean_dataset/videos/07097.mp4   p12 test
-    dataset/clean_dataset/videos/07099.mp4   p13 test
+    dataset/hybrid_ds_asl_38/videos/65225.mp4    p9 test
+    dataset/hybrid_ds_asl_38/videos/68012.mp4   p10 test
+    dataset/hybrid_ds_asl_38/videos/07068.mp4   p11 test
+    dataset/hybrid_ds_asl_38/videos/07097.mp4   p12 test
+    dataset/hybrid_ds_asl_38/videos/07099.mp4   p13 test
 
 drink
-    dataset/clean_dataset/videos/70173.mp4  p1
-    dataset/clean_dataset/videos/68042.mp4  p2
-    dataset/clean_dataset/videos/68041.mp4  p2
-    dataset/clean_dataset/videos/17725.mp4  p3
-    dataset/clean_dataset/videos/17726.mp4  p3
-    dataset/clean_dataset/videos/17729.mp4  p3
-    dataset/clean_dataset/videos/17731.mp4  p3
-    dataset/clean_dataset/videos/17730.mp4  p3
-    dataset/clean_dataset/videos/17732.mp4  p4
-    dataset/clean_dataset/videos/17711.mp4  p5
-    dataset/clean_dataset/videos/17714.mp4  p6
-    dataset/clean_dataset/videos/17715.mp4  p6
-    dataset/clean_dataset/videos/17717.mp4  p7
-    dataset/clean_dataset/videos/17719.mp4  p7
-    dataset/clean_dataset/videos/17709.mp4  p8
-    dataset/clean_dataset/videos/67594.mp4  p9
+    dataset/hybrid_ds_asl_38/videos/70173.mp4  p1
+    dataset/hybrid_ds_asl_38/videos/68042.mp4  p2
+    dataset/hybrid_ds_asl_38/videos/68041.mp4  p2
+    dataset/hybrid_ds_asl_38/videos/17725.mp4  p3
+    dataset/hybrid_ds_asl_38/videos/17726.mp4  p3
+    dataset/hybrid_ds_asl_38/videos/17729.mp4  p3
+    dataset/hybrid_ds_asl_38/videos/17731.mp4  p3
+    dataset/hybrid_ds_asl_38/videos/17730.mp4  p3
+    dataset/hybrid_ds_asl_38/videos/17732.mp4  p4
+    dataset/hybrid_ds_asl_38/videos/17711.mp4  p5
+    dataset/hybrid_ds_asl_38/videos/17714.mp4  p6
+    dataset/hybrid_ds_asl_38/videos/17715.mp4  p6
+    dataset/hybrid_ds_asl_38/videos/17717.mp4  p7
+    dataset/hybrid_ds_asl_38/videos/17719.mp4  p7
+    dataset/hybrid_ds_asl_38/videos/17709.mp4  p8
+    dataset/hybrid_ds_asl_38/videos/67594.mp4  p9
 
-    dataset/clean_dataset/videos/17712.mp4 p10 val
-    dataset/clean_dataset/videos/17734.mp4 p11 val
+    dataset/hybrid_ds_asl_38/videos/17712.mp4 p10 val
+    dataset/hybrid_ds_asl_38/videos/17734.mp4 p11 val
 
-    dataset/clean_dataset/videos/17710.mp4 p12 test
-    dataset/clean_dataset/videos/69302.mp4 p13 test
-    dataset/clean_dataset/videos/68538.mp4 p14 test
-    dataset/clean_dataset/videos/68660.mp4 p15 test
-    dataset/clean_dataset/videos/17727.mp4 p16 test
+    dataset/hybrid_ds_asl_38/videos/17710.mp4 p12 test
+    dataset/hybrid_ds_asl_38/videos/69302.mp4 p13 test
+    dataset/hybrid_ds_asl_38/videos/68538.mp4 p14 test
+    dataset/hybrid_ds_asl_38/videos/68660.mp4 p15 test
+    dataset/hybrid_ds_asl_38/videos/17727.mp4 p16 test
+
+computer
+before
+chair
+go
+clothes
+who
+candy
+cousin
+mine_my
+me_i
+stomach
+have
+need
+see
+feel
+hurt
+fever
+dizzy
+headache
+doctor
+body
+ear
+eyes
+head
+nose
+chin
+gum
+mouth
+neck
+tongue
+arm
+finger
+hands
+heart
+lungs
+shoulder
