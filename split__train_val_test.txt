@@ -18,3 +18,30 @@ book
     dataset/clean_dataset/videos/07068.mp4   p11 test
     dataset/clean_dataset/videos/07097.mp4   p12 test
     dataset/clean_dataset/videos/07099.mp4   p13 test
+
+drink
+    dataset/clean_dataset/videos/70173.mp4  p1
+    dataset/clean_dataset/videos/68042.mp4  p2
+    dataset/clean_dataset/videos/68041.mp4  p2
+    dataset/clean_dataset/videos/17725.mp4  p3
+    dataset/clean_dataset/videos/17726.mp4  p3
+    dataset/clean_dataset/videos/17729.mp4  p3
+    dataset/clean_dataset/videos/17731.mp4  p3
+    dataset/clean_dataset/videos/17730.mp4  p3
+    dataset/clean_dataset/videos/17732.mp4  p4
+    dataset/clean_dataset/videos/17711.mp4  p5
+    dataset/clean_dataset/videos/17714.mp4  p6
+    dataset/clean_dataset/videos/17715.mp4  p6
+    dataset/clean_dataset/videos/17717.mp4  p7
+    dataset/clean_dataset/videos/17719.mp4  p7
+    dataset/clean_dataset/videos/17709.mp4  p8
+    dataset/clean_dataset/videos/67594.mp4  p9
+
+    dataset/clean_dataset/videos/17712.mp4 p10 val
+    dataset/clean_dataset/videos/17734.mp4 p11 val
+
+    dataset/clean_dataset/videos/17710.mp4 p12 test
+    dataset/clean_dataset/videos/69302.mp4 p13 test
+    dataset/clean_dataset/videos/68538.mp4 p14 test
+    dataset/clean_dataset/videos/68660.mp4 p15 test
+    dataset/clean_dataset/videos/17727.mp4 p16 test
