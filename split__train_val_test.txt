@@ -139,6 +139,34 @@ go
     dataset/hybrid_ds_asl_38/videos/69345.mp4 --> p16 test
 
 clothes
+    dataset/hybrid_ds_asl_38/videos/11314.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/11315.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/11316.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/11311.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/68024.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/68870.mp4     p4
+    dataset/hybrid_ds_asl_38/videos/11327.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/11328.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/11329.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/11317.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/11318.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/11319.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/11320.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/11322.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/11323.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/11324.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/11325.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/11326.mp4     p5
+
+    dataset/hybrid_ds_asl_38/videos/11305.mp4     p6  val
+    dataset/hybrid_ds_asl_38/videos/11313.mp4     p7  val
+
+    dataset/hybrid_ds_asl_38/videos/11330.mp4     p8  test
+    dataset/hybrid_ds_asl_38/videos/11312.mp4     p9  test
+    dataset/hybrid_ds_asl_38/videos/11310.mp4    p10  test
+    dataset/hybrid_ds_asl_38/videos/11309.mp4    p11  test
+    dataset/hybrid_ds_asl_38/videos/11321.mp4    p12  test
+
 who
 candy
 cousin
