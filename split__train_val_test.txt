@@ -1,0 +1,20 @@
+-- 38 ASL gloss
+-----------------
+book
+    dataset/clean_dataset/videos/69241.mp4    p1
+    dataset/clean_dataset/videos/68011.mp4    p2
+    dataset/clean_dataset/videos/68208.mp4    p3
+    dataset/clean_dataset/videos/70212.mp4    p4
+    dataset/clean_dataset/videos/70266.mp4    p4
+    dataset/clean_dataset/videos/67424.mp4    p5
+    dataset/clean_dataset/videos/07075.mp4    p6
+    dataset/clean_dataset/videos/07076.mp4    p6
+
+    dataset/clean_dataset/videos/07069.mp4    p7 val
+    dataset/clean_dataset/videos/07071.mp4    p8 val
+
+    dataset/clean_dataset/videos/65225.mp4    p9 test
+    dataset/clean_dataset/videos/68012.mp4   p10 test
+    dataset/clean_dataset/videos/07068.mp4   p11 test
+    dataset/clean_dataset/videos/07097.mp4   p12 test
+    dataset/clean_dataset/videos/07099.mp4   p13 test
