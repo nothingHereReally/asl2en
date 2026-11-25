@@ -115,28 +115,28 @@ chair
     dataset/hybrid_ds_asl_38/videos/09853.mp4    p16
 
 go
-    dataset/hybrid_ds_asl_38/videos/24969.mp4 -->  p1
-    dataset/hybrid_ds_asl_38/videos/24970.mp4 -->  p1
-    dataset/hybrid_ds_asl_38/videos/24857.mp4 -->  p2
-    dataset/hybrid_ds_asl_38/videos/24954.mp4 -->  p3
-    dataset/hybrid_ds_asl_38/videos/24955.mp4 -->  p3
-    dataset/hybrid_ds_asl_38/videos/24956.mp4 -->  p3
-    dataset/hybrid_ds_asl_38/videos/24947.mp4 -->  p4
-    dataset/hybrid_ds_asl_38/videos/24941.mp4 -->  p5
-    dataset/hybrid_ds_asl_38/videos/24973.mp4 -->  p6
-    dataset/hybrid_ds_asl_38/videos/24943.mp4 -->  p7
-    dataset/hybrid_ds_asl_38/videos/24971.mp4 -->  p8
-    dataset/hybrid_ds_asl_38/videos/24965.mp4 -->  p8
-    dataset/hybrid_ds_asl_38/videos/68292.mp4 -->  p9
+    dataset/hybrid_ds_asl_38/videos/24969.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/24970.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/24857.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/24954.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/24955.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/24956.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/24947.mp4     p4
+    dataset/hybrid_ds_asl_38/videos/24941.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/24973.mp4     p6
+    dataset/hybrid_ds_asl_38/videos/24943.mp4     p7
+    dataset/hybrid_ds_asl_38/videos/24971.mp4     p8
+    dataset/hybrid_ds_asl_38/videos/24965.mp4     p8
+    dataset/hybrid_ds_asl_38/videos/68292.mp4     p9
 
-    dataset/hybrid_ds_asl_38/videos/24948.mp4 --> p10  val
-    dataset/hybrid_ds_asl_38/videos/24951.mp4 --> p11  val
+    dataset/hybrid_ds_asl_38/videos/24948.mp4    p10  val
+    dataset/hybrid_ds_asl_38/videos/24951.mp4    p11  val
 
-    dataset/hybrid_ds_asl_38/videos/24940.mp4 --> p12 test
-    dataset/hybrid_ds_asl_38/videos/24946.mp4 --> p13 test
-    dataset/hybrid_ds_asl_38/videos/65824.mp4 --> p14 test
-    dataset/hybrid_ds_asl_38/videos/67715.mp4 --> p15 test
-    dataset/hybrid_ds_asl_38/videos/69345.mp4 --> p16 test
+    dataset/hybrid_ds_asl_38/videos/24940.mp4    p12 test
+    dataset/hybrid_ds_asl_38/videos/24946.mp4    p13 test
+    dataset/hybrid_ds_asl_38/videos/65824.mp4    p14 test
+    dataset/hybrid_ds_asl_38/videos/67715.mp4    p15 test
+    dataset/hybrid_ds_asl_38/videos/69345.mp4    p16 test
 
 clothes
     dataset/hybrid_ds_asl_38/videos/11314.mp4     p1
