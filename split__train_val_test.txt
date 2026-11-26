@@ -302,6 +302,26 @@ stomach
     dataset/hybrid_ds_asl_38/videos/54880.mp4    p13  test
 
 have
+    dataset/hybrid_ds_asl_38/videos/26757.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/26773.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/26779.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/26770.mp4     p4
+    dataset/hybrid_ds_asl_38/videos/26768.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/26778.mp4     p6
+    dataset/hybrid_ds_asl_38/videos/26767.mp4     p7
+    dataset/hybrid_ds_asl_38/videos/26766.mp4     p8
+    dataset/hybrid_ds_asl_38/videos/26776.mp4     p9
+    dataset/hybrid_ds_asl_38/videos/70221.mp4    p10
+
+    dataset/hybrid_ds_asl_38/videos/26775.mp4    p11  val
+    dataset/hybrid_ds_asl_38/videos/26777.mp4    p11  val
+
+    dataset/hybrid_ds_asl_38/videos/68069.mp4    p12  test
+    dataset/hybrid_ds_asl_38/videos/67746.mp4    p13  test
+    dataset/hybrid_ds_asl_38/videos/69088.mp4    p14  test
+    dataset/hybrid_ds_asl_38/videos/68984.mp4    p15  test
+    dataset/hybrid_ds_asl_38/videos/69360.mp4    p16  test
+
 need
 see
 feel
