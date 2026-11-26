@@ -256,7 +256,32 @@ mine_my
     dataset/hybrid_ds_asl_38/videos/36142.mp4    p12  test
     dataset/hybrid_ds_asl_38/videos/37470.mp4    p13  test
 
-me_i
+me
+    dataset/hybrid_ds_asl_38/videos/35545.mp4                     p1
+    dataset/hybrid_ds_asl_38/videos/67879.mp4                     p2
+    dataset/hybrid_ds_asl_38/videos/6411588958209695-ME.mp4       p3
+    dataset/hybrid_ds_asl_38/videos/22192344699736766-ME.mp4      p4
+    dataset/hybrid_ds_asl_38/videos/6421087005073287-ME.mp4       p5
+    dataset/hybrid_ds_asl_38/videos/5691724461344478-ME.mp4       p6
+    dataset/hybrid_ds_asl_38/videos/7378759651365803-ME.mp4       p7
+    dataset/hybrid_ds_asl_38/videos/4545746926162382-ME.mp4       p8
+    dataset/hybrid_ds_asl_38/videos/6366246076484883-ME.mp4       p9
+    dataset/hybrid_ds_asl_38/videos/8334054758517455-ME.mp4      p10
+    dataset/hybrid_ds_asl_38/videos/5706413352425115-ME.mp4      p11
+    dataset/hybrid_ds_asl_38/videos/2576140497310784-ME.mp4      p12
+    dataset/hybrid_ds_asl_38/videos/7227128162421703-ME.mp4      p13
+    dataset/hybrid_ds_asl_38/videos/0035172227152260316-ME.mp4   p14
+    dataset/hybrid_ds_asl_38/videos/6882259554153813-seedME.mp4  p15
+
+    dataset/hybrid_ds_asl_38/videos/35267.mp4                    p16  val
+    dataset/hybrid_ds_asl_38/videos/35548.mp4                    p17  val
+
+    dataset/hybrid_ds_asl_38/videos/35546.mp4                    p18  test
+    dataset/hybrid_ds_asl_38/videos/35547.mp4                    p19  test
+    dataset/hybrid_ds_asl_38/videos/35550.mp4                    p20  test
+    dataset/hybrid_ds_asl_38/videos/35544.mp4                    p21  test
+    dataset/hybrid_ds_asl_38/videos/35549.mp4                    p22  test
+
 stomach
 have
 need
