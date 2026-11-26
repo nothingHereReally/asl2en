@@ -425,6 +425,25 @@ fever
     dataset/hybrid_ds_asl_38/videos/81251.mp4    p9  test
 
 dizzy
+    dataset/hybrid_ds_asl_38/videos/16980.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/16988.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/16982.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/78228.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/78229.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/81257.mp4     p4
+    dataset/hybrid_ds_asl_38/videos/81258.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/81259.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/81260.mp4     p5
+
+    dataset/hybrid_ds_asl_38/videos/16986.mp4     p6  val
+    dataset/hybrid_ds_asl_38/videos/16985.mp4     p7  val
+
+    dataset/hybrid_ds_asl_38/videos/16987.mp4     p8  test
+    dataset/hybrid_ds_asl_38/videos/16984.mp4     p9  test
+    dataset/hybrid_ds_asl_38/videos/65501.mp4    p10  test
+    dataset/hybrid_ds_asl_38/videos/78227.mp4    p11  test
+    dataset/hybrid_ds_asl_38/videos/81256.mp4    p12  test
+
 headache
 doctor
 body
