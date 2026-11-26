@@ -283,6 +283,24 @@ me
     dataset/hybrid_ds_asl_38/videos/35549.mp4                    p22  test
 
 stomach
+    dataset/hybrid_ds_asl_38/videos/54884.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/81247.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/54881.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/54879.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/66560.mp4     p4
+    dataset/hybrid_ds_asl_38/videos/67248.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/81246.mp4     p6
+    dataset/hybrid_ds_asl_38/videos/81248.mp4     p7
+
+    dataset/hybrid_ds_asl_38/videos/54878.mp4     p8  val
+    dataset/hybrid_ds_asl_38/videos/54885.mp4     p9  val
+
+    dataset/hybrid_ds_asl_38/videos/54870.mp4    p10  test
+    dataset/hybrid_ds_asl_38/videos/54882.mp4    p11  test
+    dataset/hybrid_ds_asl_38/videos/54883.mp4    p11  test
+    dataset/hybrid_ds_asl_38/videos/54886.mp4    p12  test
+    dataset/hybrid_ds_asl_38/videos/54880.mp4    p13  test
+
 have
 need
 see
