@@ -384,6 +384,27 @@ feel
     dataset/hybrid_ds_asl_38/videos/69319.mp4    p13  test
 
 hurt
+    dataset/hybrid_ds_asl_38/videos/28453.mp4                            p1
+    dataset/hybrid_ds_asl_38/videos/28440.mp4                            p2
+    dataset/hybrid_ds_asl_38/videos/28441.mp4                            p3
+    dataset/hybrid_ds_asl_38/videos/28450.mp4                            p4
+    dataset/hybrid_ds_asl_38/videos/70147.mp4                            p5
+    dataset/asl_citizen_all_origin/videos/16631130373956604-HURT.mp4     p6
+    dataset/asl_citizen_all_origin/videos/9086920406108443-HURT.mp4      p7
+    dataset/asl_citizen_all_origin/videos/5570536346951789-HURT.mp4      p8
+    dataset/asl_citizen_all_origin/videos/012220954143284501-HURT.mp4    p9
+    dataset/asl_citizen_all_origin/videos/2609737790861999-HURT.mp4     p10
+    dataset/asl_citizen_all_origin/videos/39916997099175644-HURT.mp4    p11
+
+    dataset/hybrid_ds_asl_38/videos/28443.mp4                           p12  val
+    dataset/hybrid_ds_asl_38/videos/28444.mp4                           p12  val
+
+    dataset/hybrid_ds_asl_38/videos/28452.mp4                           p13  test
+    dataset/hybrid_ds_asl_38/videos/28438.mp4                           p14  test
+    dataset/hybrid_ds_asl_38/videos/28445.mp4                           p15  test
+    dataset/hybrid_ds_asl_38/videos/28446.mp4                           p15  test
+    dataset/hybrid_ds_asl_38/videos/28454.mp4                           p16  test
+
 fever
 dizzy
 headache
