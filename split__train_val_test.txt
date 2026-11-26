@@ -345,6 +345,25 @@ need
     dataset/hybrid_ds_asl_38/videos/70237.mp4    p14 test
 
 see
+    dataset/hybrid_ds_asl_38/videos/50107.mp4                    p1
+    dataset/hybrid_ds_asl_38/videos/50125.mp4                    p2
+    dataset/hybrid_ds_asl_38/videos/50122.mp4                    p3
+    dataset/hybrid_ds_asl_38/videos/50127.mp4                    p4
+    dataset/hybrid_ds_asl_38/videos/69460.mp4                    p5
+    dataset/hybrid_ds_asl_38/videos/4342737241901915-SEE.mp4     p6
+    dataset/hybrid_ds_asl_38/videos/6126331658791906-SEE.mp4     p7
+    dataset/hybrid_ds_asl_38/videos/682277049268821-SEE.mp4      p8
+    dataset/hybrid_ds_asl_38/videos/9386805628062223-SEE.mp4     p9
+
+    dataset/hybrid_ds_asl_38/videos/68444.mp4                   p10  val
+    dataset/hybrid_ds_asl_38/videos/2739015087815422-SEE.mp4    p11  val
+
+    dataset/hybrid_ds_asl_38/videos/50128.mp4                   p12  test
+    dataset/hybrid_ds_asl_38/videos/50123.mp4                   p13  test
+    dataset/hybrid_ds_asl_38/videos/50120.mp4                   p14  test
+    dataset/hybrid_ds_asl_38/videos/50126.mp4                   p15  test
+    dataset/hybrid_ds_asl_38/videos/67178.mp4                   p16  test
+
 feel
 hurt
 fever
