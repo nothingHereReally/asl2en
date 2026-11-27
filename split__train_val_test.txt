@@ -532,6 +532,29 @@ ear
     dataset/hybrid_ds_asl_38/videos/468644667228318-EAR.mp4         p20  test
 
 eyes
+    dataset/hybrid_ds_asl_38/videos/4799020574000763-EYES.mp4         p1
+    dataset/hybrid_ds_asl_38/videos/1417646504520429-EYES.mp4         p2
+    dataset/hybrid_ds_asl_38/videos/06163237568266666-EYES.mp4        p3
+    dataset/hybrid_ds_asl_38/videos/0259965808147955-EYES.mp4         p4
+    dataset/hybrid_ds_asl_38/videos/32332228660933526-EYES.mp4        p5
+    dataset/hybrid_ds_asl_38/videos/32695601160288645-EYES.mp4        p6
+    dataset/hybrid_ds_asl_38/videos/0825936687116755-EYES.mp4         p7
+    dataset/hybrid_ds_asl_38/videos/015907943367508448-EYES.mp4       p8
+    dataset/hybrid_ds_asl_38/videos/32913239320491705-EYES.mp4        p9
+    dataset/hybrid_ds_asl_38/videos/11765090581788384-EYES.mp4       p10
+    dataset/hybrid_ds_asl_38/videos/024859836566530236-EYES.mp4      p11
+    dataset/hybrid_ds_asl_38/videos/2960811103126946-EYES.mp4        p12
+    dataset/hybrid_ds_asl_38/videos/1710485018536383-seedEYES.mp4    p13
+
+    dataset/hybrid_ds_asl_38/videos/4798839631383074-EYES.mp4        p14  val
+    dataset/hybrid_ds_asl_38/videos/18542508287605441-EYES.mp4       p15  val
+
+    dataset/hybrid_ds_asl_38/videos/09936405951023719-EYES.mp4       p16  test
+    dataset/hybrid_ds_asl_38/videos/23137361727286043-EYES.mp4       p17  test
+    dataset/hybrid_ds_asl_38/videos/3703962814561417-EYES.mp4        p18  test
+    dataset/hybrid_ds_asl_38/videos/31593048576495075-EYES.mp4       p19  test
+    dataset/hybrid_ds_asl_38/videos/4324249049090094-EYES.mp4        p20  test
+
 head
 nose
 chin
