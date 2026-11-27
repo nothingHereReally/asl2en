@@ -739,6 +739,26 @@ arm
     5617325649329079-seedARM 3.mp4    p19 test
 
 finger
+    33057973168830923-FINGER.mp4         p1
+    2196507384016626-FINGER.mp4          p2
+    47727751077906433-FINGER.mp4         p3
+    30123812533804895-FINGER.mp4         p4
+    19511824774736541-FINGER.mp4         p5
+    006007887322393879-FINGER.mp4        p6
+    3237225336922218-FINGER.mp4          p7
+    3017633228385066-FINGER.mp4          p8
+    6325675928394079-FINGER.mp4          p8
+    6537381381903058-FINGER.mp4          p9
+
+    3781013762752725-FINGER.mp4         p10  val
+    3825663392118379-FINGER.mp4         p10  val
+
+    4033702656472984-FINGER.mp4         p11  test
+    42851478328968695-FINGER.mp4        p12  test
+    35791960976845894-FINGER.mp4        p13  test
+    06889282709145239-FINGER.mp4        p14  test
+    31835717268957353-seedFINGER.mp4    p15  test
+
 hands
 heart
 lungs
