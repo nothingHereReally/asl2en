@@ -1097,6 +1097,8 @@ def do_all_files_exist(show_msg: bool) -> bool:
         print('-- all good, all videos exists --')
 
     return len(err_msg) == 0
+
+
 def main() -> None:
     do_all_files_exist(True)
 if __name__=="__main__":
