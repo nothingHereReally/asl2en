@@ -1,3 +1,11 @@
+from pathlib import Path
+
+
+
+
+PROJ_ROOT: Path= Path(__file__).parent.parent.parent
+VIDEO_DIR: Path= PROJ_ROOT /"dataset" /"hybrid_ds_asl_38" /"videos"
+
 KEY_G: str= 'gloss'
 
 KEY_LANDMARK: str= 'landmark'
