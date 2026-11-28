@@ -1058,3 +1058,9 @@ GLOSS_VIDEOS_LIST: list[dict]= [
         ],
     }
 ]
+
+
+def main() -> None:
+    print(f'{VIDEO_DIR} --> {VIDEO_DIR.exists()}')
+if __name__=="__main__":
+    main()
