@@ -1678,10 +1678,17 @@ def extract_lm_from_video(video_filename: str) -> tuple:
     return (out_landmarks, out_annotations)
 
 
-def process_videos_ds() -> tuple:
+def process_videos_ds(show_progress: bool) -> tuple:
     ds_landmark: list= []
     ds_skeleton: list= []
-    for a_gloss in VIDEO_LIST:
+    for idx_gloss, a_gloss in enumerate(VIDEO_LIST):
+        if show_progress:
+            print(
+                f"Currently processing --> {a_gloss[KEY_G]} --> " +
+                f"{idx_gloss+1} / {len(VIDEO_LIST)} --> " +
+                f"{float(idx_gloss/len(VIDEO_LIST)*100):.4f} %..."
+            )
+
         ds_landmark.append({
             KEY_G: a_gloss[KEY_G],
             KEY_TRAIN: [],
@@ -1698,6 +1705,9 @@ def process_videos_ds() -> tuple:
             (KEY_TRAIN, KEY_VAL, KEY_TEST),
             (Q_TRAIN,   Q_VAL,   Q_TEST)
         ):
+            if show_progress:
+                print(f"    processing {a_split}...")
+
             assert q_min_vids <= len(a_gloss[a_split]), 'violates quantity videos minimum.'
             for a_video in a_gloss[a_split]:
                 video_landmarks, video_annotations= extract_lm_from_video(a_video[KEY_FILE])
@@ -1787,6 +1797,8 @@ def process_videos_ds() -> tuple:
                             KEY_LHAND: annotation[KEY_LHAND],
                             KEY_RHAND: annotation[KEY_RHAND],
                         })
+        if show_progress:
+            print()
     return (ds_landmark, ds_skeleton)
 
 
@@ -1837,7 +1849,7 @@ def init_dirs() -> None:
 def main() -> None:
     if do_all_files_exist(False):
         init_dirs()
-        ds_landmark, ds_skeleton= process_videos_ds()
+        ds_landmark, ds_skeleton= process_videos_ds(True)
         with open(f"{DATASET_DIR /"landmark.json"}", 'w') as f:
             writeJson(ds_landmark, f, indent=4)
         with open(f"{DATASET_DIR /"skeleton.json"}", 'w') as f:
