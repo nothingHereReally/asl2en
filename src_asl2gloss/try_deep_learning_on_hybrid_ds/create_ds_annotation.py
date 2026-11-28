@@ -1698,7 +1698,7 @@ def process_videos_ds() -> tuple:
             (KEY_TRAIN, KEY_VAL, KEY_TEST),
             (Q_TRAIN,   Q_VAL,   Q_TEST)
         ):
-            assert q_min_vids <= len(a_gloss[a_split])
+            assert q_min_vids <= len(a_gloss[a_split]), 'violates quantity videos minimum.'
             for a_video in a_gloss[a_split]:
                 video_landmarks, video_annotations= extract_lm_from_video(a_video[KEY_FILE])
                 assert len(video_landmarks) == len(video_annotations)
