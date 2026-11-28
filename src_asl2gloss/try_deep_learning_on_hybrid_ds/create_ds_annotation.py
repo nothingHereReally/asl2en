@@ -24,6 +24,9 @@ KEY_SPLIT: str= 'split'
 KEY_TRAIN: str= 'train'
 KEY_VAL: str  = 'val'
 KEY_TEST: str = 'test'
+Q_TRAIN: int  = 8
+Q_VAL: int    = 2
+Q_TEST: int   = 5
 GLOSS_VIDEOS_LIST: list[dict]= [
     {
         KEY_G: 'book',
