@@ -1067,10 +1067,14 @@ def do_all_files_exist(show_msg: bool) -> bool:
     err_msg: list[str]= []
 
     for a_gloss in GLOSS_VIDEOS_LIST:
+        if show_msg:
+            print(f"{a_gloss[KEY_G]} quantity videos")
         for a_split, count_min in zip(
             (KEY_TRAIN, KEY_VAL, KEY_TEST),
             (Q_TRAIN,   Q_VAL,   Q_TEST)
         ):
+            if show_msg:
+                print(f"    {a_split}: {len(a_gloss[a_split])}")
             if len(a_gloss[a_split]) < count_min:
                 err_msg.append(
                     f"{a_gloss[KEY_G]} --> {a_split} only has " +
@@ -1082,6 +1086,8 @@ def do_all_files_exist(show_msg: bool) -> bool:
                         f"-- video -- NE --> {a_video[KEY_FILE]} " +
                         f"not exist on {a_split}"
                     )
+        if show_msg:
+            print()
     if show_msg and len(err_msg) != 0:
         print('----------------------------------')
         print('-- Problem exist on video files --')
