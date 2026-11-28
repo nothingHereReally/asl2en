@@ -38,7 +38,9 @@ KEY_TEST: str = 'test'
 Q_TRAIN: int  = 8
 Q_VAL: int    = 2
 Q_TEST: int   = 5
-GLOSS_VIDEOS_LIST: list[dict]= [
+IMG_SIZE: int = 158
+#-- video list start ----------------------------------------------
+VIDEO_LIST: list[dict]= [
     {
         KEY_G: 'book',
         KEY_TRAIN: [
