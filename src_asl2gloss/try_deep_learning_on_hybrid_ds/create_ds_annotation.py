@@ -1,6 +1,7 @@
 import cv2
 import numpy as np
 
+from json import dump as writeJson
 from mediapipe.python.solutions.holistic import Holistic
 from pathlib import Path
 from typing import Any
@@ -1824,8 +1825,24 @@ def do_all_files_exist(show_msg: bool) -> bool:
 
     return len(err_msg) == 0
 
+def init_dirs() -> None:
+    if LANDMARK_DIR.exists():
+        raise NotImplementedError(f"Please delete {LANDMARK_DIR}, this will be created for you.")
+    if SKELETON_DIR.exists():
+        raise NotImplementedError(f"Please delete {SKELETON_DIR}, this will be created for you.")
+    LANDMARK_DIR.mkdir()
+    SKELETON_DIR.mkdir()
+
 
 def main() -> None:
-    do_all_files_exist(True)
+    if do_all_files_exist(False):
+        init_dirs()
+        ds_landmark, ds_skeleton= process_videos_ds()
+        with open(f"{DATASET_DIR /"landmark.json"}", 'w') as f:
+            writeJson(ds_landmark, f, indent=4)
+        with open(f"{DATASET_DIR /"skeleton.json"}", 'w') as f:
+            writeJson(ds_skeleton, f, indent=4)
+    else:
+        do_all_files_exist(True)
 if __name__=="__main__":
     main()
