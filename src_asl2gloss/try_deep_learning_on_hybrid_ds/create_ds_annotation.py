@@ -8,19 +8,25 @@ from typing import Any
 
 
 
-PROJ_ROOT: Path= Path(__file__).parent.parent.parent
-VIDEO_DIR: Path= PROJ_ROOT /"dataset" /"hybrid_ds_asl_38" /"videos"
+PROJ_ROOT: Path   = Path(__file__).parent.parent.parent
+DATASET_DIR: Path = PROJ_ROOT /"dataset" /"hybrid_ds_asl_38"
+VIDEO_DIR: Path   = DATASET_DIR /"videos"
+LANDMARK_DIR: Path= DATASET_DIR /"landmarks"
+SKELETON_DIR: Path= DATASET_DIR /"skeletons"
 
 KEY_G: str= 'gloss'
 
 KEY_LANDMARK: str= 'landmark'
-KEY_PFOLDER: str= 'parent_folder'
+KEY_SKELETON: str= 'skeleton'
+KEY_PFOLDER: str = 'parent_folder'
 
 KEY_FILE: str= 'file'
 KEY_FACE: str= 'face'
 KEY_POSE: str= 'pose'
 KEY_LHAND: str= 'left_hand'
 KEY_RHAND: str= 'right_hand'
+USE_CLAHE: bool= True
+USE_MOST_RECENT: bool= True
 
 KEY_IMGSTART: str= 'start' # counting is 1, 2, 3, ..., NOT --> 0, 1, 2, ....
 KEY_IMGEND: str= 'end'     # counting is 1, 2, 3, ..., NOT --> 0, 1, 2, ....
