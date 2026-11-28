@@ -1063,7 +1063,35 @@ GLOSS_VIDEOS_LIST: list[dict]= [
 ]
 
 
+def do_all_files_exist(show_msg: bool) -> bool:
+    err_msg: list[str]= []
+
+    for a_gloss in GLOSS_VIDEOS_LIST:
+        for a_split, count_min in zip(
+            (KEY_TRAIN, KEY_VAL, KEY_TEST),
+            (Q_TRAIN,   Q_VAL,   Q_TEST)
+        ):
+            if len(a_gloss[a_split]) < count_min:
+                err_msg.append(
+                    f"{a_gloss[KEY_G]} --> {a_split} only has " +
+                    f"{len(a_gloss[a_split])} videos --> need {count_min} videos"
+                )
+            for a_video in a_gloss[a_split]:
+                if not (VIDEO_DIR /a_video[KEY_FILE]).exists():
+                    err_msg.append(
+                        f"-- video -- NE --> {a_video[KEY_FILE]} " +
+                        f"not exist on {a_split}"
+                    )
+    if show_msg and len(err_msg) != 0:
+        print('-----------------------------------')
+        print('-- Problem exist on video files --')
+        for a_msg in err_msg:
+            print(a_msg)
+    elif show_msg and len(err_msg) == 0:
+        print('-- all good, all videos exists --')
+
+    return len(err_msg) == 0
 def main() -> None:
-    print(f'{VIDEO_DIR} --> {VIDEO_DIR.exists()}')
+    do_all_files_exist(True)
 if __name__=="__main__":
     main()
