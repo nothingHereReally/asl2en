@@ -1083,7 +1083,7 @@ def do_all_files_exist(show_msg: bool) -> bool:
                         f"not exist on {a_split}"
                     )
     if show_msg and len(err_msg) != 0:
-        print('-----------------------------------')
+        print('----------------------------------')
         print('-- Problem exist on video files --')
         for a_msg in err_msg:
             print(a_msg)
