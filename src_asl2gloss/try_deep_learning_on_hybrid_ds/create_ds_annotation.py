@@ -1719,8 +1719,8 @@ def process_videos_ds() -> tuple:
                     })
                     for idx_init0 in range(a_video[KEY_IMGEND] -a_video[KEY_IMGSTART]+1):
                         landmark_skeleton_prefix: str= str(idx_init0+1).zfill(8)
-                        landmark=   video_landmarks[   a_video[KEY_IMGSTART]-1   +idx_init0]
-                        annotation= video_annotations[ a_video[KEY_IMGSTART]-1   +idx_init0]
+                        landmark: list[tuple[float, float]]=   video_landmarks[   a_video[KEY_IMGSTART]-1   +idx_init0]
+                        annotation: dict=                      video_annotations[ a_video[KEY_IMGSTART]-1   +idx_init0]
                         with open(f"{landmark_abs_folder /landmark_skeleton_prefix}.npy", 'wb') as f:
                             np.save(f, np.array(landmark))
                         cv2.imwrite(
@@ -1761,8 +1761,8 @@ def process_videos_ds() -> tuple:
                     })
                     for idx_init0 in range(len(video_annotations)):
                         landmark_skeleton_prefix: str= str(idx_init0+1).zfill(8)
-                        landmark=   video_landmarks[   idx_init0]
-                        annotation= video_annotations[ idx_init0]
+                        landmark: list[tuple[float, float]]=   video_landmarks[   idx_init0]
+                        annotation: dict=                      video_annotations[ idx_init0]
                         with open(f"{landmark_abs_folder /landmark_skeleton_prefix}.npy", 'wb') as f:
                             np.save(f, np.array(landmark))
                         cv2.imwrite(
