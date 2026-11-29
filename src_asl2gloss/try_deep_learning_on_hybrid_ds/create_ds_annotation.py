@@ -1858,3 +1858,6 @@ def main() -> None:
         do_all_files_exist(True)
 if __name__=="__main__":
     main()
+    '''
+    took 1 hour and 3 minutes
+    '''
