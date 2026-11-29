@@ -45,14 +45,14 @@ VIDEO_LIST: list[dict]= [
     {
         KEY_G: 'book',
         KEY_TRAIN: [
-            {KEY_FILE: "69241.mp4", KEY_IMGSTART: -1, KEY_IMGEND: -1,},
-            {KEY_FILE: "68011.mp4", KEY_IMGSTART: -1, KEY_IMGEND: -1,},
-            {KEY_FILE: "68208.mp4", KEY_IMGSTART: -1, KEY_IMGEND: -1,},
-            {KEY_FILE: "70212.mp4", KEY_IMGSTART: -1, KEY_IMGEND: -1,},
-            {KEY_FILE: "70266.mp4", KEY_IMGSTART: -1, KEY_IMGEND: -1,},
-            {KEY_FILE: "67424.mp4", KEY_IMGSTART: -1, KEY_IMGEND: -1,},
-            {KEY_FILE: "07075.mp4", KEY_IMGSTART: -1, KEY_IMGEND: -1,},
-            {KEY_FILE: "07076.mp4", KEY_IMGSTART: -1, KEY_IMGEND: -1,},
+            {KEY_FILE: "69241.mp4", KEY_IMGSTART:  16, KEY_IMGEND:  33,},
+            {KEY_FILE: "68011.mp4", KEY_IMGSTART:   6, KEY_IMGEND:  40,},
+            {KEY_FILE: "68208.mp4", KEY_IMGSTART:  22, KEY_IMGEND:  89,},
+            {KEY_FILE: "70212.mp4", KEY_IMGSTART:  32, KEY_IMGEND:  65,},
+            {KEY_FILE: "70266.mp4", KEY_IMGSTART:  54, KEY_IMGEND:  90,},
+            {KEY_FILE: "67424.mp4", KEY_IMGSTART:  10, KEY_IMGEND:  30,},
+            {KEY_FILE: "07075.mp4", KEY_IMGSTART:  24, KEY_IMGEND:  51,},
+            {KEY_FILE: "07076.mp4", KEY_IMGSTART:  19, KEY_IMGEND:  67,},
         ],
         KEY_VAL: [
             {KEY_FILE: "07069.mp4", KEY_IMGSTART: -1, KEY_IMGEND: -1,},
