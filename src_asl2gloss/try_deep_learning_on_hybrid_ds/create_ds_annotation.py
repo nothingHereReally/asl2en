@@ -1825,6 +1825,24 @@ def do_all_files_exist(show_msg: bool) -> bool:
                         f"-- video -- NE --> {a_video[KEY_FILE]} " +
                         f"not exist on {a_split}"
                     )
+                if a_video[KEY_IMGSTART] != -1 and a_video[KEY_IMGSTART] < 1:
+                    err_msg.append(
+                        f"-- video -- start NOT VALID --> {a_video[KEY_FILE]} " +
+                        f"--> got {a_video[KEY_IMGSTART]}, but should " +
+                        "only be -1 or greater than 0"
+                    )
+                if a_video[KEY_IMGEND] != -1 and a_video[KEY_IMGEND] < 1:
+                    err_msg.append(
+                        f"-- video -- end NOT VALID --> {a_video[KEY_FILE]} " +
+                        f"--> got {a_video[KEY_IMGEND]}, but should " +
+                        "only be -1 or greater than 0"
+                    )
+                if a_video[KEY_IMGEND] < a_video[KEY_IMGSTART] < 1:
+                    err_msg.append(
+                        f"-- video -- start-end NOT VALID --> {a_video[KEY_FILE]} " +
+                        f"--> got start {a_video[KEY_IMGSTART]} " +
+                        f"--> got end {a_video[KEY_IMGEND]}"
+                    )
         if show_msg:
             print()
     if show_msg and len(err_msg) != 0:
