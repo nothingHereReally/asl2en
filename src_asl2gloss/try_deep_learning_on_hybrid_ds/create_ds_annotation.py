@@ -1837,6 +1837,7 @@ def do_all_files_exist(show_msg: bool) -> bool:
 
     return len(err_msg) == 0
 
+
 def init_dirs() -> None:
     if LANDMARK_DIR.exists():
         raise NotImplementedError(f"Please delete {LANDMARK_DIR}, this will be created for you.")
