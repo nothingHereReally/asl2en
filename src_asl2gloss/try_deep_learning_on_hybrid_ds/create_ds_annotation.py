@@ -46,7 +46,7 @@ VIDEO_LIST: list[dict]= [
         KEY_G: 'book',
         KEY_TRAIN: [
             {KEY_FILE: "69241.mp4", KEY_IMGSTART:  14, KEY_IMGEND:  37,},
-            {KEY_FILE: "68011.mp4", KEY_IMGSTART:   6, KEY_IMGEND:  40,},
+            {KEY_FILE: "68011.mp4", KEY_IMGSTART:   6, KEY_IMGEND:  43,},
             {KEY_FILE: "68208.mp4", KEY_IMGSTART:  22, KEY_IMGEND:  89,},
             {KEY_FILE: "70212.mp4", KEY_IMGSTART:  32, KEY_IMGEND:  65,},
             {KEY_FILE: "70266.mp4", KEY_IMGSTART:  54, KEY_IMGEND:  90,},
