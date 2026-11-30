@@ -176,12 +176,12 @@ who
     dataset/hybrid_ds_asl_38/videos/66779.mp4     p5
     dataset/hybrid_ds_asl_38/videos/67066.mp4     p6
     dataset/hybrid_ds_asl_38/videos/68183.mp4     p7
-    dataset/hybrid_ds_asl_38/videos/68890.mp4     p8
+    dataset/hybrid_ds_asl_38/videos/63219.mp4     p8
 
     dataset/hybrid_ds_asl_38/videos/63238.mp4     p9 val
     dataset/hybrid_ds_asl_38/videos/69534.mp4    p10 val
 
-    dataset/hybrid_ds_asl_38/videos/63219.mp4    p11 test
+    dataset/hybrid_ds_asl_38/videos/68890.mp4    p11 test
     dataset/hybrid_ds_asl_38/videos/63233.mp4    p12 test
     dataset/hybrid_ds_asl_38/videos/63226.mp4    p13 test
     dataset/hybrid_ds_asl_38/videos/63225.mp4    p14 test
