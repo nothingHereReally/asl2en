@@ -1592,11 +1592,11 @@ def apply_clahe(image_rgb: cv2.typing.MatLike) -> cv2.typing.MatLike:
     )
 
 
-def has3landmarks(mph_result) -> bool:
+def atleast1hand(mph_result) -> bool:
     return mph_result.face_landmarks != None and \
            mph_result.pose_landmarks != None and \
-           mph_result.left_hand_landmarks != None and \
-           mph_result.right_hand_landmarks != None
+           ( mph_result.left_hand_landmarks != None or \
+           mph_result.right_hand_landmarks != None )
 
 
 def extract_lm_from_video(video_filename: str) -> tuple:
@@ -1616,7 +1616,7 @@ def extract_lm_from_video(video_filename: str) -> tuple:
                 image= apply_clahe(image)
             mph_result: Any= MPH_fph.process(image)
             norm_landmarks: list[tuple[float, float]]= extract_lm_from_mph(mph_result, orig_shape=image.shape) # list of shape (86, 2)
-            if len(out_landmarks) == 0 or has3landmarks(mph_result):
+            if len(out_landmarks) == 0 or atleast1hand(mph_result):
                 out_landmarks.append(norm_landmarks)
                 out_annotations.append({
                     KEY_FACE: mph_result.face_landmarks != None,
@@ -1624,7 +1624,7 @@ def extract_lm_from_video(video_filename: str) -> tuple:
                     KEY_LHAND: mph_result.left_hand_landmarks != None,
                     KEY_RHAND: mph_result.right_hand_landmarks != None,
                 })
-            elif not has3landmarks(mph_result) and USE_MOST_RECENT:
+            elif not atleast1hand(mph_result) and USE_MOST_RECENT:
                 out_landmarks.append([(float(el[0]), float(el[1])) for el in out_landmarks[-1]])
                 out_annotations.append({
                     KEY_FACE: bool(out_annotations[-1][KEY_FACE]),
