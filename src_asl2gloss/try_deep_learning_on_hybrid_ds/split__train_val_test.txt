@@ -473,10 +473,10 @@ doctor
     dataset/hybrid_ds_asl_38/videos/70049.mp4     p4
     dataset/hybrid_ds_asl_38/videos/17017.mp4     p5
     dataset/hybrid_ds_asl_38/videos/17016.mp4     p6
-    dataset/hybrid_ds_asl_38/videos/17024.mp4     p7
+    dataset/hybrid_ds_asl_38/videos/65504.mp4     p8
     dataset/hybrid_ds_asl_38/videos/17025.mp4     p7
     dataset/hybrid_ds_asl_38/videos/65503.mp4     p8
-    dataset/hybrid_ds_asl_38/videos/65504.mp4     p8
+    dataset/hybrid_ds_asl_38/videos/17024.mp4     p7
     dataset/hybrid_ds_asl_38/videos/17018.mp4     p9
 
     dataset/hybrid_ds_asl_38/videos/17014.mp4    p10  val
