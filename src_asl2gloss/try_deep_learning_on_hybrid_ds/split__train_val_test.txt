@@ -391,10 +391,10 @@ hurt
     dataset/hybrid_ds_asl_38/videos/70147.mp4                            p5
     dataset/hybrid_ds_asl_38/videos/16631130373956604-HURT.mp4           p6
     dataset/hybrid_ds_asl_38/videos/9086920406108443-HURT.mp4            p7
-    dataset/hybrid_ds_asl_38/videos/5570536346951789-HURT.mp4            p8
-    dataset/hybrid_ds_asl_38/videos/012220954143284501-HURT.mp4          p9
-    dataset/hybrid_ds_asl_38/videos/2609737790861999-HURT.mp4           p10
-    dataset/hybrid_ds_asl_38/videos/39916997099175644-HURT.mp4          p11
+    dataset/hybrid_ds_asl_38/videos/2609737790861999-HURT.mp4            p8
+    dataset/hybrid_ds_asl_38/videos/39916997099175644-HURT.mp4           p9
+    dataset/hybrid_ds_asl_38/videos/5570536346951789-HURT.mp4           p10
+    dataset/hybrid_ds_asl_38/videos/012220954143284501-HURT.mp4         p11
 
     dataset/hybrid_ds_asl_38/videos/28443.mp4                           p12  val
     dataset/hybrid_ds_asl_38/videos/28444.mp4                           p12  val
