@@ -307,10 +307,10 @@ have
     dataset/hybrid_ds_asl_38/videos/26779.mp4     p3
     dataset/hybrid_ds_asl_38/videos/26770.mp4     p4
     dataset/hybrid_ds_asl_38/videos/26768.mp4     p5
-    dataset/hybrid_ds_asl_38/videos/26778.mp4     p6
+    dataset/hybrid_ds_asl_38/videos/26776.mp4     p6
     dataset/hybrid_ds_asl_38/videos/26767.mp4     p7
     dataset/hybrid_ds_asl_38/videos/26766.mp4     p8
-    dataset/hybrid_ds_asl_38/videos/26776.mp4     p9
+    dataset/hybrid_ds_asl_38/videos/26778.mp4     p9
     dataset/hybrid_ds_asl_38/videos/70221.mp4    p10
 
     dataset/hybrid_ds_asl_38/videos/26775.mp4    p11  val
