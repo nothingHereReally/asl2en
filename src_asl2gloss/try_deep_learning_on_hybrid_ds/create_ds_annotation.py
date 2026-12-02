@@ -15,6 +15,8 @@ VIDEO_DIR: Path   = DATASET_DIR /"videos"
 VARIANT_DIR: Path = DATASET_DIR /"variant"
 WHOLE_VID_LANDMARK_DIR: Path= VARIANT_DIR /"landmarks"
 WHOLE_VID_SKELETON_DIR: Path= VARIANT_DIR /"skeletons"
+LANDMARK_DIR: Path= DATASET_DIR /"landmarks"
+SKELETON_DIR: Path= DATASET_DIR /"skeletons"
 
 KEY_G: str= 'gloss'
 
@@ -1947,6 +1949,24 @@ def create_video_annotations() -> None:
     with open(f"{VARIANT_DIR /"landmark.json"}", 'w') as f:
         writeJson(ds_landmark, f, indent=4)
     with open(f"{VARIANT_DIR /"skeleton.json"}", 'w') as f:
+        writeJson(ds_skeleton, f, indent=4)
+
+
+def create_startend_video_annotations() -> None:
+    init_dirs([
+        LANDMARK_DIR,
+        SKELETON_DIR,
+    ])
+
+    ds_landmark, ds_skeleton= process_videos_ds(
+        landmark_dir=LANDMARK_DIR,
+        skeleton_dir=SKELETON_DIR,
+        show_progress=True,
+        use_all_imgs=False,
+    )
+    with open(f"{DATASET_DIR /"landmark.json"}", 'w') as f:
+        writeJson(ds_landmark, f, indent=4)
+    with open(f"{DATASET_DIR /"skeleton.json"}", 'w') as f:
         writeJson(ds_skeleton, f, indent=4)
 
 
