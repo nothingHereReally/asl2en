@@ -12,8 +12,9 @@ from typing import Any
 PROJ_ROOT: Path   = Path(__file__).parent.parent.parent
 DATASET_DIR: Path = PROJ_ROOT /"dataset" /"hybrid_ds_asl_38"
 VIDEO_DIR: Path   = DATASET_DIR /"videos"
-LANDMARK_DIR: Path= DATASET_DIR /"landmarks"
-SKELETON_DIR: Path= DATASET_DIR /"skeletons"
+VARIANT_DIR: Path = DATASET_DIR /"variant"
+WHOLE_VID_LANDMARK_DIR: Path= VARIANT_DIR /"landmarks"
+WHOLE_VID_SKELETON_DIR: Path= VARIANT_DIR /"skeletons"
 
 KEY_G: str= 'gloss'
 
@@ -1683,9 +1684,57 @@ def extract_lm_from_video(video_filename: str) -> tuple[
     return (out_landmarks, out_annotations)
 
 
-def process_videos_ds(show_progress: bool) -> tuple:
-    ds_landmark: list= []
-    ds_skeleton: list= []
+def check_startend(a_video: dict, q_imgs: int, show_prob: bool= False) -> bool:
+    if a_video[KEY_IMGSTART] < -1 or a_video[KEY_IMGSTART] == 0 or a_video[KEY_IMGSTART] >= q_imgs:
+        if show_prob:
+            print(
+                "problem: start should only be -1 or 1 but less than quantity of images.\n" +
+                f"start( {a_video[KEY_IMGSTART]} ) on {a_video[KEY_FILE]}"
+            )
+        return False
+
+    if a_video[KEY_IMGEND] < -1 or a_video[KEY_IMGEND] == 0 or q_imgs < a_video[KEY_IMGEND]:
+        if show_prob:
+            print(
+                "problem: end should only be -1 or 1 but less than quantity of images.\n" +
+                f"end( {a_video[KEY_IMGEND]} ) on {a_video[KEY_FILE]}"
+            )
+        return False
+
+    if a_video[KEY_IMGEND] <= a_video[KEY_IMGSTART]:
+        if show_prob:
+            print(
+                "problem: end should should be greater than start.\n" +
+                f"start {a_video[KEY_IMGSTART]} -- end( {a_video[KEY_IMGEND]} ) --> {a_video[KEY_FILE]}"
+            )
+        return False
+
+    if a_video[KEY_IMGSTART] == -1 and a_video[KEY_IMGEND] != -1:
+        if show_prob:
+            print(
+                "problem: both start and end should be -1 if the other is -1.\n" +
+                f"start {a_video[KEY_IMGSTART]} -- end( {a_video[KEY_IMGEND]} ) --> {a_video[KEY_FILE]}"
+            )
+        return False
+    if a_video[KEY_IMGSTART] != -1 and a_video[KEY_IMGEND] == -1:
+        if show_prob:
+            print(
+                "problem: both start and end should be -1 if the other is -1.\n" +
+                f"start {a_video[KEY_IMGSTART]} -- end( {a_video[KEY_IMGEND]} ) --> {a_video[KEY_FILE]}"
+            )
+        return False
+
+    return True
+
+
+def process_videos_ds(
+    landmark_dir: Path,
+    skeleton_dir: Path,
+    show_progress: bool,
+    use_all_imgs: bool=True
+) -> tuple[list[dict], list[dict]]:
+    ds_landmark: list[dict]= []
+    ds_skeleton: list[dict]= []
     for idx_gloss, a_gloss in enumerate(VIDEO_LIST):
         if show_progress:
             print(
@@ -1717,11 +1766,19 @@ def process_videos_ds(show_progress: bool) -> tuple:
             for a_video in a_gloss[a_split]:
                 video_landmarks, video_annotations= extract_lm_from_video(a_video[KEY_FILE])
                 assert len(video_landmarks) == len(video_annotations)
+                assert check_startend(
+                    a_video=a_video,
+                    q_imgs=len(video_annotations),
+                    show_prob=False,
+                )
+                if not use_all_imgs:
+                    assert a_video[KEY_IMGSTART] != -1
+                    assert a_video[KEY_IMGEND]   != -1
 
-                if a_video[KEY_IMGSTART] != -1 and a_video[KEY_IMGEND] != -1:
-                    pfolder_name: str= f"{a_gloss[KEY_G]}_{a_video[KEY_FILE][:-4]}_{str(a_video[KEY_IMGSTART]).zfill(4)}_{str(a_video[KEY_IMGEND]).zfill(4)}"
-                    landmark_abs_folder: Path= LANDMARK_DIR /pfolder_name
-                    skeleton_abs_folder: Path= SKELETON_DIR /pfolder_name
+                if use_all_imgs or (a_video[KEY_IMGSTART] == -1 and a_video[KEY_IMGEND] == -1):
+                    pfolder_name: str= f"{a_gloss[KEY_G]}_{a_video[KEY_FILE][:-4]}_0001_{str(len(video_annotations)).zfill(4)}"
+                    landmark_abs_folder: Path= landmark_dir /pfolder_name
+                    skeleton_abs_folder: Path= skeleton_dir /pfolder_name
                     landmark_abs_folder.mkdir()
                     skeleton_abs_folder.mkdir()
                     ds_landmark[-1][a_split].append({
@@ -1732,10 +1789,10 @@ def process_videos_ds(show_progress: bool) -> tuple:
                         KEY_PFOLDER: pfolder_name,
                         KEY_SKELETON: [],
                     })
-                    for idx_init0 in range(a_video[KEY_IMGEND] -a_video[KEY_IMGSTART]+1):
+                    for idx_init0 in range(len(video_annotations)):
                         landmark_skeleton_prefix: str= str(idx_init0+1).zfill(8)
-                        landmark: list[tuple[float, float]]=   video_landmarks[   a_video[KEY_IMGSTART]-1   +idx_init0]
-                        annotation: dict=                      video_annotations[ a_video[KEY_IMGSTART]-1   +idx_init0]
+                        landmark: list[tuple[float, float]]=   video_landmarks[   idx_init0]
+                        annotation: dict=                      video_annotations[ idx_init0]
                         with open(f"{landmark_abs_folder /landmark_skeleton_prefix}.npy", 'wb') as f:
                             np.save(f, np.array(landmark))
                         cv2.imwrite(
@@ -1761,9 +1818,14 @@ def process_videos_ds(show_progress: bool) -> tuple:
                             KEY_RHAND: annotation[KEY_RHAND],
                         })
                 else:
-                    pfolder_name: str= f"{a_gloss[KEY_G]}_{a_video[KEY_FILE][:-4]}_0001_{str(len(video_annotations)).zfill(4)}"
-                    landmark_abs_folder: Path= LANDMARK_DIR /pfolder_name
-                    skeleton_abs_folder: Path= SKELETON_DIR /pfolder_name
+                    assert a_video[KEY_IMGSTART] != -1
+                    assert a_video[KEY_IMGSTART] < a_video[KEY_IMGEND]
+                    assert 0 < a_video[KEY_IMGSTART] < len(video_annotations)
+                    assert 0 < a_video[KEY_IMGEND]  <= len(video_annotations)
+
+                    pfolder_name: str= f"{a_gloss[KEY_G]}_{a_video[KEY_FILE][:-4]}_{str(a_video[KEY_IMGSTART]).zfill(4)}_{str(a_video[KEY_IMGEND]).zfill(4)}"
+                    landmark_abs_folder: Path= landmark_dir /pfolder_name
+                    skeleton_abs_folder: Path= skeleton_dir /pfolder_name
                     landmark_abs_folder.mkdir()
                     skeleton_abs_folder.mkdir()
                     ds_landmark[-1][a_split].append({
@@ -1774,10 +1836,10 @@ def process_videos_ds(show_progress: bool) -> tuple:
                         KEY_PFOLDER: pfolder_name,
                         KEY_SKELETON: [],
                     })
-                    for idx_init0 in range(len(video_annotations)):
+                    for idx_init0 in range(a_video[KEY_IMGEND] -a_video[KEY_IMGSTART]+1):
                         landmark_skeleton_prefix: str= str(idx_init0+1).zfill(8)
-                        landmark: list[tuple[float, float]]=   video_landmarks[   idx_init0]
-                        annotation: dict=                      video_annotations[ idx_init0]
+                        landmark: list[tuple[float, float]]=   video_landmarks[   a_video[KEY_IMGSTART]-1   +idx_init0]
+                        annotation: dict=                      video_annotations[ a_video[KEY_IMGSTART]-1   +idx_init0]
                         with open(f"{landmark_abs_folder /landmark_skeleton_prefix}.npy", 'wb') as f:
                             np.save(f, np.array(landmark))
                         cv2.imwrite(
@@ -1861,23 +1923,36 @@ def do_all_files_exist(show_msg: bool) -> bool:
     return len(err_msg) == 0
 
 
-def init_dirs() -> None:
-    if LANDMARK_DIR.exists():
-        raise NotImplementedError(f"Please delete {LANDMARK_DIR}, this will be created for you.")
-    if SKELETON_DIR.exists():
-        raise NotImplementedError(f"Please delete {SKELETON_DIR}, this will be created for you.")
-    LANDMARK_DIR.mkdir()
-    SKELETON_DIR.mkdir()
+def init_dirs(dirs2create: list[Path]) -> None:
+    for a_path in dirs2create:
+        if a_path.exists():
+            raise NotImplementedError(f"Please delete {a_path}, this will be created for you.")
+        a_path.mkdir()
+
+
+def create_video_annotations() -> None:
+    if not VARIANT_DIR.exists():
+        VARIANT_DIR.mkdir()
+    init_dirs([
+        WHOLE_VID_LANDMARK_DIR,
+        WHOLE_VID_SKELETON_DIR,
+    ])
+
+    ds_landmark, ds_skeleton= process_videos_ds(
+        landmark_dir=WHOLE_VID_LANDMARK_DIR,
+        skeleton_dir=WHOLE_VID_SKELETON_DIR,
+        show_progress=True,
+        use_all_imgs=True,
+    )
+    with open(f"{VARIANT_DIR /"landmark.json"}", 'w') as f:
+        writeJson(ds_landmark, f, indent=4)
+    with open(f"{VARIANT_DIR /"skeleton.json"}", 'w') as f:
+        writeJson(ds_skeleton, f, indent=4)
 
 
 def main() -> None:
     if do_all_files_exist(False):
-        init_dirs()
-        ds_landmark, ds_skeleton= process_videos_ds(True)
-        with open(f"{DATASET_DIR /"landmark.json"}", 'w') as f:
-            writeJson(ds_landmark, f, indent=4)
-        with open(f"{DATASET_DIR /"skeleton.json"}", 'w') as f:
-            writeJson(ds_skeleton, f, indent=4)
+        create_video_annotations()
     else:
         do_all_files_exist(True)
 if __name__=="__main__":
