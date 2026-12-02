@@ -1600,7 +1600,7 @@ def atleast1hand(mph_result) -> bool:
 
 def extract_lm_from_video(video_filename: str) -> tuple[
     list[list[tuple[float, float]]],
-    dict
+    list[dict],
 ]:
     '''
     video_filename, eg. file.mp4
@@ -1608,8 +1608,8 @@ def extract_lm_from_video(video_filename: str) -> tuple[
     return a tuple of (out_landmarks, out_annotations)
     '''
     video_data: cv2.VideoCapture= cv2.VideoCapture(f"{VIDEO_DIR /video_filename}")
-    out_landmarks: list= []
-    out_annotations: list= []
+    out_landmarks: list[list[tuple[float, float]]]= []
+    out_annotations: list[dict]= []
     for _ in range(int(video_data.get(cv2.CAP_PROP_FRAME_COUNT))):
         has_img, image= video_data.read()
         if has_img:
