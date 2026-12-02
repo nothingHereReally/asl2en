@@ -1598,7 +1598,10 @@ def atleast1hand(mph_result) -> bool:
            mph_result.right_hand_landmarks != None )
 
 
-def extract_lm_from_video(video_filename: str) -> tuple:
+def extract_lm_from_video(video_filename: str) -> tuple[
+    list[list[tuple[float, float]]],
+    dict
+]:
     '''
     video_filename, eg. file.mp4
     --------------
