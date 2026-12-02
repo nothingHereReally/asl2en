@@ -1617,7 +1617,10 @@ def extract_lm_from_video(video_filename: str) -> tuple[
             if USE_CLAHE:
                 image= apply_clahe(image)
             mph_result: Any= MPH_fph.process(image)
-            norm_landmarks: list[tuple[float, float]]= extract_lm_from_mph(mph_result, orig_shape=image.shape) # list of shape (86, 2)
+            norm_landmarks: list[tuple[float, float]]= extract_lm_from_mph(
+                lmark_mph=mph_result,
+                orig_shape=image.shape
+            ) # list of shape (86, 2)
             if len(out_landmarks) == 0 or atleast1hand(mph_result):
                 out_landmarks.append(norm_landmarks)
                 out_annotations.append({
