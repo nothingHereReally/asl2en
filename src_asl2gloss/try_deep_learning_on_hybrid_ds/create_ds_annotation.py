@@ -13,9 +13,9 @@ from typing import Any
 PROJ_ROOT: Path   = Path(__file__).parent.parent.parent
 DATASET_DIR: Path = PROJ_ROOT /"dataset" /"hybrid_ds_asl_38"
 VIDEO_DIR: Path   = DATASET_DIR /"videos"
-VARIANT_DIR: Path = DATASET_DIR /"variant"
-WHOLE_VID_LANDMARK_DIR: Path= VARIANT_DIR /"landmarks"
-WHOLE_VID_SKELETON_DIR: Path= VARIANT_DIR /"skeletons"
+WHOLE_VID_DIR: Path         = DATASET_DIR /"whole"
+WHOLE_VID_LANDMARK_DIR: Path= WHOLE_VID_DIR /"landmarks"
+WHOLE_VID_SKELETON_DIR: Path= WHOLE_VID_DIR /"skeletons"
 SE_LANDMARK_DIR: Path= DATASET_DIR /"landmarks"
 SE_SKELETON_DIR: Path= DATASET_DIR /"skeletons"
 
@@ -2034,8 +2034,8 @@ def init_dirs(dirs2create: list[Path]) -> None:
 
 
 def create_video_annotations() -> None:
-    if not VARIANT_DIR.exists():
-        VARIANT_DIR.mkdir()
+    if not WHOLE_VID_DIR.exists():
+        WHOLE_VID_DIR.mkdir()
     init_dirs([
         WHOLE_VID_LANDMARK_DIR,
         WHOLE_VID_SKELETON_DIR,
@@ -2047,9 +2047,9 @@ def create_video_annotations() -> None:
         show_progress=True,
         use_all_imgs=True,
     )
-    with open(f"{VARIANT_DIR /"landmark.json"}", 'w') as f:
+    with open(f"{WHOLE_VID_DIR /"landmark.json"}", 'w') as f:
         writeJson(ds_landmark, f, indent=4)
-    with open(f"{VARIANT_DIR /"skeleton.json"}", 'w') as f:
+    with open(f"{WHOLE_VID_DIR /"skeleton.json"}", 'w') as f:
         writeJson(ds_skeleton, f, indent=4)
 
 
@@ -2061,7 +2061,7 @@ def create_startend_video_annotations() -> None:
         SE_SKELETON_DIR,
     ])
 
-    with open(VARIANT_DIR /'landmark.json', 'r') as f:
+    with open(WHOLE_VID_DIR /'landmark.json', 'r') as f:
         landmark_annotations: list[dict]= loadJson(f)
     ds_landmark, ds_skeleton= process2extract_startend(
         landmark_annotations=landmark_annotations,
