@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 
-from json import dump as writeJson
+from json import dump as writeJson, load as loadJson
 from mediapipe.python.solutions.holistic import Holistic
 from pathlib import Path
 from shutil import copy2 as copyfile
@@ -2054,16 +2054,23 @@ def create_video_annotations() -> None:
 
 
 def create_startend_video_annotations() -> None:
+    assert WHOLE_VID_LANDMARK_DIR.exists()
+    assert WHOLE_VID_SKELETON_DIR.exists()
     init_dirs([
         SE_LANDMARK_DIR,
         SE_SKELETON_DIR,
     ])
 
-    ds_landmark, ds_skeleton= process_videos_ds(
-        landmark_dir=SE_LANDMARK_DIR,
-        skeleton_dir=SE_SKELETON_DIR,
+    with open(VARIANT_DIR /'landmark.json', 'r') as f:
+        landmark_annotations: list[dict]= loadJson(f)
+    ds_landmark, ds_skeleton= process2extract_startend(
+        landmark_annotations=landmark_annotations,
+        from_landmark_dir=WHOLE_VID_LANDMARK_DIR,
+        from_skeleton_dir=WHOLE_VID_SKELETON_DIR,
+        annotations=VIDEO_LIST,
+        to_landmark_dir=SE_LANDMARK_DIR,
+        to_skeleton_dir=SE_SKELETON_DIR,
         show_progress=True,
-        use_all_imgs=False,
     )
     with open(f"{DATASET_DIR /"landmark.json"}", 'w') as f:
         writeJson(ds_landmark, f, indent=4)
@@ -2073,7 +2080,8 @@ def create_startend_video_annotations() -> None:
 
 def main() -> None:
     if do_all_files_exist(False):
-        create_video_annotations()
+        # create_video_annotations()
+        create_startend_video_annotations()
     else:
         do_all_files_exist(True)
 if __name__=="__main__":
