@@ -1778,7 +1778,7 @@ def process_videos_ds(
                     assert a_video[KEY_IMGEND]   != -1, f"problem: end: {    a_video[KEY_IMGEND]} -> {a_video[KEY_FILE]}"
 
                 if use_all_imgs or (a_video[KEY_IMGSTART] == -1 and a_video[KEY_IMGEND] == -1):
-                    pfolder_name: str= f"{a_gloss[KEY_G]}_{a_video[KEY_FILE][:-4]}_0001_{str(len(video_annotations)).zfill(4)}"
+                    pfolder_name: str= f"{a_gloss[KEY_G]}_{str(a_video[KEY_FILE][:-4]).replace(' ', '_')}_0001_{str(len(video_annotations)).zfill(4)}"
                     landmark_abs_folder: Path= landmark_dir /pfolder_name
                     skeleton_abs_folder: Path= skeleton_dir /pfolder_name
                     landmark_abs_folder.mkdir()
@@ -1825,7 +1825,7 @@ def process_videos_ds(
                     assert 0 < a_video[KEY_IMGSTART] < len(video_annotations)
                     assert 0 < a_video[KEY_IMGEND]  <= len(video_annotations)
 
-                    pfolder_name: str= f"{a_gloss[KEY_G]}_{a_video[KEY_FILE][:-4]}_{str(a_video[KEY_IMGSTART]).zfill(4)}_{str(a_video[KEY_IMGEND]).zfill(4)}"
+                    pfolder_name: str= f"{a_gloss[KEY_G]}_{str(a_video[KEY_FILE][:-4]).replace(' ', '_')}_{str(a_video[KEY_IMGSTART]).zfill(4)}_{str(a_video[KEY_IMGEND]).zfill(4)}"
                     landmark_abs_folder: Path= landmark_dir /pfolder_name
                     skeleton_abs_folder: Path= skeleton_dir /pfolder_name
                     landmark_abs_folder.mkdir()
