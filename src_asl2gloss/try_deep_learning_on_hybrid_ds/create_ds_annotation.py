@@ -4,6 +4,7 @@ import numpy as np
 from json import dump as writeJson
 from mediapipe.python.solutions.holistic import Holistic
 from pathlib import Path
+from shutil import copy2 as copyfile
 from typing import Any
 
 
@@ -1866,6 +1867,106 @@ def process_videos_ds(
                             KEY_LHAND: annotation[KEY_LHAND],
                             KEY_RHAND: annotation[KEY_RHAND],
                         })
+        if show_progress:
+            print()
+    return (ds_landmark, ds_skeleton)
+
+
+def process2extract_startend(
+    landmark_annotations: list[dict],
+    from_landmark_dir: Path,
+    from_skeleton_dir: Path,
+
+    annotations: list[dict],
+    to_landmark_dir: Path,
+    to_skeleton_dir: Path,
+
+    show_progress: bool,
+) -> tuple[list[dict], list[dict]]:
+    assert len(landmark_annotations) == len(annotations)
+
+    ds_landmark: list[dict]= []
+    ds_skeleton: list[dict]= []
+    for idx_gloss, lm_gloss, se_gloss in zip(
+        range(len(annotations)),
+        landmark_annotations,
+        annotations
+    ):
+        assert lm_gloss[KEY_G] == se_gloss[KEY_G]
+        if show_progress:
+            print(
+                f"Currently processing --> {se_gloss[KEY_G]} --> " +
+                f"{idx_gloss+1} / {len(annotations)} --> " +
+                f"{float(idx_gloss/len(annotations)*100):.4f} %..."
+            )
+
+        ds_landmark.append({
+            KEY_G: se_gloss[KEY_G],
+            KEY_TRAIN: [],
+            KEY_VAL: [],
+            KEY_TEST: [],
+        })
+        ds_skeleton.append({
+            KEY_G: se_gloss[KEY_G],
+            KEY_TRAIN: [],
+            KEY_VAL: [],
+            KEY_TEST: [],
+        })
+        assert len(lm_gloss[KEY_TRAIN]) == len(se_gloss[KEY_TRAIN])
+        assert len(lm_gloss[KEY_VAL])   == len(se_gloss[KEY_VAL])
+        assert len(lm_gloss[KEY_TEST])  == len(se_gloss[KEY_TEST])
+
+        for a_split, q_min_vids in zip(
+            (KEY_TRAIN, KEY_VAL, KEY_TEST),
+            (Q_TRAIN,   Q_VAL,   Q_TEST)
+        ):
+            if show_progress:
+                print(f"    processing {a_split}...")
+
+            assert q_min_vids <= len(se_gloss[a_split]), 'violates quantity videos minimum.'
+            for lm_video, se_video in zip(lm_gloss[a_split], se_gloss[a_split]):
+                assert 0 < se_video[KEY_IMGSTART] < se_video[KEY_IMGEND]
+                assert se_video[KEY_IMGEND] <= len(lm_video[KEY_LANDMARK])
+
+                pfolder_name: str= f"{se_gloss[KEY_G]}_{str(se_video[KEY_FILE][:-4]).replace(' ', '_')}_{str(se_video[KEY_IMGSTART]).zfill(4)}_{str(se_video[KEY_IMGEND]).zfill(4)}"
+                landmark_abs_folder: Path= to_landmark_dir /pfolder_name
+                skeleton_abs_folder: Path= to_skeleton_dir /pfolder_name
+                landmark_abs_folder.mkdir()
+                skeleton_abs_folder.mkdir()
+                ds_landmark[-1][a_split].append({
+                    KEY_PFOLDER: pfolder_name,
+                    KEY_LANDMARK: [],
+                })
+                ds_skeleton[-1][a_split].append({
+                    KEY_PFOLDER: pfolder_name,
+                    KEY_SKELETON: [],
+                })
+                for idx_init0 in range(se_video[KEY_IMGEND] -se_video[KEY_IMGSTART]+1):
+                    landmark_skeleton_prefix: str= str(idx_init0+1).zfill(8)
+                    an_img_details: dict= lm_video[KEY_LANDMARK][se_video[KEY_IMGSTART]-1+idx_init0]
+
+                    copyfile(
+                        src=str(from_landmark_dir /lm_video[KEY_PFOLDER] /an_img_details[KEY_FILE]),
+                        dst=str(landmark_abs_folder /f"{landmark_skeleton_prefix}.npy"),
+                    )
+                    copyfile(
+                        src=str(from_skeleton_dir /lm_video[KEY_PFOLDER] /f"{an_img_details[KEY_FILE][:-4]}.jpg"),
+                        dst=str(skeleton_abs_folder /f"{landmark_skeleton_prefix}.jpg"),
+                    )
+                    ds_landmark[-1][a_split][-1][KEY_LANDMARK].append({
+                        KEY_FILE: f"{landmark_skeleton_prefix}.npy",
+                        KEY_FACE:  an_img_details[KEY_FACE],
+                        KEY_POSE:  an_img_details[KEY_POSE],
+                        KEY_LHAND: an_img_details[KEY_LHAND],
+                        KEY_RHAND: an_img_details[KEY_RHAND],
+                    })
+                    ds_skeleton[-1][a_split][-1][KEY_SKELETON].append({
+                        KEY_FILE: f"{landmark_skeleton_prefix}.jpg",
+                        KEY_FACE:  an_img_details[KEY_FACE],
+                        KEY_POSE:  an_img_details[KEY_POSE],
+                        KEY_LHAND: an_img_details[KEY_LHAND],
+                        KEY_RHAND: an_img_details[KEY_RHAND],
+                    })
         if show_progress:
             print()
     return (ds_landmark, ds_skeleton)
