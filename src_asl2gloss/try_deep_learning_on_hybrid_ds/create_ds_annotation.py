@@ -15,8 +15,8 @@ VIDEO_DIR: Path   = DATASET_DIR /"videos"
 VARIANT_DIR: Path = DATASET_DIR /"variant"
 WHOLE_VID_LANDMARK_DIR: Path= VARIANT_DIR /"landmarks"
 WHOLE_VID_SKELETON_DIR: Path= VARIANT_DIR /"skeletons"
-LANDMARK_DIR: Path= DATASET_DIR /"landmarks"
-SKELETON_DIR: Path= DATASET_DIR /"skeletons"
+SE_LANDMARK_DIR: Path= DATASET_DIR /"landmarks"
+SE_SKELETON_DIR: Path= DATASET_DIR /"skeletons"
 
 KEY_G: str= 'gloss'
 
@@ -1954,13 +1954,13 @@ def create_video_annotations() -> None:
 
 def create_startend_video_annotations() -> None:
     init_dirs([
-        LANDMARK_DIR,
-        SKELETON_DIR,
+        SE_LANDMARK_DIR,
+        SE_SKELETON_DIR,
     ])
 
     ds_landmark, ds_skeleton= process_videos_ds(
-        landmark_dir=LANDMARK_DIR,
-        skeleton_dir=SKELETON_DIR,
+        landmark_dir=SE_LANDMARK_DIR,
+        skeleton_dir=SE_SKELETON_DIR,
         show_progress=True,
         use_all_imgs=False,
     )
