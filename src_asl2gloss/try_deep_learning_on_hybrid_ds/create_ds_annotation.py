@@ -1774,8 +1774,8 @@ def process_videos_ds(
                     show_prob=False,
                 )
                 if not use_all_imgs:
-                    assert a_video[KEY_IMGSTART] != -1
-                    assert a_video[KEY_IMGEND]   != -1
+                    assert a_video[KEY_IMGSTART] != -1, f"problem: start: {a_video[KEY_IMGSTART]} -> {a_video[KEY_FILE]}"
+                    assert a_video[KEY_IMGEND]   != -1, f"problem: end: {    a_video[KEY_IMGEND]} -> {a_video[KEY_FILE]}"
 
                 if use_all_imgs or (a_video[KEY_IMGSTART] == -1 and a_video[KEY_IMGEND] == -1):
                     pfolder_name: str= f"{a_gloss[KEY_G]}_{a_video[KEY_FILE][:-4]}_0001_{str(len(video_annotations)).zfill(4)}"
