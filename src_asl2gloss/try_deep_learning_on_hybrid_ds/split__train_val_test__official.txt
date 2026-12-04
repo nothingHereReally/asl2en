@@ -189,3 +189,24 @@ candy
 
     train 8 -- val 1 -- test 5
 
+cousin
+    dataset/hybrid_ds_asl_38/videos/13640.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/13641.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/13642.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/13631.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/13632.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/13647.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/13648.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/13646.mp4     p3
+
+    dataset/hybrid_ds_asl_38/videos/13644.mp4     p4 val
+    dataset/hybrid_ds_asl_38/videos/13645.mp4     p4 val
+
+    dataset/hybrid_ds_asl_38/videos/13643.mp4     p5 test
+    dataset/hybrid_ds_asl_38/videos/13630.mp4     p6 test
+    dataset/hybrid_ds_asl_38/videos/13633.mp4     p7 test
+    dataset/hybrid_ds_asl_38/videos/65415.mp4     p8 test
+    dataset/hybrid_ds_asl_38/videos/67535.mp4     p9 test
+
+    train 3 -- val 1 -- test 5
+
