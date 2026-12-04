@@ -546,3 +546,24 @@ head
 
     train 8 -- val 1 -- test 5
 
+nose
+    08859205707077078-NOSE.mp4        p1
+    6032656220146979-NOSE.mp4         p2
+    11213721786275399-NOSE.mp4        p3
+    2691787200603868-NOSE.mp4         p4
+    37138484525407467-NOSE.mp4        p5
+    12789189992227112-NOSE.mp4        p6
+    09217547618470956-NOSE.mp4        p7
+    33334259968320534-NOSE.mp4        p8
+
+    27763818780548877-NOSE.mp4        p9  val
+    2649632981009986-NOSE.mp4        p10  val
+
+    6652814499755777-NOSE.mp4        p11  test
+    388468441362549-NOSE.mp4         p12  test
+    388068410054895-NOSE.mp4         p13  test
+    05530025137611427-NOSE.mp4       p14  test
+    11100447586620077-NOSE.mp4       p15  test
+
+    train 8 -- val 2 -- test 5
+
