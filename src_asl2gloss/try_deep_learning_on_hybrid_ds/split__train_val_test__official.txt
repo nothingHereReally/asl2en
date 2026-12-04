@@ -378,3 +378,24 @@ hurt
 
     train 8 -- val 1 -- test 4
 
+fever
+    dataset/hybrid_ds_asl_38/videos/78221.mp4    p1
+    dataset/hybrid_ds_asl_38/videos/78222.mp4    p1
+    dataset/hybrid_ds_asl_38/videos/78223.mp4    p2
+    dataset/hybrid_ds_asl_38/videos/78224.mp4    p2
+    dataset/hybrid_ds_asl_38/videos/78225.mp4    p2
+    dataset/hybrid_ds_asl_38/videos/81253.mp4    p3
+    dataset/hybrid_ds_asl_38/videos/81254.mp4    p3
+    dataset/hybrid_ds_asl_38/videos/81255.mp4    p4
+
+    dataset/hybrid_ds_asl_38/videos/78219.mp4    p5  val
+    dataset/hybrid_ds_asl_38/videos/78220.mp4    p5  val
+
+    dataset/hybrid_ds_asl_38/videos/78226.mp4    p6  test
+    dataset/hybrid_ds_asl_38/videos/81249.mp4    p7  test
+    dataset/hybrid_ds_asl_38/videos/81252.mp4    p7  test
+    dataset/hybrid_ds_asl_38/videos/81250.mp4    p8  test
+    dataset/hybrid_ds_asl_38/videos/81251.mp4    p9  test
+
+    train 4 -- val 1 -- test 4
+
