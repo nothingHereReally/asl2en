@@ -262,12 +262,12 @@ VIDEO_LIST: list[dict]= [
             {KEY_FILE: "63219.mp4", KEY_IMGSTART:   4, KEY_IMGEND:  66,},
         ],
         KEY_VAL: [
-            {KEY_FILE: "63238.mp4", KEY_IMGSTART:   1, KEY_IMGEND:  24,},
+            {KEY_FILE: "63238.mp4", KEY_IMGSTART:   2, KEY_IMGEND:  24,},
             {KEY_FILE: "69534.mp4", KEY_IMGSTART:   1, KEY_IMGEND:  23,},
         ],
         KEY_TEST: [
             {KEY_FILE: "68890.mp4", KEY_IMGSTART:   1, KEY_IMGEND:  34,},
-            {KEY_FILE: "63233.mp4", KEY_IMGSTART:   1, KEY_IMGEND:  55,},
+            {KEY_FILE: "63233.mp4", KEY_IMGSTART:   2, KEY_IMGEND:  55,},
             {KEY_FILE: "63226.mp4", KEY_IMGSTART:   1, KEY_IMGEND:  20,},
             {KEY_FILE: "63225.mp4", KEY_IMGSTART:   1, KEY_IMGEND:  27,},
             {KEY_FILE: "63230.mp4", KEY_IMGSTART:   1, KEY_IMGEND:  18,},
