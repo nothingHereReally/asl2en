@@ -1595,6 +1595,13 @@ def apply_clahe(image_rgb: cv2.typing.MatLike) -> cv2.typing.MatLike:
     )
 
 
+def ann_atleast1hand(annotation: dict) -> bool:
+    return annotation[KEY_FACE] and \
+           annotation[KEY_POSE] and \
+           ( annotation[KEY_LHAND] or \
+           annotation[KEY_RHAND] )
+
+
 def atleast1hand(mph_result) -> bool:
     return mph_result.face_landmarks != None and \
            mph_result.pose_landmarks != None and \
@@ -2076,6 +2083,145 @@ def create_startend_video_annotations() -> None:
         writeJson(ds_landmark, f, indent=4)
     with open(f"{DATASET_DIR /"skeleton.json"}", 'w') as f:
         writeJson(ds_skeleton, f, indent=4)
+
+
+def min_images(videos: list[dict]) -> dict:
+    q_imgs_list: list[int]= [len(el[KEY_LANDMARK]) for el in videos]
+    min_value: int= min(q_imgs_list)
+
+    return {
+        'min': min_value,
+        'index_video': q_imgs_list.index( min_value )
+    }
+def max_images(videos: list[dict]) -> dict:
+    q_imgs_list: list[int]= [len(el[KEY_LANDMARK]) for el in videos]
+    max_value: int= max(q_imgs_list)
+
+    return {
+        'max': max_value,
+        'index_video': q_imgs_list.index( max_value )
+    }
+def min_images_hand(videos: list[dict]) -> dict:
+    details: dict= {
+        'min': 999_999,
+        'index_video': -1,
+    }
+    for idx_video, a_video in enumerate(videos):
+        q_images_atleast1hand: int= list(filter(
+            lambda x: (x[KEY_LHAND] or x[KEY_RHAND]) and x[KEY_FACE] and x[KEY_POSE],
+            a_video[KEY_LANDMARK],
+        )).__len__()
+        if q_images_atleast1hand<details['min']:
+            details= {
+                'min': q_images_atleast1hand,
+                'index_video': idx_video,
+            }
+
+    return details
+def max_images_hand(videos: list[dict]) -> dict:
+    details: dict= {
+        'max': 0,
+        'index_video': -1,
+    }
+    for idx_video, a_video in enumerate(videos):
+        q_images_atleast1hand: int= list(filter(
+            lambda x: (x[KEY_LHAND] or x[KEY_RHAND]) and x[KEY_FACE] and x[KEY_POSE],
+            a_video[KEY_LANDMARK],
+        )).__len__()
+        if q_images_atleast1hand>details['max']:
+            details= {
+                'max': q_images_atleast1hand,
+                'index_video': idx_video,
+            }
+
+    return details
+def min_images_2hand(videos: list[dict]) -> dict:
+    details: dict= {
+        'min': 999_999,
+        'index_video': -1,
+    }
+    for idx_video, a_video in enumerate(videos):
+        q_images2hand: int= list(filter(
+            lambda x: (x[KEY_LHAND] and x[KEY_RHAND]) and x[KEY_FACE] and x[KEY_POSE],
+            a_video[KEY_LANDMARK],
+        )).__len__()
+        if q_images2hand<details['min']:
+            details= {
+                'min': q_images2hand,
+                'index_video': idx_video,
+            }
+
+    return details
+def max_images_2hand(videos: list[dict]) -> dict:
+    details: dict= {
+        'max': 0,
+        'index_video': -1,
+    }
+    for idx_video, a_video in enumerate(videos):
+        q_images2hand: int= list(filter(
+            lambda x: (x[KEY_LHAND] and x[KEY_RHAND]) and x[KEY_FACE] and x[KEY_POSE],
+            a_video[KEY_LANDMARK],
+        )).__len__()
+        if q_images2hand>details['max']:
+            details= {
+                'max': q_images2hand,
+                'index_video': idx_video,
+            }
+
+    return details
+def is_ok_ds_atleast1hand(
+    lm_annotations: list[dict],
+    show_dist: bool,
+    show_problem: bool
+) -> bool:
+    err_msg: list[str]= []
+    for a_gloss in lm_annotations:
+        for a_split, min_q in zip(
+            (KEY_TRAIN, KEY_VAL, KEY_TEST),
+            (Q_TRAIN,   Q_VAL,   Q_TEST),
+        ):
+            q_vids: int= len(a_gloss[a_split])
+            assert min_q <= q_vids, f"problem: {a_gloss[KEY_G]} on {a_split} has {q_vids} videos -> should at least be {min_q}"
+
+            if show_dist:
+                print(f"{a_gloss[KEY_G]} -- {a_split} -- images count")
+
+                min_imgs: dict= min_images(a_gloss[a_split])
+                max_imgs: dict= max_images(a_gloss[a_split])
+                print(f"    min images: {min_imgs['min']} @index {min_imgs['index_video']}")
+                print(f"    max images: {max_imgs['max']} @index {max_imgs['index_video']}")
+
+                min_imgs= min_images_hand(a_gloss[a_split])
+                max_imgs= max_images_hand(a_gloss[a_split])
+                print(f"    min images at least 1 hand: {min_imgs['min']} @index {min_imgs['index_video']}")
+                print(f"    max images at least 1 hand: {max_imgs['max']} @index {max_imgs['index_video']}")
+
+                min_imgs= min_images_2hand(a_gloss[a_split])
+                max_imgs= max_images_2hand(a_gloss[a_split])
+                min_msg: str= ''
+                if min_imgs['index_video'] == -1 or min_imgs['min'] == 0:
+                    min_msg= 'no video that has 2 hands'
+                else:
+                    min_msg= f"{min_imgs['min']} @index {min_imgs['index_video']}"
+                max_msg: str= ''
+                if max_imgs['index_video'] == -1 or max_imgs['max'] == 0:
+                    max_msg= 'no video that has 2 hands'
+                else:
+                    max_msg= f"{max_imgs['max']} @index {max_imgs['index_video']}"
+                print(f"    min images 2 hand: {min_msg}")
+                print(f"    max images 2 hand: {max_msg}")
+
+                print()
+
+            for a_video in a_gloss[a_split]:
+                for an_img_detail in a_video[KEY_LANDMARK]:
+                    if not ann_atleast1hand(an_img_detail):
+                        err_msg.append(f"problem: {a_video[KEY_PFOLDER]} has {an_img_detail[KEY_FILE]} -> no hand")
+    if show_problem and 0 < len(err_msg):
+        for msg in err_msg:
+            print(msg)
+
+    return 0 == len(err_msg)
 
 
 def main() -> None:
