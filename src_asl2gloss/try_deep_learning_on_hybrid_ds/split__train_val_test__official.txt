@@ -210,3 +210,24 @@ cousin
 
     train 3 -- val 1 -- test 5
 
+mine_my
+    dataset/hybrid_ds_asl_38/videos/37471.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/36140.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/37472.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/36141.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/37476.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/36145.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/37469.mp4     p4
+    dataset/hybrid_ds_asl_38/videos/36139.mp4     p4
+
+    dataset/hybrid_ds_asl_38/videos/37477.mp4     p5  val
+    dataset/hybrid_ds_asl_38/videos/36146.mp4     p5  val
+
+    dataset/hybrid_ds_asl_38/videos/36144.mp4     p6  test
+    dataset/hybrid_ds_asl_38/videos/37464.mp4     p7  test
+    dataset/hybrid_ds_asl_38/videos/37473.mp4     p8  test
+    dataset/hybrid_ds_asl_38/videos/36142.mp4     p8  test
+    dataset/hybrid_ds_asl_38/videos/37470.mp4     p9  test
+
+    train 4 -- val 1 -- test 4
+
