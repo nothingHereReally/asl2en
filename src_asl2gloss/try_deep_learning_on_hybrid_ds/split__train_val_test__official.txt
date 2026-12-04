@@ -42,3 +42,24 @@ drink
 
     train 3 -- val 2 -- test 5
 
+computer
+    dataset/hybrid_ds_asl_38/videos/12314.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/12318.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/81241.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/81242.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/12331.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/12336.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/69054.mp4     p4
+    dataset/hybrid_ds_asl_38/videos/68028.mp4     p5
+
+    dataset/hybrid_ds_asl_38/videos/81234.mp4     p6 val
+    dataset/hybrid_ds_asl_38/videos/81235.mp4     p6 val
+
+    dataset/hybrid_ds_asl_38/videos/12306.mp4     p7 test
+    dataset/hybrid_ds_asl_38/videos/12326.mp4     p8 test
+    dataset/hybrid_ds_asl_38/videos/12321.mp4     p9 test
+    dataset/hybrid_ds_asl_38/videos/12322.mp4     p9 test
+    dataset/hybrid_ds_asl_38/videos/12312.mp4    p10 test
+
+    train 5 -- val 1 -- test 4
+
