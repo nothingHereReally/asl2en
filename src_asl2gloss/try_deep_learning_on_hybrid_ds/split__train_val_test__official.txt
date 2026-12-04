@@ -231,3 +231,24 @@ mine_my
 
     train 4 -- val 1 -- test 4
 
+me
+    dataset/hybrid_ds_asl_38/videos/35545.mp4                       p1
+    dataset/hybrid_ds_asl_38/videos/6366246076484883-ME.mp4         p2
+    dataset/hybrid_ds_asl_38/videos/6411588958209695-ME.mp4         p3
+    dataset/hybrid_ds_asl_38/videos/8334054758517455-ME.mp4         p4
+    dataset/hybrid_ds_asl_38/videos/5706413352425115-ME.mp4         p5
+    dataset/hybrid_ds_asl_38/videos/2576140497310784-ME.mp4         p6
+    dataset/hybrid_ds_asl_38/videos/7378759651365803-ME.mp4         p7
+    dataset/hybrid_ds_asl_38/videos/4545746926162382-ME.mp4         p8
+
+    dataset/hybrid_ds_asl_38/videos/35267.mp4                       p9  val
+    dataset/hybrid_ds_asl_38/videos/35548.mp4                      p10  val
+
+    dataset/hybrid_ds_asl_38/videos/35546.mp4                      p11  test
+    dataset/hybrid_ds_asl_38/videos/35547.mp4                      p12  test
+    dataset/hybrid_ds_asl_38/videos/6882259554153813-seedME.mp4    p13  test
+    dataset/hybrid_ds_asl_38/videos/35544.mp4                      p14  test
+    dataset/hybrid_ds_asl_38/videos/35549.mp4                      p15  test
+
+    train 8 -- val 2 -- test 5
+
