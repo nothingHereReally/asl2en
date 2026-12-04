@@ -294,3 +294,24 @@ have
 
     train 8 -- val 1 -- test 5
 
+need
+    dataset/hybrid_ds_asl_38/videos/37887.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/37888.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/37889.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/37891.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/37879.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/37886.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/37894.mp4     p4
+    dataset/hybrid_ds_asl_38/videos/67925.mp4     p5
+
+    dataset/hybrid_ds_asl_38/videos/37884.mp4     p6 val
+    dataset/hybrid_ds_asl_38/videos/37885.mp4     p7 val
+
+    dataset/hybrid_ds_asl_38/videos/37881.mp4     p8 test
+    dataset/hybrid_ds_asl_38/videos/37883.mp4     p9 test
+    dataset/hybrid_ds_asl_38/videos/37882.mp4    p10 test
+    dataset/hybrid_ds_asl_38/videos/68544.mp4    p11 test
+    dataset/hybrid_ds_asl_38/videos/70237.mp4    p12 test
+
+    train 5 -- val 2 -- test 5
+
