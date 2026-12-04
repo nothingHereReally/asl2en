@@ -1,3 +1,56 @@
+-- distribution of participants
+-------------------------------
+-- 8 vidoes training
+-- 2 videos validation
+-- 5 videos testing
+-- no participant mixing per split
+---- ie. on a gloss -> people on train
+---- only on train and not on val and test ;
+---- for val only on val not exist on train/test
+------------------------------------------------
+-- overall distribution of unique participants
+book          -- train 6 -- val 2 -- test 5
+drink         -- train 3 -- val 2 -- test 5
+computer      -- train 5 -- val 1 -- test 4
+before        -- train 4 -- val 2 -- test 4
+chair         -- train 7 -- val 2 -- test 5
+go            -- train 5 -- val 2 -- test 5
+clothes       -- train 5 -- val 2 -- test 5
+who           -- train 7 -- val 2 -- test 5
+candy         -- train 8 -- val 1 -- test 5
+cousin        -- train 3 -- val 1 -- test 5
+mine_my       -- train 4 -- val 1 -- test 4
+me            -- train 8 -- val 2 -- test 5
+stomach       -- train 7 -- val 2 -- test 4
+have          -- train 8 -- val 1 -- test 5
+need          -- train 5 -- val 2 -- test 5
+see           -- train 8 -- val 2 -- test 5
+feel          -- train 6 -- val 2 -- test 5
+hurt          -- train 8 -- val 1 -- test 4
+fever         -- train 4 -- val 1 -- test 4
+dizzy         -- train 5 -- val 2 -- test 5
+headache      -- train 5 -- val 2 -- test 4
+doctor        -- train 7 -- val 1 -- test 4
+body          -- train 8 -- val 2 -- test 5
+ear           -- train 8 -- val 2 -- test 5
+eyes          -- train 8 -- val 2 -- test 5
+head          -- train 8 -- val 1 -- test 5
+nose          -- train 8 -- val 2 -- test 5
+chin          -- train 8 -- val 2 -- test 5
+gum           -- train 7 -- val 1 -- test 5
+mouth         -- train 8 -- val 2 -- test 5
+neck          -- train 8 -- val 1 -- test 5
+tongue        -- train 8 -- val 2 -- test 5
+arm           -- train 8 -- val 2 -- test 5
+finger        -- train 8 -- val 1 -- test 5
+hands         -- train 8 -- val 1 -- test 5
+heart         -- train 8 -- val 2 -- test 5
+lungs         -- train 8 -- val 2 -- test 5
+shoulder      -- train 8 -- val 1 -- test 4
+
+
+
+
 -- 38 ASL gloss
 -----------------
 book
@@ -735,7 +788,7 @@ hands
 
     train 8 -- val 1 -- test 5
 
-heart-body
+heart
     6466497454416145-HEARTBODY.mp4      p1
     5710813665222216-HEARTBODY.mp4      p2
     561963088245941-HEARTBODY.mp4       p3
