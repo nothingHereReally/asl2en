@@ -168,3 +168,24 @@ who
 
     train 7 -- val 2 -- test 5
 
+candy
+    dataset/hybrid_ds_asl_38/videos/08919.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/08921.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/08928.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/65299.mp4     p4
+    dataset/hybrid_ds_asl_38/videos/68018.mp4     p5
+    dataset/hybrid_ds_asl_38/videos/67468.mp4     p6
+    dataset/hybrid_ds_asl_38/videos/68790.mp4     p7
+    dataset/hybrid_ds_asl_38/videos/70326.mp4     p8
+
+    dataset/hybrid_ds_asl_38/videos/08926.mp4     p9 val
+    dataset/hybrid_ds_asl_38/videos/08927.mp4     p9 val
+
+    dataset/hybrid_ds_asl_38/videos/08925.mp4    p10 test
+    dataset/hybrid_ds_asl_38/videos/08929.mp4    p11 test
+    dataset/hybrid_ds_asl_38/videos/08923.mp4    p12 test
+    dataset/hybrid_ds_asl_38/videos/08916.mp4    p13 test
+    dataset/hybrid_ds_asl_38/videos/08915.mp4    p14 test
+
+    train 8 -- val 1 -- test 5
+
