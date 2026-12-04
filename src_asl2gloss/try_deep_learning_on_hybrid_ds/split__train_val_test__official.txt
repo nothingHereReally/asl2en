@@ -567,3 +567,24 @@ nose
 
     train 8 -- val 2 -- test 5
 
+chin
+    45798047890015803-CHIN 2.mp4        p1
+    11642380273775732-CHIN 2.mp4        p2
+    5804474557706663-CHIN 2.mp4         p3
+    45079112918929276-CHIN 2.mp4        p4
+    7489397758558725-CHIN 2.mp4         p5
+    6126017782493465-CHIN 2.mp4         p6
+    25405637892250943-CHIN 2.mp4        p7
+    3969659858373005-CHIN 2.mp4         p8
+
+    1921109044689493-CHIN 2.mp4         p9  val
+    3145184748224372-CHIN 2.mp4        p10  val
+
+    09176723865512693-CHIN 2.mp4       p11  test
+    22956006243428684-CHIN 2.mp4       p12  test
+    6388058030166044-CHIN 2.mp4        p13  test
+    09101309522440815-CHIN 2.mp4       p14  test
+    7475699875205186-seedCHIN 2.mp4    p15  test
+
+    train 8 -- val 2 -- test 5
+
