@@ -651,3 +651,24 @@ neck
 
     train 8 -- val 1 -- test 5
 
+tongue
+    16538366877078858-TONGUE.mp4        p1
+    2928599376925225-TONGUE.mp4         p2
+    4578141062450063-TONGUE.mp4         p3
+    1731074372958592-TONGUE.mp4         p4
+    5322853783203081-TONGUE.mp4         p5
+    3766203415307263-TONGUE.mp4         p6
+    44185907261489477-TONGUE.mp4        p7
+    29312176513514654-TONGUE.mp4        p8
+
+    7378948905149243-TONGUE.mp4         p9  val
+    5125705967911591-TONGUE.mp4        p10  val
+
+    25040182027203084-TONGUE.mp4       p11  test
+    2995978175034413-TONGUE.mp4        p12  test
+    11388872998746447-TONGUE.mp4       p13  test
+    10952554539506631-TONGUE.mp4       p14  test
+    3180818311436544-TONGUE.mp4        p15  test
+
+    train 8 -- val 2 -- test 5
+
