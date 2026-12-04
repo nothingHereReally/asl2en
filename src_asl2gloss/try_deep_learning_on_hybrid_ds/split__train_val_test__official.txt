@@ -756,3 +756,24 @@ heart-body
 
     train 8 -- val 2 -- test 5
 
+lungs
+    5830051383767008-LUNGS.mp4      p1
+    982114265618838-LUNGS.mp4       p2
+    07014496526883707-LUNGS.mp4     p3
+    25611976222926836-LUNGS.mp4     p4
+    2960784973349957-LUNGS.mp4      p5
+    5915817261595504-LUNGS.mp4      p6
+    5064445532351614-LUNGS.mp4      p7
+    5351840003920145-LUNGS.mp4      p8
+
+    5647565128465428-LUNGS.mp4      p9  val
+    17927180292408784-LUNGS.mp4    p10  val
+
+    5897532389009943-LUNGS.mp4     p11  test
+    3156394499603383-LUNGS.mp4     p12  test
+    5847004858651264-LUNGS.mp4     p13  test
+    03926378975519795-LUNGS.mp4    p14  test
+    1361388675596844-LUNGS.mp4     p15  test
+
+    train 8 -- val 2 -- test 5
+
