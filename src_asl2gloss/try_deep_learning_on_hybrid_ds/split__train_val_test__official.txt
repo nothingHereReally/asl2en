@@ -777,3 +777,23 @@ lungs
 
     train 8 -- val 2 -- test 5
 
+shoulder
+    5030770445869783-SHOULDER.mp4        p1
+    0015823648451052108-SHOULDER.mp4     p2
+    5375547392845288-SHOULDER.mp4        p3
+    620816222847451-SHOULDER.mp4         p4
+    33812397275866224-SHOULDER.mp4       p5
+    6101256568316258-SHOULDER.mp4        p6
+    6045076691946099-SHOULDER.mp4        p7
+    286056050097667-SHOULDER.mp4         p8
+
+    33477858047544085-SHOULDER.mp4       p9  val
+    564853635851184-SHOULDER.mp4         p9  val
+
+    08082334261631097-SHOULDER.mp4      p10  test
+    0752008538127451-SHOULDER.mp4       p10  test
+    5688080856457567-SHOULDER.mp4       p11  test
+    5366284286897927-SHOULDER.mp4       p12  test
+    372842197823239-SHOULDER.mp4        p13  test
+
+    train 8 -- val 1 -- test 4
