@@ -21,3 +21,24 @@ book
 
     train 6 -- val 2 -- test 5
 
+drink
+    dataset/hybrid_ds_asl_38/videos/70173.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/68042.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/68041.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/17725.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/17726.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/17729.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/17731.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/17730.mp4     p3
+
+    dataset/hybrid_ds_asl_38/videos/17712.mp4     p4 val
+    dataset/hybrid_ds_asl_38/videos/17734.mp4     p5 val
+
+    dataset/hybrid_ds_asl_38/videos/17710.mp4     p6 test
+    dataset/hybrid_ds_asl_38/videos/69302.mp4     p7 test
+    dataset/hybrid_ds_asl_38/videos/68538.mp4     p8 test
+    dataset/hybrid_ds_asl_38/videos/68660.mp4     p9 test
+    dataset/hybrid_ds_asl_38/videos/17727.mp4    p10 test
+
+    train 3 -- val 2 -- test 5
+
