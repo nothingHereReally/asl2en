@@ -2227,7 +2227,20 @@ def is_ok_ds_atleast1hand(
 def main() -> None:
     if do_all_files_exist(False):
         # create_video_annotations()
-        create_startend_video_annotations()
+        # create_startend_video_annotations()
+        with open(DATASET_DIR /'landmark.json', 'r') as f:
+            lm_annotations: list[dict]= loadJson(f)
+        is_ok: bool= is_ok_ds_atleast1hand(
+            lm_annotations=lm_annotations,
+            show_dist=True,
+            show_problem=True,
+        )
+        if is_ok:
+            print('---------------------------------------------------------')
+            print('-- all videos good -> has at least 1 hand on each images')
+            print('---------------------------------------------------------')
+        else:
+            print('-- has problem on video/s')
     else:
         do_all_files_exist(True)
 if __name__=="__main__":
