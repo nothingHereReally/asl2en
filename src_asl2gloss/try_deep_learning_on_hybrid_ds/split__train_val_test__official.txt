@@ -504,3 +504,24 @@ ear
 
     train 8 -- val 2 -- test 5
 
+eyes
+    dataset/hybrid_ds_asl_38/videos/4799020574000763-EYES.mp4         p1
+    dataset/hybrid_ds_asl_38/videos/1417646504520429-EYES.mp4         p2
+    dataset/hybrid_ds_asl_38/videos/06163237568266666-EYES.mp4        p3
+    dataset/hybrid_ds_asl_38/videos/0259965808147955-EYES.mp4         p4
+    dataset/hybrid_ds_asl_38/videos/32332228660933526-EYES.mp4        p5
+    dataset/hybrid_ds_asl_38/videos/32695601160288645-EYES.mp4        p6
+    dataset/hybrid_ds_asl_38/videos/0825936687116755-EYES.mp4         p7
+    dataset/hybrid_ds_asl_38/videos/015907943367508448-EYES.mp4       p8
+
+    dataset/hybrid_ds_asl_38/videos/4798839631383074-EYES.mp4         p9  val
+    dataset/hybrid_ds_asl_38/videos/18542508287605441-EYES.mp4       p10  val
+
+    dataset/hybrid_ds_asl_38/videos/09936405951023719-EYES.mp4       p11  test
+    dataset/hybrid_ds_asl_38/videos/23137361727286043-EYES.mp4       p12  test
+    dataset/hybrid_ds_asl_38/videos/3703962814561417-EYES.mp4        p13  test
+    dataset/hybrid_ds_asl_38/videos/31593048576495075-EYES.mp4       p14  test
+    dataset/hybrid_ds_asl_38/videos/4324249049090094-EYES.mp4        p15  test
+
+    train 8 -- val 2 -- test 5
+
