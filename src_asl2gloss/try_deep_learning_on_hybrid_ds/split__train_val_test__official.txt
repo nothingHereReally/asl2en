@@ -105,3 +105,24 @@ chair
 
     train 7 -- val 2 -- test 5
 
+go
+    dataset/hybrid_ds_asl_38/videos/24969.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/24970.mp4     p1
+    dataset/hybrid_ds_asl_38/videos/24857.mp4     p2
+    dataset/hybrid_ds_asl_38/videos/24954.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/24955.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/24956.mp4     p3
+    dataset/hybrid_ds_asl_38/videos/24947.mp4     p4
+    dataset/hybrid_ds_asl_38/videos/24941.mp4     p5
+
+    dataset/hybrid_ds_asl_38/videos/24948.mp4     p6  val
+    dataset/hybrid_ds_asl_38/videos/24951.mp4     p7  val
+
+    dataset/hybrid_ds_asl_38/videos/24940.mp4     p8 test
+    dataset/hybrid_ds_asl_38/videos/24946.mp4     p9 test
+    dataset/hybrid_ds_asl_38/videos/65824.mp4    p10 test
+    dataset/hybrid_ds_asl_38/videos/67715.mp4    p11 test
+    dataset/hybrid_ds_asl_38/videos/69345.mp4    p12 test
+
+    train 5 -- val 2 -- test 5
+
