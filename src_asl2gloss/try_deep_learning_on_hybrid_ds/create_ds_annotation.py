@@ -2097,6 +2097,24 @@ def create_startend_video_annotations() -> None:
         writeJson(ds_skeleton, f, indent=4)
 
 
+def check_images_n_hands() -> None:
+    with open(DATASET_DIR /'landmark.json', 'r') as f:
+        lm_annotations: list[dict]= loadJson(f)
+    for idx in range(len(lm_annotations)):
+        lm_annotations[idx][KEY_TRAIN]= lm_annotations[idx][KEY_TRAIN][:Q_TRAIN]
+    is_ok: bool= is_ok_ds_atleast1hand(
+        lm_annotations=lm_annotations,
+        show_dist=True,
+        show_problem=True,
+    )
+    if is_ok:
+        print('---------------------------------------------------------')
+        print('-- all videos good -> has at least 1 hand on each images')
+        print('---------------------------------------------------------')
+    else:
+        print('-- has problem on video/s')
+
+
 def min_images(videos: list[dict]) -> dict:
     q_imgs_list: list[int]= [len(el[KEY_LANDMARK]) for el in videos]
     min_value: int= min(q_imgs_list)
@@ -2289,27 +2307,13 @@ def main() -> None:
     if do_all_files_exist(False):
         # create_video_annotations()
         # create_startend_video_annotations()
+        check_images_n_hands()
 
 
-        # with open(DATASET_DIR /'landmark.json', 'r') as f:
-        #     lm_annotations: list[dict]= loadJson(f)
-        # is_ok: bool= is_ok_ds_atleast1hand(
-        #     lm_annotations=lm_annotations,
-        #     show_dist=True,
-        #     show_problem=True,
-        # )
-        # if is_ok:
-        #     print('---------------------------------------------------------')
-        #     print('-- all videos good -> has at least 1 hand on each images')
-        #     print('---------------------------------------------------------')
-        # else:
-        #     print('-- has problem on video/s')
-
-
-        annotations: list[dict]= [el for el in VIDEO_LIST]
-        for idx in range(len(annotations)):
-            annotations[idx][KEY_TRAIN]= annotations[idx][KEY_TRAIN][:Q_TRAIN]
-        get_median_fps(annotations, True)
+        # annotations: list[dict]= [el for el in VIDEO_LIST]
+        # for idx in range(len(annotations)):
+        #     annotations[idx][KEY_TRAIN]= annotations[idx][KEY_TRAIN][:Q_TRAIN]
+        # get_median_fps(annotations, True)
     else:
         do_all_files_exist(True)
 if __name__=="__main__":
