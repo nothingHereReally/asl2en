@@ -3,88 +3,88 @@
 book -- train -- images count
     min images: 33 @index 5
     max images: 124 @index 2
-    min images at least 1 hand: 31 @index 5
-    max images at least 1 hand: 106 @index 2
-    min images 2 hand: 21 @index 5
-    max images 2 hand: 75 @index 7
+    min images at least 1 hand: 25 @index 5
+    max images at least 1 hand: 76 @index 2
+    min images 2 hand: 19 @index 5
+    max images 2 hand: 74 @index 2
 
 book -- val -- images count
     min images: 18 @index 1
     max images: 30 @index 0
     min images at least 1 hand: 18 @index 1
-    max images at least 1 hand: 27 @index 0
+    max images at least 1 hand: 21 @index 0
     min images 2 hand: 15 @index 0
     max images 2 hand: 18 @index 1
 
 book -- test -- images count
     min images: 63 @index 3
     max images: 96 @index 1
-    min images at least 1 hand: 49 @index 3
-    max images at least 1 hand: 73 @index 1
+    min images at least 1 hand: 34 @index 4
+    max images at least 1 hand: 53 @index 1
     min images 2 hand: 31 @index 3
-    max images 2 hand: 63 @index 4
+    max images 2 hand: 45 @index 1
 
 drink -- train -- images count
     min images: 59 @index 3
     max images: 122 @index 0
-    min images at least 1 hand: 47 @index 3
-    max images at least 1 hand: 80 @index 0
+    min images at least 1 hand: 18 @index 0
+    max images at least 1 hand: 50 @index 4
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 drink -- val -- images count
     min images: 43 @index 0
     max images: 89 @index 1
-    min images at least 1 hand: 41 @index 0
-    max images at least 1 hand: 74 @index 1
+    min images at least 1 hand: 31 @index 0
+    max images at least 1 hand: 42 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 drink -- test -- images count
     min images: 54 @index 3
     max images: 133 @index 2
-    min images at least 1 hand: 54 @index 3
-    max images at least 1 hand: 114 @index 2
+    min images at least 1 hand: 29 @index 0
+    max images at least 1 hand: 78 @index 2
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 computer -- train -- images count
     min images: 21 @index 3
-    max images: 153 @index 6
+    max images: 153 @index 7
     min images at least 1 hand: 21 @index 3
-    max images at least 1 hand: 138 @index 6
-    min images 2 hand: 4 @index 7
+    max images at least 1 hand: 115 @index 7
+    min images 2 hand: no video that has 2 hands
     max images 2 hand: 45 @index 2
 
 computer -- val -- images count
-    min images: 92 @index 1
-    max images: 119 @index 0
-    min images at least 1 hand: 92 @index 1
-    max images at least 1 hand: 119 @index 0
-    min images 2 hand: 92 @index 1
-    max images 2 hand: 119 @index 0
+    min images: 78 @index 0
+    max images: 89 @index 1
+    min images at least 1 hand: 53 @index 1
+    max images at least 1 hand: 55 @index 0
+    min images 2 hand: 4 @index 1
+    max images 2 hand: 29 @index 0
 
 computer -- test -- images count
-    min images: 52 @index 0
+    min images: 23 @index 0
     max images: 100 @index 4
-    min images at least 1 hand: 52 @index 0
-    max images at least 1 hand: 73 @index 1
-    min images 2 hand: no video that has 2 hands
-    max images 2 hand: 73 @index 1
+    min images at least 1 hand: 23 @index 0
+    max images at least 1 hand: 73 @index 3
+    min images 2 hand: 23 @index 0
+    max images 2 hand: 73 @index 3
 
 before -- train -- images count
     min images: 16 @index 3
     max images: 100 @index 5
     min images at least 1 hand: 16 @index 3
-    max images at least 1 hand: 72 @index 7
+    max images at least 1 hand: 52 @index 7
     min images 2 hand: 16 @index 3
     max images 2 hand: 46 @index 7
 
 before -- val -- images count
     min images: 52 @index 0
     max images: 58 @index 1
-    min images at least 1 hand: 47 @index 0
-    max images at least 1 hand: 49 @index 1
+    min images at least 1 hand: 29 @index 1
+    max images at least 1 hand: 41 @index 0
     min images 2 hand: 27 @index 1
     max images 2 hand: 37 @index 0
 
@@ -92,38 +92,38 @@ before -- test -- images count
     min images: 12 @index 4
     max images: 109 @index 3
     min images at least 1 hand: 12 @index 4
-    max images at least 1 hand: 90 @index 3
+    max images at least 1 hand: 70 @index 3
     min images 2 hand: 12 @index 4
     max images 2 hand: 63 @index 3
 
 chair -- train -- images count
     min images: 27 @index 3
     max images: 131 @index 6
-    min images at least 1 hand: 27 @index 3
-    max images at least 1 hand: 94 @index 7
+    min images at least 1 hand: 20 @index 0
+    max images at least 1 hand: 61 @index 7
     min images 2 hand: 16 @index 0
-    max images 2 hand: 49 @index 5
+    max images 2 hand: 46 @index 7
 
 chair -- val -- images count
     min images: 31 @index 0
     max images: 79 @index 1
     min images at least 1 hand: 31 @index 0
-    max images at least 1 hand: 61 @index 1
+    max images at least 1 hand: 57 @index 1
     min images 2 hand: 30 @index 0
-    max images 2 hand: 57 @index 1
+    max images 2 hand: 53 @index 1
 
 chair -- test -- images count
     min images: 20 @index 4
     max images: 96 @index 0
     min images at least 1 hand: 20 @index 4
-    max images at least 1 hand: 84 @index 0
+    max images at least 1 hand: 60 @index 1
     min images 2 hand: 20 @index 4
     max images 2 hand: 55 @index 1
 
 go -- train -- images count
     min images: 35 @index 2
     max images: 77 @index 0
-    min images at least 1 hand: 35 @index 2
+    min images at least 1 hand: 30 @index 7
     max images at least 1 hand: 61 @index 3
     min images 2 hand: 26 @index 7
     max images 2 hand: 61 @index 3
@@ -139,18 +139,18 @@ go -- val -- images count
 go -- test -- images count
     min images: 33 @index 1
     max images: 88 @index 0
-    min images at least 1 hand: 30 @index 1
-    max images at least 1 hand: 74 @index 0
+    min images at least 1 hand: 26 @index 1
+    max images at least 1 hand: 40 @index 4
     min images 2 hand: 21 @index 1
     max images 2 hand: 32 @index 4
 
 clothes -- train -- images count
     min images: 49 @index 0
     max images: 95 @index 3
-    min images at least 1 hand: 32 @index 0
-    max images at least 1 hand: 76 @index 2
+    min images at least 1 hand: 17 @index 0
+    max images at least 1 hand: 57 @index 2
     min images 2 hand: 5 @index 0
-    max images 2 hand: 61 @index 2
+    max images 2 hand: 48 @index 4
 
 clothes -- val -- images count
     min images: 36 @index 1
@@ -163,10 +163,10 @@ clothes -- val -- images count
 clothes -- test -- images count
     min images: 48 @index 4
     max images: 90 @index 2
-    min images at least 1 hand: 34 @index 4
-    max images at least 1 hand: 55 @index 1
-    min images 2 hand: 31 @index 3
-    max images 2 hand: 49 @index 0
+    min images at least 1 hand: 32 @index 0
+    max images at least 1 hand: 48 @index 1
+    min images 2 hand: 27 @index 0
+    max images 2 hand: 41 @index 1
 
 who -- train -- images count
     min images: 15 @index 6
@@ -179,8 +179,8 @@ who -- train -- images count
 who -- val -- images count
     min images: 23 @index 1
     max images: 24 @index 0
-    min images at least 1 hand: 23 @index 0
-    max images at least 1 hand: 23 @index 0
+    min images at least 1 hand: 21 @index 0
+    max images at least 1 hand: 23 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
@@ -188,55 +188,55 @@ who -- test -- images count
     min images: 18 @index 4
     max images: 55 @index 1
     min images at least 1 hand: 18 @index 4
-    max images at least 1 hand: 54 @index 1
+    max images at least 1 hand: 53 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 candy -- train -- images count
     min images: 43 @index 5
     max images: 126 @index 7
-    min images at least 1 hand: 41 @index 5
-    max images at least 1 hand: 112 @index 6
+    min images at least 1 hand: 33 @index 2
+    max images at least 1 hand: 83 @index 6
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 candy -- val -- images count
     min images: 63 @index 1
     max images: 67 @index 0
-    min images at least 1 hand: 51 @index 0
-    max images at least 1 hand: 55 @index 1
+    min images at least 1 hand: 43 @index 0
+    max images at least 1 hand: 48 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 candy -- test -- images count
     min images: 39 @index 2
     max images: 94 @index 4
-    min images at least 1 hand: 39 @index 2
-    max images at least 1 hand: 79 @index 4
+    min images at least 1 hand: 25 @index 1
+    max images at least 1 hand: 48 @index 3
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 cousin -- train -- images count
     min images: 40 @index 2
     max images: 79 @index 5
-    min images at least 1 hand: 40 @index 2
-    max images at least 1 hand: 66 @index 5
+    min images at least 1 hand: 37 @index 6
+    max images at least 1 hand: 59 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 cousin -- val -- images count
     min images: 44 @index 1
     max images: 49 @index 0
-    min images at least 1 hand: 44 @index 1
-    max images at least 1 hand: 46 @index 0
+    min images at least 1 hand: 34 @index 1
+    max images at least 1 hand: 36 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 cousin -- test -- images count
     min images: 53 @index 4
     max images: 106 @index 1
-    min images at least 1 hand: 42 @index 4
-    max images at least 1 hand: 72 @index 1
+    min images at least 1 hand: 24 @index 3
+    max images at least 1 hand: 38 @index 2
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
@@ -244,33 +244,33 @@ mine_my -- train -- images count
     min images: 26 @index 2
     max images: 68 @index 0
     min images at least 1 hand: 26 @index 2
-    max images at least 1 hand: 68 @index 0
+    max images at least 1 hand: 49 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 mine_my -- val -- images count
     min images: 76 @index 0
     max images: 76 @index 0
-    min images at least 1 hand: 50 @index 0
-    max images at least 1 hand: 50 @index 0
+    min images at least 1 hand: 28 @index 0
+    max images at least 1 hand: 28 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 mine_my -- test -- images count
     min images: 30 @index 2
     max images: 67 @index 4
-    min images at least 1 hand: 30 @index 2
-    max images at least 1 hand: 43 @index 4
+    min images at least 1 hand: 27 @index 0
+    max images at least 1 hand: 36 @index 4
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 me -- train -- images count
     min images: 38 @index 5
     max images: 160 @index 3
-    min images at least 1 hand: 33 @index 5
-    max images at least 1 hand: 109 @index 3
+    min images at least 1 hand: 11 @index 5
+    max images at least 1 hand: 45 @index 3
     min images 2 hand: no video that has 2 hands
-    max images 2 hand: 68 @index 3
+    max images 2 hand: 4 @index 3
 
 me -- val -- images count
     min images: 30 @index 1
@@ -283,15 +283,15 @@ me -- val -- images count
 me -- test -- images count
     min images: 55 @index 1
     max images: 149 @index 2
-    min images at least 1 hand: 55 @index 1
-    max images at least 1 hand: 102 @index 2
+    min images at least 1 hand: 23 @index 2
+    max images at least 1 hand: 75 @index 4
     min images 2 hand: no video that has 2 hands
     max images 2 hand: 1 @index 4
 
 stomach -- train -- images count
     min images: 19 @index 2
     max images: 56 @index 7
-    min images at least 1 hand: 19 @index 2
+    min images at least 1 hand: 18 @index 3
     max images at least 1 hand: 56 @index 7
     min images 2 hand: no video that has 2 hands
     max images 2 hand: 28 @index 6
@@ -299,96 +299,96 @@ stomach -- train -- images count
 stomach -- val -- images count
     min images: 53 @index 1
     max images: 106 @index 0
-    min images at least 1 hand: 48 @index 1
-    max images at least 1 hand: 90 @index 0
+    min images at least 1 hand: 41 @index 1
+    max images at least 1 hand: 54 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 stomach -- test -- images count
     min images: 49 @index 0
     max images: 104 @index 3
-    min images at least 1 hand: 49 @index 0
-    max images at least 1 hand: 76 @index 3
+    min images at least 1 hand: 34 @index 3
+    max images at least 1 hand: 72 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 have -- train -- images count
     min images: 30 @index 1
     max images: 71 @index 5
-    min images at least 1 hand: 30 @index 1
+    min images at least 1 hand: 21 @index 2
     max images at least 1 hand: 71 @index 5
-    min images 2 hand: 20 @index 2
+    min images 2 hand: 19 @index 2
     max images 2 hand: 66 @index 5
 
 have -- val -- images count
     min images: 57 @index 0
     max images: 60 @index 1
-    min images at least 1 hand: 48 @index 0
-    max images at least 1 hand: 55 @index 1
+    min images at least 1 hand: 36 @index 0
+    max images at least 1 hand: 42 @index 1
     min images 2 hand: 34 @index 0
     max images 2 hand: 38 @index 1
 
 have -- test -- images count
     min images: 39 @index 1
     max images: 106 @index 2
-    min images at least 1 hand: 33 @index 1
-    max images at least 1 hand: 106 @index 2
-    min images 2 hand: 27 @index 4
-    max images 2 hand: 105 @index 2
+    min images at least 1 hand: 23 @index 1
+    max images at least 1 hand: 69 @index 2
+    min images 2 hand: 22 @index 1
+    max images 2 hand: 68 @index 2
 
 need -- train -- images count
     min images: 35 @index 5
     max images: 83 @index 7
-    min images at least 1 hand: 35 @index 5
-    max images at least 1 hand: 79 @index 7
+    min images at least 1 hand: 27 @index 7
+    max images at least 1 hand: 54 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 need -- val -- images count
     min images: 55 @index 1
     max images: 95 @index 0
-    min images at least 1 hand: 55 @index 1
-    max images at least 1 hand: 75 @index 0
+    min images at least 1 hand: 55 @index 0
+    max images at least 1 hand: 55 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 need -- test -- images count
     min images: 56 @index 1
     max images: 118 @index 4
-    min images at least 1 hand: 43 @index 1
-    max images at least 1 hand: 80 @index 0
+    min images at least 1 hand: 28 @index 1
+    max images at least 1 hand: 48 @index 3
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 see -- train -- images count
     min images: 30 @index 1
     max images: 78 @index 5
-    min images at least 1 hand: 30 @index 1
-    max images at least 1 hand: 70 @index 2
+    min images at least 1 hand: 20 @index 6
+    max images at least 1 hand: 60 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 see -- val -- images count
     min images: 55 @index 1
     max images: 135 @index 0
-    min images at least 1 hand: 48 @index 1
-    max images at least 1 hand: 116 @index 0
+    min images at least 1 hand: 23 @index 1
+    max images at least 1 hand: 74 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 see -- test -- images count
     min images: 49 @index 4
     max images: 123 @index 2
-    min images at least 1 hand: 47 @index 4
-    max images at least 1 hand: 99 @index 2
+    min images at least 1 hand: 28 @index 0
+    max images at least 1 hand: 59 @index 2
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 feel -- train -- images count
     min images: 49 @index 3
     max images: 95 @index 4
-    min images at least 1 hand: 39 @index 0
-    max images at least 1 hand: 82 @index 4
+    min images at least 1 hand: 29 @index 0
+    max images at least 1 hand: 50 @index 4
     min images 2 hand: no video that has 2 hands
     max images 2 hand: 1 @index 4
 
@@ -396,25 +396,25 @@ feel -- val -- images count
     min images: 53 @index 1
     max images: 93 @index 0
     min images at least 1 hand: 53 @index 1
-    max images at least 1 hand: 78 @index 0
+    max images at least 1 hand: 55 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 feel -- test -- images count
     min images: 41 @index 3
     max images: 93 @index 4
-    min images at least 1 hand: 33 @index 3
-    max images at least 1 hand: 93 @index 4
+    min images at least 1 hand: 25 @index 3
+    max images at least 1 hand: 90 @index 4
     min images 2 hand: no video that has 2 hands
-    max images 2 hand: 14 @index 2
+    max images 2 hand: 3 @index 2
 
 hurt -- train -- images count
     min images: 49 @index 0
     max images: 134 @index 4
-    min images at least 1 hand: 40 @index 0
-    max images at least 1 hand: 90 @index 4
+    min images at least 1 hand: 24 @index 6
+    max images at least 1 hand: 53 @index 1
     min images 2 hand: 22 @index 0
-    max images 2 hand: 56 @index 5
+    max images 2 hand: 43 @index 3
 
 hurt -- val -- images count
     min images: 53 @index 0
@@ -428,7 +428,7 @@ hurt -- test -- images count
     min images: 33 @index 1
     max images: 83 @index 4
     min images at least 1 hand: 33 @index 1
-    max images at least 1 hand: 65 @index 4
+    max images at least 1 hand: 56 @index 3
     min images 2 hand: 29 @index 4
     max images 2 hand: 55 @index 2
 
@@ -436,25 +436,25 @@ fever -- train -- images count
     min images: 16 @index 1
     max images: 116 @index 3
     min images at least 1 hand: 16 @index 1
-    max images at least 1 hand: 116 @index 3
+    max images at least 1 hand: 108 @index 3
     min images 2 hand: no video that has 2 hands
     max images 2 hand: 41 @index 6
 
 fever -- val -- images count
     min images: 34 @index 1
     max images: 47 @index 0
-    min images at least 1 hand: 33 @index 1
-    max images at least 1 hand: 47 @index 0
+    min images at least 1 hand: 30 @index 1
+    max images at least 1 hand: 46 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 fever -- test -- images count
     min images: 60 @index 4
     max images: 105 @index 3
-    min images at least 1 hand: 53 @index 4
-    max images at least 1 hand: 91 @index 3
+    min images at least 1 hand: 44 @index 4
+    max images at least 1 hand: 68 @index 2
     min images 2 hand: no video that has 2 hands
-    max images 2 hand: 36 @index 2
+    max images 2 hand: 35 @index 2
 
 dizzy -- train -- images count
     min images: 24 @index 6
@@ -468,31 +468,31 @@ dizzy -- val -- images count
     min images: 28 @index 1
     max images: 57 @index 0
     min images at least 1 hand: 28 @index 1
-    max images at least 1 hand: 57 @index 0
+    max images at least 1 hand: 50 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 dizzy -- test -- images count
     min images: 60 @index 4
     max images: 100 @index 1
-    min images at least 1 hand: 53 @index 2
-    max images at least 1 hand: 87 @index 1
+    min images at least 1 hand: 28 @index 2
+    max images at least 1 hand: 61 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 headache -- train -- images count
     min images: 41 @index 5
     max images: 92 @index 3
-    min images at least 1 hand: 41 @index 5
-    max images at least 1 hand: 69 @index 3
+    min images at least 1 hand: 33 @index 0
+    max images at least 1 hand: 59 @index 3
     min images 2 hand: 29 @index 7
-    max images 2 hand: 56 @index 3
+    max images 2 hand: 55 @index 3
 
 headache -- val -- images count
     min images: 43 @index 1
     max images: 55 @index 0
-    min images at least 1 hand: 37 @index 1
-    max images at least 1 hand: 48 @index 0
+    min images at least 1 hand: 30 @index 1
+    max images at least 1 hand: 34 @index 0
     min images 2 hand: 26 @index 1
     max images 2 hand: 27 @index 0
 
@@ -500,414 +500,414 @@ headache -- test -- images count
     min images: 38 @index 0
     max images: 95 @index 3
     min images at least 1 hand: 38 @index 0
-    max images at least 1 hand: 95 @index 3
+    max images at least 1 hand: 63 @index 3
     min images 2 hand: 38 @index 0
-    max images 2 hand: 92 @index 3
+    max images 2 hand: 60 @index 3
 
 doctor -- train -- images count
     min images: 30 @index 2
     max images: 105 @index 6
-    min images at least 1 hand: 28 @index 2
-    max images at least 1 hand: 94 @index 6
+    min images at least 1 hand: 27 @index 2
+    max images at least 1 hand: 57 @index 3
     min images 2 hand: 15 @index 2
-    max images 2 hand: 81 @index 3
+    max images 2 hand: 51 @index 3
 
 doctor -- val -- images count
     min images: 88 @index 0
     max images: 109 @index 1
-    min images at least 1 hand: 72 @index 0
-    max images at least 1 hand: 76 @index 1
+    min images at least 1 hand: 46 @index 0
+    max images at least 1 hand: 46 @index 0
     min images 2 hand: 31 @index 1
-    max images 2 hand: 59 @index 0
+    max images 2 hand: 38 @index 0
 
 doctor -- test -- images count
     min images: 43 @index 0
     max images: 103 @index 4
     min images at least 1 hand: 43 @index 0
-    max images at least 1 hand: 83 @index 4
+    max images at least 1 hand: 55 @index 1
     min images 2 hand: 35 @index 4
     max images 2 hand: 55 @index 1
 
 body -- train -- images count
     min images: 41 @index 6
     max images: 81 @index 5
-    min images at least 1 hand: 32 @index 6
-    max images at least 1 hand: 67 @index 5
+    min images at least 1 hand: 22 @index 6
+    max images at least 1 hand: 44 @index 1
     min images 2 hand: 10 @index 6
-    max images 2 hand: 64 @index 5
+    max images 2 hand: 34 @index 1
 
 body -- val -- images count
     min images: 77 @index 0
     max images: 96 @index 1
-    min images at least 1 hand: 68 @index 0
-    max images at least 1 hand: 70 @index 1
+    min images at least 1 hand: 42 @index 1
+    max images at least 1 hand: 63 @index 0
     min images 2 hand: 34 @index 1
     max images 2 hand: 61 @index 0
 
 body -- test -- images count
     min images: 34 @index 1
     max images: 84 @index 3
-    min images at least 1 hand: 29 @index 1
-    max images at least 1 hand: 75 @index 3
+    min images at least 1 hand: 19 @index 4
+    max images at least 1 hand: 52 @index 0
     min images 2 hand: 15 @index 4
     max images 2 hand: 47 @index 0
 
 ear -- train -- images count
     min images: 44 @index 1
     max images: 105 @index 3
-    min images at least 1 hand: 37 @index 1
-    max images at least 1 hand: 104 @index 3
+    min images at least 1 hand: 16 @index 1
+    max images at least 1 hand: 76 @index 3
     min images 2 hand: no video that has 2 hands
-    max images 2 hand: 11 @index 3
+    max images 2 hand: 2 @index 3
 
 ear -- val -- images count
     min images: 59 @index 1
     max images: 61 @index 0
-    min images at least 1 hand: 51 @index 0
-    max images at least 1 hand: 51 @index 0
+    min images at least 1 hand: 28 @index 1
+    max images at least 1 hand: 43 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 ear -- test -- images count
     min images: 22 @index 4
     max images: 66 @index 3
-    min images at least 1 hand: 21 @index 4
-    max images at least 1 hand: 52 @index 3
+    min images at least 1 hand: 20 @index 4
+    max images at least 1 hand: 39 @index 2
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 eyes -- train -- images count
     min images: 39 @index 4
     max images: 74 @index 6
-    min images at least 1 hand: 34 @index 4
-    max images at least 1 hand: 60 @index 2
+    min images at least 1 hand: 17 @index 3
+    max images at least 1 hand: 50 @index 5
     min images 2 hand: no video that has 2 hands
     max images 2 hand: 1 @index 0
 
 eyes -- val -- images count
     min images: 48 @index 1
     max images: 51 @index 0
-    min images at least 1 hand: 43 @index 1
-    max images at least 1 hand: 48 @index 0
+    min images at least 1 hand: 20 @index 1
+    max images at least 1 hand: 28 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: 1 @index 0
 
 eyes -- test -- images count
     min images: 48 @index 3
     max images: 71 @index 4
-    min images at least 1 hand: 36 @index 1
-    max images at least 1 hand: 66 @index 4
+    min images at least 1 hand: 18 @index 0
+    max images at least 1 hand: 44 @index 3
     min images 2 hand: no video that has 2 hands
     max images 2 hand: 1 @index 3
 
 head -- train -- images count
     min images: 54 @index 0
     max images: 87 @index 6
-    min images at least 1 hand: 39 @index 1
-    max images at least 1 hand: 73 @index 3
+    min images at least 1 hand: 15 @index 7
+    max images at least 1 hand: 59 @index 3
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 head -- val -- images count
     min images: 56 @index 0
     max images: 58 @index 1
-    min images at least 1 hand: 49 @index 0
-    max images at least 1 hand: 51 @index 1
+    min images at least 1 hand: 26 @index 1
+    max images at least 1 hand: 32 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 head -- test -- images count
     min images: 40 @index 0
     max images: 59 @index 4
-    min images at least 1 hand: 31 @index 0
-    max images at least 1 hand: 58 @index 4
+    min images at least 1 hand: 12 @index 3
+    max images at least 1 hand: 29 @index 2
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 nose -- train -- images count
     min images: 33 @index 0
     max images: 77 @index 5
-    min images at least 1 hand: 25 @index 0
-    max images at least 1 hand: 67 @index 5
+    min images at least 1 hand: 13 @index 0
+    max images at least 1 hand: 56 @index 5
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 nose -- val -- images count
     min images: 47 @index 1
     max images: 53 @index 0
-    min images at least 1 hand: 34 @index 1
-    max images at least 1 hand: 46 @index 0
+    min images at least 1 hand: 10 @index 1
+    max images at least 1 hand: 31 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 nose -- test -- images count
     min images: 32 @index 1
     max images: 85 @index 4
-    min images at least 1 hand: 32 @index 0
-    max images at least 1 hand: 68 @index 4
+    min images at least 1 hand: 16 @index 3
+    max images at least 1 hand: 44 @index 2
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 chin -- train -- images count
     min images: 25 @index 5
     max images: 75 @index 7
-    min images at least 1 hand: 11 @index 5
-    max images at least 1 hand: 65 @index 7
+    min images at least 1 hand: 6 @index 5
+    max images at least 1 hand: 45 @index 2
     min images 2 hand: no video that has 2 hands
-    max images 2 hand: 17 @index 3
+    max images 2 hand: 2 @index 3
 
 chin -- val -- images count
     min images: 60 @index 1
     max images: 67 @index 0
-    min images at least 1 hand: 49 @index 0
-    max images at least 1 hand: 51 @index 1
+    min images at least 1 hand: 38 @index 0
+    max images at least 1 hand: 43 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 chin -- test -- images count
     min images: 38 @index 2
     max images: 98 @index 1
-    min images at least 1 hand: 35 @index 2
-    max images at least 1 hand: 86 @index 1
+    min images at least 1 hand: 24 @index 3
+    max images at least 1 hand: 45 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 gum -- train -- images count
     min images: 24 @index 2
     max images: 96 @index 3
-    min images at least 1 hand: 18 @index 2
-    max images at least 1 hand: 87 @index 3
+    min images at least 1 hand: 12 @index 2
+    max images at least 1 hand: 68 @index 7
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 gum -- val -- images count
     min images: 70 @index 1
     max images: 76 @index 0
-    min images at least 1 hand: 63 @index 1
-    max images at least 1 hand: 68 @index 0
+    min images at least 1 hand: 34 @index 1
+    max images at least 1 hand: 37 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 gum -- test -- images count
     min images: 44 @index 0
     max images: 78 @index 2
-    min images at least 1 hand: 36 @index 0
-    max images at least 1 hand: 72 @index 2
+    min images at least 1 hand: 24 @index 1
+    max images at least 1 hand: 41 @index 2
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 mouth -- train -- images count
     min images: 50 @index 7
     max images: 95 @index 3
-    min images at least 1 hand: 44 @index 1
-    max images at least 1 hand: 74 @index 3
+    min images at least 1 hand: 22 @index 2
+    max images at least 1 hand: 40 @index 5
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 mouth -- val -- images count
     min images: 81 @index 1
     max images: 85 @index 0
-    min images at least 1 hand: 63 @index 1
-    max images at least 1 hand: 74 @index 0
+    min images at least 1 hand: 44 @index 1
+    max images at least 1 hand: 64 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 mouth -- test -- images count
     min images: 40 @index 3
     max images: 103 @index 4
-    min images at least 1 hand: 40 @index 3
-    max images at least 1 hand: 87 @index 4
+    min images at least 1 hand: 24 @index 2
+    max images at least 1 hand: 56 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 neck -- train -- images count
     min images: 46 @index 1
     max images: 82 @index 4
-    min images at least 1 hand: 39 @index 1
-    max images at least 1 hand: 70 @index 4
+    min images at least 1 hand: 25 @index 5
+    max images at least 1 hand: 46 @index 6
     min images 2 hand: no video that has 2 hands
     max images 2 hand: 9 @index 0
 
 neck -- val -- images count
     min images: 64 @index 1
     max images: 72 @index 0
-    min images at least 1 hand: 51 @index 0
-    max images at least 1 hand: 52 @index 1
+    min images at least 1 hand: 45 @index 0
+    max images at least 1 hand: 47 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 neck -- test -- images count
     min images: 40 @index 2
     max images: 79 @index 1
-    min images at least 1 hand: 35 @index 2
-    max images at least 1 hand: 73 @index 1
+    min images at least 1 hand: 25 @index 3
+    max images at least 1 hand: 38 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 tongue -- train -- images count
     min images: 39 @index 6
     max images: 65 @index 2
-    min images at least 1 hand: 33 @index 6
-    max images at least 1 hand: 58 @index 3
+    min images at least 1 hand: 20 @index 6
+    max images at least 1 hand: 34 @index 7
     min images 2 hand: no video that has 2 hands
     max images 2 hand: 8 @index 1
 
 tongue -- val -- images count
     min images: 32 @index 0
     max images: 56 @index 1
-    min images at least 1 hand: 26 @index 0
-    max images at least 1 hand: 52 @index 1
+    min images at least 1 hand: 20 @index 0
+    max images at least 1 hand: 27 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: 16 @index 0
 
 tongue -- test -- images count
     min images: 33 @index 3
     max images: 86 @index 4
-    min images at least 1 hand: 26 @index 3
-    max images at least 1 hand: 68 @index 4
+    min images at least 1 hand: 22 @index 3
+    max images at least 1 hand: 48 @index 2
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 arm -- train -- images count
     min images: 49 @index 7
     max images: 92 @index 4
-    min images at least 1 hand: 43 @index 7
-    max images at least 1 hand: 87 @index 4
-    min images 2 hand: 13 @index 7
+    min images at least 1 hand: 27 @index 5
+    max images at least 1 hand: 78 @index 4
+    min images 2 hand: 12 @index 7
     max images 2 hand: 60 @index 4
 
 arm -- val -- images count
     min images: 70 @index 1
     max images: 77 @index 0
-    min images at least 1 hand: 57 @index 1
-    max images at least 1 hand: 66 @index 0
+    min images at least 1 hand: 45 @index 1
+    max images at least 1 hand: 54 @index 0
     min images 2 hand: 35 @index 1
-    max images 2 hand: 40 @index 0
+    max images 2 hand: 39 @index 0
 
 arm -- test -- images count
     min images: 59 @index 3
     max images: 96 @index 1
-    min images at least 1 hand: 52 @index 3
-    max images at least 1 hand: 89 @index 1
+    min images at least 1 hand: 30 @index 0
+    max images at least 1 hand: 62 @index 2
     min images 2 hand: 16 @index 0
-    max images 2 hand: 41 @index 4
+    max images 2 hand: 40 @index 4
 
 finger -- train -- images count
     min images: 18 @index 1
     max images: 68 @index 5
-    min images at least 1 hand: 13 @index 1
-    max images at least 1 hand: 54 @index 5
+    min images at least 1 hand: 11 @index 1
+    max images at least 1 hand: 46 @index 5
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 finger -- val -- images count
     min images: 83 @index 1
     max images: 114 @index 0
-    min images at least 1 hand: 66 @index 1
-    max images at least 1 hand: 94 @index 0
+    min images at least 1 hand: 37 @index 1
+    max images at least 1 hand: 49 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 finger -- test -- images count
     min images: 38 @index 0
     max images: 75 @index 3
-    min images at least 1 hand: 31 @index 0
-    max images at least 1 hand: 64 @index 3
+    min images at least 1 hand: 15 @index 0
+    max images at least 1 hand: 42 @index 2
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 hands -- train -- images count
     min images: 45 @index 0
     max images: 92 @index 5
-    min images at least 1 hand: 37 @index 4
-    max images at least 1 hand: 76 @index 3
+    min images at least 1 hand: 20 @index 0
+    max images at least 1 hand: 68 @index 3
     min images 2 hand: 15 @index 7
-    max images 2 hand: 63 @index 3
+    max images 2 hand: 61 @index 3
 
 hands -- val -- images count
     min images: 58 @index 1
     max images: 63 @index 0
-    min images at least 1 hand: 51 @index 1
-    max images at least 1 hand: 56 @index 0
+    min images at least 1 hand: 28 @index 1
+    max images at least 1 hand: 33 @index 0
     min images 2 hand: 20 @index 1
-    max images 2 hand: 54 @index 0
+    max images 2 hand: 31 @index 0
 
 hands -- test -- images count
     min images: 45 @index 2
     max images: 61 @index 4
-    min images at least 1 hand: 36 @index 2
-    max images at least 1 hand: 46 @index 3
+    min images at least 1 hand: 22 @index 2
+    max images at least 1 hand: 42 @index 4
     min images 2 hand: 18 @index 0
-    max images 2 hand: 39 @index 3
+    max images 2 hand: 34 @index 1
 
 heart -- train -- images count
     min images: 50 @index 5
     max images: 89 @index 1
-    min images at least 1 hand: 38 @index 3
-    max images at least 1 hand: 76 @index 1
+    min images at least 1 hand: 26 @index 3
+    max images at least 1 hand: 47 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: 1 @index 4
 
 heart -- val -- images count
     min images: 47 @index 0
     max images: 55 @index 1
-    min images at least 1 hand: 41 @index 0
-    max images at least 1 hand: 48 @index 1
+    min images at least 1 hand: 33 @index 0
+    max images at least 1 hand: 41 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 heart -- test -- images count
     min images: 43 @index 3
     max images: 74 @index 0
-    min images at least 1 hand: 32 @index 3
-    max images at least 1 hand: 68 @index 0
+    min images at least 1 hand: 28 @index 3
+    max images at least 1 hand: 62 @index 0
     min images 2 hand: no video that has 2 hands
     max images 2 hand: 4 @index 0
 
 lungs -- train -- images count
     min images: 46 @index 1
     max images: 89 @index 3
-    min images at least 1 hand: 36 @index 1
-    max images at least 1 hand: 72 @index 3
-    min images 2 hand: 28 @index 0
-    max images 2 hand: 58 @index 3
+    min images at least 1 hand: 24 @index 2
+    max images at least 1 hand: 44 @index 5
+    min images 2 hand: 24 @index 2
+    max images 2 hand: 37 @index 4
 
 lungs -- val -- images count
     min images: 61 @index 1
     max images: 82 @index 0
-    min images at least 1 hand: 53 @index 1
-    max images at least 1 hand: 71 @index 0
+    min images at least 1 hand: 31 @index 1
+    max images at least 1 hand: 48 @index 0
     min images 2 hand: 23 @index 1
-    max images 2 hand: 71 @index 0
+    max images 2 hand: 48 @index 0
 
 lungs -- test -- images count
     min images: 58 @index 3
     max images: 89 @index 1
-    min images at least 1 hand: 51 @index 3
-    max images at least 1 hand: 83 @index 1
+    min images at least 1 hand: 31 @index 2
+    max images at least 1 hand: 80 @index 1
     min images 2 hand: 27 @index 2
     max images 2 hand: 73 @index 1
 
 shoulder -- train -- images count
     min images: 47 @index 5
     max images: 88 @index 7
-    min images at least 1 hand: 33 @index 5
-    max images at least 1 hand: 80 @index 7
+    min images at least 1 hand: 20 @index 0
+    max images at least 1 hand: 65 @index 7
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 shoulder -- val -- images count
     min images: 56 @index 0
     max images: 94 @index 1
-    min images at least 1 hand: 38 @index 0
-    max images at least 1 hand: 75 @index 1
+    min images at least 1 hand: 26 @index 0
+    max images at least 1 hand: 44 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
 shoulder -- test -- images count
     min images: 48 @index 2
     max images: 77 @index 0
-    min images at least 1 hand: 43 @index 2
-    max images at least 1 hand: 68 @index 0
+    min images at least 1 hand: 26 @index 2
+    max images at least 1 hand: 50 @index 3
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
