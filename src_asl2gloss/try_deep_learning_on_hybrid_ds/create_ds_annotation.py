@@ -1723,7 +1723,7 @@ def check_startend(a_video: dict, q_imgs: int, show_prob: bool= False) -> bool:
             )
         return False
 
-    if a_video[KEY_IMGEND] <= a_video[KEY_IMGSTART]:
+    if a_video[KEY_IMGEND] <= a_video[KEY_IMGSTART] and a_video[KEY_IMGSTART] != -1:
         if show_prob:
             print(
                 "problem: end should should be greater than start.\n" +
@@ -1791,7 +1791,7 @@ def process_videos_ds(
                 assert check_startend(
                     a_video=a_video,
                     q_imgs=len(video_annotations),
-                    show_prob=False,
+                    show_prob=True,
                 )
                 if not use_all_imgs:
                     assert a_video[KEY_IMGSTART] != -1, f"problem: start: {a_video[KEY_IMGSTART]} -> {a_video[KEY_FILE]}"
