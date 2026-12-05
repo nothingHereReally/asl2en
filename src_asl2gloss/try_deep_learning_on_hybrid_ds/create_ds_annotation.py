@@ -2307,13 +2307,13 @@ def main() -> None:
     if do_all_files_exist(False):
         # create_video_annotations()
         # create_startend_video_annotations()
-        check_images_n_hands()
+        # check_images_n_hands()
 
 
-        # annotations: list[dict]= [el for el in VIDEO_LIST]
-        # for idx in range(len(annotations)):
-        #     annotations[idx][KEY_TRAIN]= annotations[idx][KEY_TRAIN][:Q_TRAIN]
-        # get_median_fps(annotations, True)
+        annotations: list[dict]= [el for el in VIDEO_LIST]
+        for idx in range(len(annotations)):
+            annotations[idx][KEY_TRAIN]= annotations[idx][KEY_TRAIN][:Q_TRAIN]
+        get_median_fps(annotations, True)
     else:
         do_all_files_exist(True)
 if __name__=="__main__":
