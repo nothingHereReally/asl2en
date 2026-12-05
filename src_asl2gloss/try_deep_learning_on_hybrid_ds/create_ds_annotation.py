@@ -1521,7 +1521,7 @@ def drawFacePoseHandFromLM(img_write_to: np.ndarray, landmark: list[tuple[float,
     return img_write_to
 def extract_lm_from_mph(lmark_mph, orig_shape: tuple) -> list[tuple[float, float]]:
     landmark__face_pose_left_right_hand: list= np.zeros((
-        len(WORTHY_FACE_IDX) +len(WORTHY_POSE_IDX) +(Q_W_HAND*2),
+        Q_W_FACE +Q_W_POSE +(Q_W_HAND*2),
         2
     )).tolist()
     if lmark_mph.face_landmarks!=None \
@@ -1641,7 +1641,9 @@ def extract_lm_from_video(video_filename: str) -> tuple[
                     KEY_LHAND: mph_result.left_hand_landmarks != None,
                     KEY_RHAND: mph_result.right_hand_landmarks != None,
                 })
-            elif not atleast1hand(mph_result) and USE_MOST_RECENT:
+            # elif not atleast1hand(mph_result) and USE_MOST_RECENT:
+            # due2above false -> no hands
+            elif USE_MOST_RECENT:
                 out_landmarks.append([(float(el[0]), float(el[1])) for el in out_landmarks[-1]])
                 out_annotations.append({
                     KEY_FACE: bool(out_annotations[-1][KEY_FACE]),
@@ -1651,46 +1653,54 @@ def extract_lm_from_video(video_filename: str) -> tuple[
                 })
 
             else:
-                # -- use most recent, only if current not exist --
-                # -- eg. say current has face but not pose and hand
-                # ---- so use current face but use past most recent
-                # ---- pose and hands
-                new_landmark: list= []
-                new_annotation: dict= {
-                    KEY_FACE: False,
-                    KEY_POSE: False,
-                    KEY_LHAND: False,
-                    KEY_RHAND: False,
-                }
-                if mph_result.face_landmarks == None:
-                    new_landmark.extend(get_face_from86(np.array(out_landmarks[-1])).tolist())
-                    new_annotation[KEY_FACE]= out_annotations[-1][KEY_FACE]
-                else:
-                    new_landmark.extend(get_face_from86(np.array(norm_landmarks)).tolist())
-                    new_annotation[KEY_FACE]= True
-
-                if mph_result.pose_landmarks == None:
-                    new_landmark.extend(get_pose_from86(np.array(out_landmarks[-1])).tolist())
-                    new_annotation[KEY_POSE]= out_annotations[-1][KEY_POSE]
-                else:
-                    new_landmark.extend(get_pose_from86(np.array(norm_landmarks)).tolist())
-                    new_annotation[KEY_POSE]= True
-
-                if mph_result.left_hand_landmarks == None:
-                    new_landmark.extend(get_left_hand_from86(np.array(out_landmarks[-1])).tolist())
-                    new_annotation[KEY_LHAND]= out_annotations[-1][KEY_LHAND]
-                else:
-                    new_landmark.extend(get_left_hand_from86(np.array(norm_landmarks)).tolist())
-                    new_annotation[KEY_LHAND]= True
-
-                if mph_result.right_hand_landmarks == None:
-                    new_landmark.extend(get_right_hand_from86(np.array(out_landmarks[-1])).tolist())
-                    new_annotation[KEY_RHAND]= out_annotations[-1][KEY_RHAND]
-                else:
-                    new_landmark.extend(get_right_hand_from86(np.array(norm_landmarks)).tolist())
-                    new_annotation[KEY_RHAND]= True
-                out_landmarks.append(new_landmark)
-                out_annotations.append(new_annotation)
+                out_landmarks.append(norm_landmarks)
+                out_annotations.append({
+                    KEY_FACE: mph_result.face_landmarks != None,
+                    KEY_POSE: mph_result.pose_landmarks != None,
+                    KEY_LHAND: mph_result.left_hand_landmarks != None,
+                    KEY_RHAND: mph_result.right_hand_landmarks != None,
+                })
+            # else:
+            #     # -- use most recent, only if current not exist --
+            #     # -- eg. say current has face but not pose and hand
+            #     # ---- so use current face but use past most recent
+            #     # ---- pose and hands
+            #     new_landmark: list= []
+            #     new_annotation: dict= {
+            #         KEY_FACE: False,
+            #         KEY_POSE: False,
+            #         KEY_LHAND: False,
+            #         KEY_RHAND: False,
+            #     }
+            #     if mph_result.face_landmarks == None:
+            #         new_landmark.extend(get_face_from86(np.array(out_landmarks[-1])).tolist())
+            #         new_annotation[KEY_FACE]= out_annotations[-1][KEY_FACE]
+            #     else:
+            #         new_landmark.extend(get_face_from86(np.array(norm_landmarks)).tolist())
+            #         new_annotation[KEY_FACE]= True
+            #
+            #     if mph_result.pose_landmarks == None:
+            #         new_landmark.extend(get_pose_from86(np.array(out_landmarks[-1])).tolist())
+            #         new_annotation[KEY_POSE]= out_annotations[-1][KEY_POSE]
+            #     else:
+            #         new_landmark.extend(get_pose_from86(np.array(norm_landmarks)).tolist())
+            #         new_annotation[KEY_POSE]= True
+            #
+            #     if mph_result.left_hand_landmarks == None:
+            #         new_landmark.extend(get_left_hand_from86(np.array(out_landmarks[-1])).tolist())
+            #         new_annotation[KEY_LHAND]= out_annotations[-1][KEY_LHAND]
+            #     else:
+            #         new_landmark.extend(get_left_hand_from86(np.array(norm_landmarks)).tolist())
+            #         new_annotation[KEY_LHAND]= True
+            #
+            #     if mph_result.right_hand_landmarks == None:
+            #         new_landmark.extend(get_right_hand_from86(np.array(out_landmarks[-1])).tolist())
+            #         new_annotation[KEY_RHAND]= out_annotations[-1][KEY_RHAND]
+            #     else:
+            #         new_landmark.extend(get_right_hand_from86(np.array(norm_landmarks)).tolist())
+            #         new_annotation[KEY_RHAND]= True
+            #     out_landmarks.append(new_landmark)
+            #     out_annotations.append(new_annotation)
     video_data.release()
 
     return (out_landmarks, out_annotations)
