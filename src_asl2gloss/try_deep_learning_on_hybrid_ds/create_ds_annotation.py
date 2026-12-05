@@ -2115,6 +2115,16 @@ def check_images_n_hands() -> None:
         print('-- has problem on video/s')
 
 
+def show_videos_fps_distribution() -> None:
+    annotations: list[dict]= [el for el in VIDEO_LIST]
+    for idx in range(len(annotations)):
+        annotations[idx][KEY_TRAIN]= annotations[idx][KEY_TRAIN][:Q_TRAIN]
+    get_median_fps(
+        annotations=annotations,
+        show_dist=True,
+    )
+
+
 def min_images(videos: list[dict]) -> dict:
     q_imgs_list: list[int]= [len(el[KEY_LANDMARK]) for el in videos]
     min_value: int= min(q_imgs_list)
@@ -2299,6 +2309,11 @@ def get_median_fps(annotations: list[dict], show_dist: bool=False) -> float:
     if show_dist:
         avg: float= sum(all_fps_on_given_vids) / len(all_fps_on_given_vids)
         print(f"    overall: average -> {avg} , median -> {median(sorted(all_fps_on_given_vids))}")
+        print('---------------------------------------------------------')
+        print('unique fps')
+        unique_fps_list: list[float]= sorted( list(set(all_fps_on_given_vids)) )
+        for an_fps_float in unique_fps_list:
+            print(f"    {an_fps_float}")
 
     return median(sorted(all_fps_on_given_vids))
 
@@ -2308,12 +2323,7 @@ def main() -> None:
         # create_video_annotations()
         # create_startend_video_annotations()
         # check_images_n_hands()
-
-
-        annotations: list[dict]= [el for el in VIDEO_LIST]
-        for idx in range(len(annotations)):
-            annotations[idx][KEY_TRAIN]= annotations[idx][KEY_TRAIN][:Q_TRAIN]
-        get_median_fps(annotations, True)
+        show_videos_fps_distribution()
     else:
         do_all_files_exist(True)
 if __name__=="__main__":
