@@ -1691,6 +1691,7 @@ def extract_lm_from_video(video_filename: str) -> tuple[
                     new_annotation[KEY_RHAND]= True
                 out_landmarks.append(new_landmark)
                 out_annotations.append(new_annotation)
+    video_data.release()
 
     return (out_landmarks, out_annotations)
 
