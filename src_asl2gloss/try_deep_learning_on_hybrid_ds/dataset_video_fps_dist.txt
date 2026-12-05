@@ -12,9 +12,9 @@ drink
 
 computer
     train: average -> 27.485014985014985 , median -> 27.485014985014985
-    val: average -> 30.0 , median -> 30.0
-    test: average -> 26.988011988011987 , median -> 25.0
-    overall: average -> 27.654678654678655 , median -> 25.0
+    val: average -> 25.0 , median -> 25.0
+    test: average -> 28.982017982017982 , median -> 29.97002997002997
+    overall: average -> 27.652680652680655 , median -> 29.97002997002997
 
 before
     train: average -> 28.144144117632486 , median -> 29.97002997002997
@@ -229,6 +229,6 @@ shoulder
 ----------------------
 ---- FPS on split ----
     train: average -> 28.538448195583495 , median -> 29.97002997002997
-    val: average -> 28.68673821919444 , median -> 29.97002997002997
-    test: average -> 28.53810710985465 , median -> 29.97002997002997
-    overall: average -> 28.558106503488673 , median -> 29.97002997002997
+    val: average -> 28.555159271826017 , median -> 29.97002997002997
+    test: average -> 28.59058095180218 , median -> 29.97002997002997
+    overall: average -> 28.55805392448873 , median -> 29.97002997002997
