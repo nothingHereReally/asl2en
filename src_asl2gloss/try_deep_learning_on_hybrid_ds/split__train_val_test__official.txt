@@ -5,7 +5,7 @@
 -- 5 videos testing
 -- no participant mixing per split
 ---- ie. on a gloss -> people on train
----- only on train and not on val and test ;
+---- only on train and not exist on val and test ;
 ---- for val only on val not exist on train/test
 ------------------------------------------------
 -- overall distribution of unique participants
@@ -47,6 +47,9 @@ hands         -- train 8 -- val 1 -- test 5
 heart         -- train 8 -- val 2 -- test 5
 lungs         -- train 8 -- val 2 -- test 5
 shoulder      -- train 8 -- val 1 -- test 4
+-------------------------------------------
+-- min        -- train 3 -- val 1 -- test 4
+-- max        -- train 8 -- val 2 -- test 5
 
 
 
