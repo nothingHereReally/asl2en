@@ -5,6 +5,7 @@ from json import dump as writeJson, load as loadJson
 from mediapipe.python.solutions.holistic import Holistic
 from pathlib import Path
 from shutil import copy2 as copyfile
+from statistics import median
 from typing import Any
 
 
@@ -2224,23 +2225,73 @@ def is_ok_ds_atleast1hand(
     return 0 == len(err_msg)
 
 
+def get_median_fps(annotations: list[dict], show_dist: bool=False) -> float:
+    distribution_fps: list[dict]= []
+
+    for a_gloss in annotations:
+        distribution_fps.append({
+            KEY_G: a_gloss[KEY_G],
+            KEY_TRAIN: [],
+            KEY_VAL: [],
+            KEY_TEST: [],
+        })
+        if show_dist:
+            print(f"{a_gloss[KEY_G]}")
+        for a_split in (KEY_TRAIN, KEY_VAL, KEY_TEST):
+            for a_video in a_gloss[a_split]:
+                video_data: cv2.VideoCapture= cv2.VideoCapture(f"{VIDEO_DIR /a_video[KEY_FILE]}")
+                distribution_fps[-1][a_split].append(float(
+                    video_data.get(cv2.CAP_PROP_FPS)
+                ))
+                video_data.release()
+            if show_dist:
+                avg: float= sum(distribution_fps[-1][a_split]) / len(distribution_fps[-1][a_split])
+                print(f"    {a_split}: average -> {avg} , median -> {median(sorted(distribution_fps[-1][a_split]))}")
+        if show_dist:
+            fps_list_on_gloss: list[float]= [el for el in distribution_fps[-1][KEY_TRAIN]]
+            fps_list_on_gloss.extend([el for el in distribution_fps[-1][KEY_VAL]])
+            fps_list_on_gloss.extend([el for el in distribution_fps[-1][KEY_TEST]])
+            avg: float= sum(fps_list_on_gloss) / len(fps_list_on_gloss)
+            print(f"    overall: average -> {avg} , median -> {median(sorted(distribution_fps[-1][a_split]))}")
+            print()
+
+    if show_dist:
+        print('----------------------')
+        print("---- FPS on split ----")
+    all_fps_on_given_vids: list[float]= []
+    for a_split in (KEY_TRAIN, KEY_VAL, KEY_TEST):
+        fps_list_on_split: list[float]= []
+        for a_gloss in distribution_fps:
+            fps_list_on_split.extend(a_gloss[a_split])
+            all_fps_on_given_vids.extend(a_gloss[a_split])
+        if show_dist:
+            avg: float= sum(fps_list_on_split) / len(fps_list_on_split)
+            print(f"    {a_split}: average -> {avg} , median -> {median(sorted(fps_list_on_split))}")
+    if show_dist:
+        avg: float= sum(all_fps_on_given_vids) / len(all_fps_on_given_vids)
+        print(f"    overall: average -> {avg} , median -> {median(sorted(all_fps_on_given_vids))}")
+
+    return median(sorted(all_fps_on_given_vids))
+
+
 def main() -> None:
     if do_all_files_exist(False):
         # create_video_annotations()
         # create_startend_video_annotations()
-        with open(DATASET_DIR /'landmark.json', 'r') as f:
-            lm_annotations: list[dict]= loadJson(f)
-        is_ok: bool= is_ok_ds_atleast1hand(
-            lm_annotations=lm_annotations,
-            show_dist=True,
-            show_problem=True,
-        )
-        if is_ok:
-            print('---------------------------------------------------------')
-            print('-- all videos good -> has at least 1 hand on each images')
-            print('---------------------------------------------------------')
-        else:
-            print('-- has problem on video/s')
+        # with open(DATASET_DIR /'landmark.json', 'r') as f:
+        #     lm_annotations: list[dict]= loadJson(f)
+        # is_ok: bool= is_ok_ds_atleast1hand(
+        #     lm_annotations=lm_annotations,
+        #     show_dist=True,
+        #     show_problem=True,
+        # )
+        # if is_ok:
+        #     print('---------------------------------------------------------')
+        #     print('-- all videos good -> has at least 1 hand on each images')
+        #     print('---------------------------------------------------------')
+        # else:
+        #     print('-- has problem on video/s')
+        get_median_fps(VIDEO_LIST, True)
     else:
         do_all_files_exist(True)
 if __name__=="__main__":
