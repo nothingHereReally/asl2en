@@ -2279,6 +2279,8 @@ def main() -> None:
     if do_all_files_exist(False):
         # create_video_annotations()
         # create_startend_video_annotations()
+
+
         # with open(DATASET_DIR /'landmark.json', 'r') as f:
         #     lm_annotations: list[dict]= loadJson(f)
         # is_ok: bool= is_ok_ds_atleast1hand(
@@ -2292,7 +2294,12 @@ def main() -> None:
         #     print('---------------------------------------------------------')
         # else:
         #     print('-- has problem on video/s')
-        get_median_fps(VIDEO_LIST, True)
+
+
+        annotations: list[dict]= [el for el in VIDEO_LIST]
+        for idx in range(len(annotations)):
+            annotations[idx][KEY_TRAIN]= annotations[idx][KEY_TRAIN][:Q_TRAIN]
+        get_median_fps(annotations, True)
     else:
         do_all_files_exist(True)
 if __name__=="__main__":
