@@ -72,9 +72,9 @@ me
 
 stomach
     train: average -> 26.75 , median -> 24.0
-    val: average -> 33.5 , median -> 33.5
+    val: average -> 27.5 , median -> 27.5
     test: average -> 46.6 , median -> 51
-    overall: average -> 34.266666666666666 , median -> 51
+    overall: average -> 33.46666666666667 , median -> 51
 
 have
     train: average -> 29.125 , median -> 30.0
@@ -91,8 +91,8 @@ need
 see
     train: average -> 26.5 , median -> 25.0
     val: average -> 24.0 , median -> 24.0
-    test: average -> 24.6 , median -> 17
-    overall: average -> 25.533333333333335 , median -> 17
+    test: average -> 23.0 , median -> 16
+    overall: average -> 25.0 , median -> 16
 
 feel
     train: average -> 28.625 , median -> 24.5
@@ -113,10 +113,10 @@ fever
     overall: average -> 35.93333333333333 , median -> 27
 
 dizzy
-    train: average -> 58.0 , median -> 35.5
+    train: average -> 44.375 , median -> 35.5
     val: average -> 42.5 , median -> 42.5
     test: average -> 31.2 , median -> 28
-    overall: average -> 47.0 , median -> 28
+    overall: average -> 39.733333333333334 , median -> 28
 
 headache
     train: average -> 26.75 , median -> 22.5
@@ -228,10 +228,10 @@ shoulder
 
 ----------------------
 ---- quantity images on split ----
-    train: average -> 27.37171052631579 , median -> 25.0
-    val: average -> 26.42105263157895 , median -> 25.0
-    test: average -> 26.110526315789475 , median -> 23.5
-    overall: average -> 26.82456140350877 , median -> 24.0
+    train: average -> 27.013157894736842 , median -> 25.0
+    val: average -> 26.263157894736842 , median -> 24.5
+    test: average -> 26.068421052631578 , median -> 23.5
+    overall: average -> 26.598245614035086 , median -> 24.0
 ---------------------------------------------------------
 unique quantity images
     5
@@ -297,5 +297,3 @@ unique quantity images
     91
     94
     98
-    112
-    113
