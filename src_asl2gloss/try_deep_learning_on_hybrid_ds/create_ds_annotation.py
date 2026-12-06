@@ -402,7 +402,7 @@ VIDEO_LIST: list[dict]= [
             {KEY_FILE: "81248.mp4", KEY_IMGSTART:   1, KEY_IMGEND:  56,},
         ],
         KEY_VAL: [
-            {KEY_FILE: "54878.mp4", KEY_IMGSTART:  31, KEY_IMGEND:  63,},
+            {KEY_FILE: "54878.mp4", KEY_IMGSTART:   7, KEY_IMGEND:  27,},
             {KEY_FILE: "54885.mp4", KEY_IMGSTART:   9, KEY_IMGEND:  42,},
         ],
         KEY_TEST: [
@@ -485,7 +485,7 @@ VIDEO_LIST: list[dict]= [
         KEY_TEST: [
             {KEY_FILE: "50128.mp4", KEY_IMGSTART:  20, KEY_IMGEND:  33,},
             {KEY_FILE: "50123.mp4", KEY_IMGSTART:   1, KEY_IMGEND:  55,},
-            {KEY_FILE: "50120.mp4", KEY_IMGSTART:  39, KEY_IMGEND:  59,},
+            {KEY_FILE: "50120.mp4", KEY_IMGSTART:   6, KEY_IMGEND:  18,},
             {KEY_FILE: "50126.mp4", KEY_IMGSTART:  34, KEY_IMGEND:  50,},
             {KEY_FILE: "67178.mp4", KEY_IMGSTART:  10, KEY_IMGEND:  25,},
         ],
@@ -571,8 +571,8 @@ VIDEO_LIST: list[dict]= [
             {KEY_FILE: "16980.mp4", KEY_IMGSTART:   1, KEY_IMGEND:  91,},
             {KEY_FILE: "16988.mp4", KEY_IMGSTART:  17, KEY_IMGEND:  53,},
             {KEY_FILE: "16982.mp4", KEY_IMGSTART:  17, KEY_IMGEND:  49,},
-            {KEY_FILE: "78228.mp4", KEY_IMGSTART:  48, KEY_IMGEND: 160,},
-            {KEY_FILE: "78229.mp4", KEY_IMGSTART:  19, KEY_IMGEND: 130,},
+            {KEY_FILE: "78228.mp4", KEY_IMGSTART:   1, KEY_IMGEND:  60,},
+            {KEY_FILE: "78229.mp4", KEY_IMGSTART:   1, KEY_IMGEND:  56,},
             {KEY_FILE: "81257.mp4", KEY_IMGSTART:   1, KEY_IMGEND:  34,},
             {KEY_FILE: "81258.mp4", KEY_IMGSTART:   1, KEY_IMGEND:  24,},
             {KEY_FILE: "81259.mp4", KEY_IMGSTART:  19, KEY_IMGEND:  38,},
