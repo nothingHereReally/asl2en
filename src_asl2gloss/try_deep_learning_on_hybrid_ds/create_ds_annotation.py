@@ -2296,7 +2296,9 @@ def get_median_fps(annotations: list[dict], show_dist: bool=False) -> float:
                 video_data.release()
             if show_dist:
                 avg: float= sum(distribution_fps[-1][a_split]) / len(distribution_fps[-1][a_split])
-                print(f"    {a_split}: average -> {avg} , median -> {median(sorted(distribution_fps[-1][a_split]))}")
+                print(f"    {a_split}")
+                print(f"        {[int(el*1_000)/1_000 for el in distribution_fps[-1][a_split]]}")
+                print(f"        average -> {avg} , median -> {median(sorted(distribution_fps[-1][a_split]))}")
         if show_dist:
             fps_list_on_gloss: list[float]= [el for el in distribution_fps[-1][KEY_TRAIN]]
             fps_list_on_gloss.extend([el for el in distribution_fps[-1][KEY_VAL]])
