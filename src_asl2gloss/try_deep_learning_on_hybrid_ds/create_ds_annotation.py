@@ -2125,6 +2125,17 @@ def show_videos_fps_distribution() -> None:
     )
 
 
+def show_videos_quantity_imgs_distribution() -> None:
+    with open(DATASET_DIR /'landmark.json', 'r') as f:
+        annotations: list[dict]= loadJson(f)
+    for idx in range(len(annotations)):
+        annotations[idx][KEY_TRAIN]= annotations[idx][KEY_TRAIN][:Q_TRAIN]
+    get_median_quantity_imgs(
+        annotations=annotations,
+        show_dist=True,
+    )
+
+
 def min_images(videos: list[dict]) -> dict:
     q_imgs_list: list[int]= [len(el[KEY_LANDMARK]) for el in videos]
     min_value: int= min(q_imgs_list)
@@ -2318,12 +2329,63 @@ def get_median_fps(annotations: list[dict], show_dist: bool=False) -> float:
     return median(sorted(all_fps_on_given_vids))
 
 
+def get_median_quantity_imgs(annotations: list[dict], show_dist: bool=False) -> float:
+    distribution_q_imgs: list[dict]= []
+
+    for a_gloss in annotations:
+        distribution_q_imgs.append({
+            KEY_G: a_gloss[KEY_G],
+            KEY_TRAIN: [],
+            KEY_VAL: [],
+            KEY_TEST: [],
+        })
+        if show_dist:
+            print(f"{a_gloss[KEY_G]}")
+        for a_split in (KEY_TRAIN, KEY_VAL, KEY_TEST):
+            for a_video in a_gloss[a_split]:
+                distribution_q_imgs[-1][a_split].append(len(a_video[KEY_LANDMARK]))
+            if show_dist:
+                avg: float= sum(distribution_q_imgs[-1][a_split]) / len(distribution_q_imgs[-1][a_split])
+                print(f"    {a_split}: average -> {avg} , median -> {median(sorted(distribution_q_imgs[-1][a_split]))}")
+        if show_dist:
+            q_imgs_list_on_gloss: list[float]= [el for el in distribution_q_imgs[-1][KEY_TRAIN]]
+            q_imgs_list_on_gloss.extend([el for el in distribution_q_imgs[-1][KEY_VAL]])
+            q_imgs_list_on_gloss.extend([el for el in distribution_q_imgs[-1][KEY_TEST]])
+            avg: float= sum(q_imgs_list_on_gloss) / len(q_imgs_list_on_gloss)
+            print(f"    overall: average -> {avg} , median -> {median(sorted(distribution_q_imgs[-1][a_split]))}")
+            print()
+
+    if show_dist:
+        print('----------------------')
+        print("---- quantity images on split ----")
+    all_q_imgs_on_given_vids: list[int]= []
+    for a_split in (KEY_TRAIN, KEY_VAL, KEY_TEST):
+        q_imgs_list_on_split: list[int]= []
+        for a_gloss in distribution_q_imgs:
+            q_imgs_list_on_split.extend(a_gloss[a_split])
+            all_q_imgs_on_given_vids.extend(a_gloss[a_split])
+        if show_dist:
+            avg: float= sum(q_imgs_list_on_split) / len(q_imgs_list_on_split)
+            print(f"    {a_split}: average -> {avg} , median -> {median(sorted(q_imgs_list_on_split))}")
+    if show_dist:
+        avg: float= sum(all_q_imgs_on_given_vids) / len(all_q_imgs_on_given_vids)
+        print(f"    overall: average -> {avg} , median -> {median(sorted(all_q_imgs_on_given_vids))}")
+        print('---------------------------------------------------------')
+        print('unique quantity images')
+        unique_q_imgs_list: list[int]= sorted( list(set(all_q_imgs_on_given_vids)) )
+        for an_q_imgs in unique_q_imgs_list:
+            print(f"    {an_q_imgs}")
+
+    return median(sorted(all_q_imgs_on_given_vids))
+
+
 def main() -> None:
     if do_all_files_exist(False):
         # create_video_annotations()
         # create_startend_video_annotations()
         # check_images_n_hands()
-        show_videos_fps_distribution()
+        # show_videos_fps_distribution()
+        show_videos_quantity_imgs_distribution()
     else:
         do_all_files_exist(True)
 if __name__=="__main__":
