@@ -1,0 +1,301 @@
+book
+    train: average -> 37.375 , median -> 35.5
+    val: average -> 17.0 , median -> 17.0
+    test: average -> 28.8 , median -> 29
+    overall: average -> 31.8 , median -> 29
+
+drink
+    train: average -> 26.75 , median -> 27.0
+    val: average -> 28.0 , median -> 28.0
+    test: average -> 25.8 , median -> 26
+    overall: average -> 26.6 , median -> 26
+
+computer
+    train: average -> 38.625 , median -> 31.0
+    val: average -> 37.5 , median -> 37.5
+    test: average -> 40.8 , median -> 35
+    overall: average -> 39.2 , median -> 35
+
+before
+    train: average -> 29.875 , median -> 28.5
+    val: average -> 21.0 , median -> 21.0
+    test: average -> 32.0 , median -> 21
+    overall: average -> 29.4 , median -> 21
+
+chair
+    train: average -> 31.875 , median -> 29.5
+    val: average -> 32.0 , median -> 32.0
+    test: average -> 37.2 , median -> 43
+    overall: average -> 33.666666666666664 , median -> 43
+
+go
+    train: average -> 39.25 , median -> 34.5
+    val: average -> 36.5 , median -> 36.5
+    test: average -> 20.4 , median -> 17
+    overall: average -> 32.6 , median -> 17
+
+clothes
+    train: average -> 27.625 , median -> 28.5
+    val: average -> 44.0 , median -> 44.0
+    test: average -> 29.4 , median -> 26
+    overall: average -> 30.4 , median -> 26
+
+who
+    train: average -> 29.375 , median -> 23.5
+    val: average -> 23.0 , median -> 23.0
+    test: average -> 30.6 , median -> 27
+    overall: average -> 28.933333333333334 , median -> 27
+
+candy
+    train: average -> 27.75 , median -> 27.0
+    val: average -> 28.5 , median -> 28.5
+    test: average -> 28.2 , median -> 28
+    overall: average -> 28.0 , median -> 28
+
+cousin
+    train: average -> 34.5 , median -> 32.0
+    val: average -> 25.0 , median -> 25.0
+    test: average -> 22.6 , median -> 19
+    overall: average -> 29.266666666666666 , median -> 19
+
+mine_my
+    train: average -> 34.625 , median -> 35.5
+    val: average -> 20.0 , median -> 20.0
+    test: average -> 26.0 , median -> 30
+    overall: average -> 29.8 , median -> 30
+
+me
+    train: average -> 18.875 , median -> 18.0
+    val: average -> 32.5 , median -> 32.5
+    test: average -> 41.4 , median -> 31
+    overall: average -> 28.2 , median -> 31
+
+stomach
+    train: average -> 26.75 , median -> 24.0
+    val: average -> 33.5 , median -> 33.5
+    test: average -> 46.6 , median -> 51
+    overall: average -> 34.266666666666666 , median -> 51
+
+have
+    train: average -> 29.125 , median -> 30.0
+    val: average -> 29.0 , median -> 29.0
+    test: average -> 25.8 , median -> 28
+    overall: average -> 28.0 , median -> 28
+
+need
+    train: average -> 28.0 , median -> 27.0
+    val: average -> 53.0 , median -> 53.0
+    test: average -> 29.8 , median -> 31
+    overall: average -> 31.933333333333334 , median -> 31
+
+see
+    train: average -> 26.5 , median -> 25.0
+    val: average -> 24.0 , median -> 24.0
+    test: average -> 24.6 , median -> 17
+    overall: average -> 25.533333333333335 , median -> 17
+
+feel
+    train: average -> 28.625 , median -> 24.5
+    val: average -> 8.0 , median -> 8.0
+    test: average -> 11.0 , median -> 10
+    overall: average -> 20.0 , median -> 10
+
+hurt
+    train: average -> 24.625 , median -> 24.5
+    val: average -> 53.0 , median -> 53.0
+    test: average -> 33.4 , median -> 33
+    overall: average -> 31.333333333333332 , median -> 33
+
+fever
+    train: average -> 42.625 , median -> 30.5
+    val: average -> 27.0 , median -> 27.0
+    test: average -> 28.8 , median -> 27
+    overall: average -> 35.93333333333333 , median -> 27
+
+dizzy
+    train: average -> 58.0 , median -> 35.5
+    val: average -> 42.5 , median -> 42.5
+    test: average -> 31.2 , median -> 28
+    overall: average -> 47.0 , median -> 28
+
+headache
+    train: average -> 26.75 , median -> 22.5
+    val: average -> 17.0 , median -> 17.0
+    test: average -> 34.8 , median -> 41
+    overall: average -> 28.133333333333333 , median -> 41
+
+doctor
+    train: average -> 30.875 , median -> 32.0
+    val: average -> 25.0 , median -> 25.0
+    test: average -> 43.0 , median -> 43
+    overall: average -> 34.13333333333333 , median -> 43
+
+body
+    train: average -> 15.375 , median -> 16.0
+    val: average -> 18.5 , median -> 18.5
+    test: average -> 12.8 , median -> 13
+    overall: average -> 14.933333333333334 , median -> 13
+
+ear
+    train: average -> 28.625 , median -> 25.5
+    val: average -> 22.5 , median -> 22.5
+    test: average -> 22.0 , median -> 23
+    overall: average -> 25.6 , median -> 23
+
+eyes
+    train: average -> 19.25 , median -> 18.5
+    val: average -> 15.0 , median -> 15.0
+    test: average -> 21.4 , median -> 23
+    overall: average -> 19.4 , median -> 23
+
+head
+    train: average -> 20.625 , median -> 21.5
+    val: average -> 14.0 , median -> 14.0
+    test: average -> 12.8 , median -> 13
+    overall: average -> 17.133333333333333 , median -> 13
+
+nose
+    train: average -> 20.25 , median -> 17.5
+    val: average -> 14.5 , median -> 14.5
+    test: average -> 17.4 , median -> 17
+    overall: average -> 18.533333333333335 , median -> 17
+
+chin
+    train: average -> 19.625 , median -> 18.5
+    val: average -> 28.5 , median -> 28.5
+    test: average -> 20.6 , median -> 18
+    overall: average -> 21.133333333333333 , median -> 18
+
+gum
+    train: average -> 28.375 , median -> 29.0
+    val: average -> 22.0 , median -> 22.0
+    test: average -> 24.2 , median -> 24
+    overall: average -> 26.133333333333333 , median -> 24
+
+mouth
+    train: average -> 23.5 , median -> 25.0
+    val: average -> 41.5 , median -> 41.5
+    test: average -> 21.2 , median -> 20
+    overall: average -> 25.133333333333333 , median -> 20
+
+neck
+    train: average -> 29.625 , median -> 29.0
+    val: average -> 29.0 , median -> 29.0
+    test: average -> 20.6 , median -> 20
+    overall: average -> 26.533333333333335 , median -> 20
+
+tongue
+    train: average -> 18.375 , median -> 18.5
+    val: average -> 18.0 , median -> 18.0
+    test: average -> 17.4 , median -> 14
+    overall: average -> 18.0 , median -> 14
+
+arm
+    train: average -> 12.75 , median -> 11.5
+    val: average -> 11.5 , median -> 11.5
+    test: average -> 15.2 , median -> 15
+    overall: average -> 13.4 , median -> 15
+
+finger
+    train: average -> 18.375 , median -> 17.5
+    val: average -> 23.0 , median -> 23.0
+    test: average -> 17.8 , median -> 21
+    overall: average -> 18.8 , median -> 21
+
+hands
+    train: average -> 22.375 , median -> 21.0
+    val: average -> 12.5 , median -> 12.5
+    test: average -> 18.8 , median -> 17
+    overall: average -> 19.866666666666667 , median -> 17
+
+heart
+    train: average -> 22.5 , median -> 23.0
+    val: average -> 32.0 , median -> 32.0
+    test: average -> 27.2 , median -> 29
+    overall: average -> 25.333333333333332 , median -> 29
+
+lungs
+    train: average -> 20.375 , median -> 20.5
+    val: average -> 27.0 , median -> 27.0
+    test: average -> 25.8 , median -> 22
+    overall: average -> 23.066666666666666 , median -> 22
+
+shoulder
+    train: average -> 21.75 , median -> 16.0
+    val: average -> 17.5 , median -> 17.5
+    test: average -> 24.8 , median -> 26
+    overall: average -> 22.2 , median -> 26
+
+----------------------
+---- quantity images on split ----
+    train: average -> 27.37171052631579 , median -> 25.0
+    val: average -> 26.42105263157895 , median -> 25.0
+    test: average -> 26.110526315789475 , median -> 23.5
+    overall: average -> 26.82456140350877 , median -> 24.0
+---------------------------------------------------------
+unique quantity images
+    5
+    6
+    7
+    8
+    9
+    10
+    11
+    12
+    13
+    14
+    15
+    16
+    17
+    18
+    19
+    20
+    21
+    22
+    23
+    24
+    25
+    26
+    27
+    28
+    29
+    30
+    31
+    32
+    33
+    34
+    35
+    36
+    37
+    38
+    39
+    40
+    41
+    42
+    43
+    44
+    45
+    46
+    47
+    48
+    49
+    50
+    51
+    52
+    53
+    54
+    55
+    56
+    57
+    59
+    60
+    61
+    68
+    72
+    74
+    85
+    91
+    94
+    98
+    112
+    113
