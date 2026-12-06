@@ -297,10 +297,10 @@ stomach -- train -- images count
     max images 2 hand: 28 @index 6
 
 stomach -- val -- images count
-    min images: 53 @index 1
-    max images: 106 @index 0
-    min images at least 1 hand: 41 @index 1
-    max images at least 1 hand: 54 @index 0
+    min images: 27 @index 0
+    max images: 53 @index 1
+    min images at least 1 hand: 27 @index 0
+    max images at least 1 hand: 41 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
@@ -377,10 +377,10 @@ see -- val -- images count
     max images 2 hand: no video that has 2 hands
 
 see -- test -- images count
-    min images: 49 @index 4
-    max images: 123 @index 2
-    min images at least 1 hand: 28 @index 0
-    max images at least 1 hand: 59 @index 2
+    min images: 18 @index 2
+    max images: 89 @index 3
+    min images at least 1 hand: 16 @index 2
+    max images at least 1 hand: 55 @index 1
     min images 2 hand: no video that has 2 hands
     max images 2 hand: no video that has 2 hands
 
@@ -458,11 +458,11 @@ fever -- test -- images count
 
 dizzy -- train -- images count
     min images: 24 @index 6
-    max images: 179 @index 3
+    max images: 91 @index 0
     min images at least 1 hand: 24 @index 6
-    max images at least 1 hand: 156 @index 3
+    max images at least 1 hand: 91 @index 0
     min images 2 hand: no video that has 2 hands
-    max images 2 hand: 149 @index 3
+    max images 2 hand: 60 @index 3
 
 dizzy -- val -- images count
     min images: 28 @index 1
