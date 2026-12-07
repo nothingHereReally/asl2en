@@ -43,7 +43,6 @@ def q_lessthan_p1_spread(video_annotation: dict, q_frame: int) -> list[dict]:
     for init_idx in range(q2be_created):
         output.append({
             KEY_GID: video_annotation[KEY_GID],
-            KEY_PFOLDER_FROM: video_annotation[KEY_PFOLDER_FROM],
             KEY_PFOLDER: video_annotation[KEY_PFOLDER],
             KEY_LANDMARK: [],
         })
