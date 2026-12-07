@@ -57,22 +57,28 @@ def q_lessthan_p1_spread(video_annotation: dict, q_frame: int) -> list[dict]:
     assert len(output) == q2be_created
 
     return output
-def q_lessthan_p2_loop(video_annotation: dict, q_frame: int) -> list[dict]:
-    # use again loop ie. [x1, x2, ..., xn, x1, x2, ...] till q_frame
+def q_lessthan_p2_spread(video_annotation: dict, q_frame: int) -> list[dict]:
+    # spread out via ceil( ... )
+    # use x1, x1, x1, x2, x2, ..., xa, xa --> len q_frame, eg. this for ratio= 3
+    # use x2, x2, x2, x3, x3, ..., xb, xb --> len q_frame
+    # use x3, x3, x3, x4, x4, ..., xc, xc --> len q_frame
+    # ...
     assert len(video_annotation[KEY_LANDMARK]) < q_frame
 
+    ratio: int= ceil(q_frame/len(video_annotation[KEY_LANDMARK]))
+    q2be_created: int= len(video_annotation[KEY_LANDMARK]) -ceil(q_frame/ratio) +1
     output: list[dict]= []
-    q2be_created: int= len(video_annotation[KEY_LANDMARK])
     for init_idx in range(q2be_created):
         output.append({
             KEY_GID: video_annotation[KEY_GID],
-            KEY_PFOLDER_FROM: video_annotation[KEY_PFOLDER_FROM],
             KEY_PFOLDER: video_annotation[KEY_PFOLDER],
-            KEY_LANDMARK: video_annotation[KEY_LANDMARK][init_idx:],
+            KEY_LANDMARK: [],
         })
-        while len(output[-1][KEY_LANDMARK]) < q_frame:
+        for an_img_detail in video_annotation[KEY_LANDMARK][
+            init_idx:init_idx +ceil(q_frame/ratio)
+        ]:
             output[-1][KEY_LANDMARK].extend(
-                list(video_annotation[KEY_LANDMARK]).copy()
+                [an_img_detail for _ in range(ratio)]
             )
         output[-1][KEY_LANDMARK]= output[-1][KEY_LANDMARK][:q_frame]
         assert len(output[-1][KEY_LANDMARK]) == q_frame
