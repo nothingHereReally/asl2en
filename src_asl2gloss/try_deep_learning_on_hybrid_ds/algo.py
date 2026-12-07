@@ -64,6 +64,38 @@ def q_lessthan_p1_padding(video_annotation: dict, q_frame: int) -> list[dict]:
     assert len(output) == q2be_created
 
     return output
+def q_lessthan_p2_spread_n_fill(video_annotation: dict, q_frame: int) -> list[dict]:
+    '''
+    Spread elements2ratio times, and fill2use all elements.
+    '''
+    q_imgs: int= len(video_annotation[KEY_LANDMARK])
+    assert len(video_annotation[KEY_LANDMARK]) < q_frame
+    assert q_imgs > 0
+
+    ratio: int= ceil(q_frame/q_imgs)
+    q2remove: int= ratio*q_imgs -q_frame
+    q_max_on_img2remove: int= ratio -1
+    q_imgs2adjust: int= ceil(q2remove/q_max_on_img2remove) if 0<q2remove else 0
+
+    output: list[dict]= []
+    for shift in range(q_imgs if 0<q2remove else 1):
+        start_idx: int= (q_imgs -q_imgs2adjust +shift) % q_imgs if q2remove else 0
+        spread: list= [
+            landmark
+            for idx, landmark in enumerate(video_annotation[KEY_LANDMARK]) # 1st2run
+            for _ in range(ratio -min( # then repeat
+                q_max_on_img2remove,
+                max(0, q2remove -((idx-start_idx) % q_imgs)*q_max_on_img2remove),
+            ))
+        ]
+        output.append({
+            KEY_GID: video_annotation[KEY_GID],
+            KEY_PFOLDER: video_annotation[KEY_PFOLDER],
+            KEY_LANDMARK: spread,
+        })
+        assert len(spread) == q_frame, "incorrect implementation on q_lessthan_p2_spread_n_fill(..)"
+
+    return output
 def q_lessthan_p3_spread(video_annotation: dict, q_frame: int) -> list[dict]:
     '''
     spread out via ceil( ... )
