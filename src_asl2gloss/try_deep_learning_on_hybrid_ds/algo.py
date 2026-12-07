@@ -64,7 +64,7 @@ def q_lessthan_p1_padding(video_annotation: dict, q_frame: int) -> list[dict]:
     assert len(output) == q2be_created
 
     return output
-def q_lessthan_p2_spread(video_annotation: dict, q_frame: int) -> list[dict]:
+def q_lessthan_p3_spread(video_annotation: dict, q_frame: int) -> list[dict]:
     '''
     spread out via ceil( ... )
     use x1, x1, x1, x2, x2, ..., xa, xa --> len q_frame, eg. this for ratio= 3
