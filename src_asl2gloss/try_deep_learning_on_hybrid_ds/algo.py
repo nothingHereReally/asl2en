@@ -11,9 +11,7 @@ from .constant import (
 
     KEY_G,
     KEY_GID,
-    KEY_VIDS,
     KEY_PFOLDER,
-    KEY_PFOLDER_FROM,
     KEY_LANDMARK,
     LANDMARK_SHAPE,
 
@@ -26,13 +24,12 @@ from .constant import (
     KEY_LHAND,
     KEY_RHAND,
 
-    Q_VIDS_PER_G,
     Q_PERVIDEO_NOTSTRICT,
     QUANTITY_FRAME,
 
-    RATIO4TRAIN,
-    VAL_TEST,
-    VAL_TRAIN,
+    KEY_TRAIN,
+    KEY_VAL,
+    KEY_TEST,
 )
 
 
