@@ -94,41 +94,6 @@ def q_lessthan_p2_spread(video_annotation: dict, q_frame: int) -> list[dict]:
     assert len(output) == q2be_created
 
     return output
-def q_lessthan_p3_stretch_startend(video_annotation: dict, q_frame: int) -> list[dict]:
-    # use 1st  ie. [x1, x1, ..., x1, x2, ..., xn]
-    # use last ie. [x1, x2, ..., xn, xn, xn, ...]
-    assert len(video_annotation[KEY_LANDMARK]) < q_frame
-
-    output: list[dict]= []
-    missing_what: int= q_frame -len(video_annotation[KEY_LANDMARK])
-
-    # on start stretch
-    output.append({
-        KEY_GID: video_annotation[KEY_GID],
-        KEY_PFOLDER_FROM: video_annotation[KEY_PFOLDER_FROM],
-        KEY_PFOLDER: video_annotation[KEY_PFOLDER],
-        KEY_LANDMARK: [
-            video_annotation[KEY_LANDMARK][0].copy()
-            for _ in range(missing_what)
-        ],
-    })
-    output[-1][KEY_LANDMARK].extend(video_annotation[KEY_LANDMARK])
-    assert len(output[-1][KEY_LANDMARK]) == q_frame
-
-    # on end stretch
-    output.append({
-        KEY_GID: video_annotation[KEY_GID],
-        KEY_PFOLDER_FROM: video_annotation[KEY_PFOLDER_FROM],
-        KEY_PFOLDER: video_annotation[KEY_PFOLDER],
-        KEY_LANDMARK: video_annotation[KEY_LANDMARK],
-    })
-    output[-1][KEY_LANDMARK].extend([
-            video_annotation[KEY_LANDMARK][-1].copy()
-            for _ in range(missing_what)
-        ])
-    assert len(output[-1][KEY_LANDMARK]) == q_frame
-
-    return output
 def q_equalto_p4_loop(video_annotation: dict, q_frame: int) -> list[dict]:
     # use again loop ie. [x1, x2, ..., xn],
     # then also [x2, x3, ..., xn, x1],
