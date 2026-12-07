@@ -58,11 +58,13 @@ def q_lessthan_p1_spread(video_annotation: dict, q_frame: int) -> list[dict]:
 
     return output
 def q_lessthan_p2_spread(video_annotation: dict, q_frame: int) -> list[dict]:
-    # spread out via ceil( ... )
-    # use x1, x1, x1, x2, x2, ..., xa, xa --> len q_frame, eg. this for ratio= 3
-    # use x2, x2, x2, x3, x3, ..., xb, xb --> len q_frame
-    # use x3, x3, x3, x4, x4, ..., xc, xc --> len q_frame
-    # ...
+    '''
+    spread out via ceil( ... )
+    use x1, x1, x1, x2, x2, ..., xa, xa --> len q_frame, eg. this for ratio= 3
+    use x2, x2, x2, x3, x3, ..., xb, xb --> len q_frame
+    use x3, x3, x3, x4, x4, ..., xc, xc --> len q_frame
+    ...
+    '''
     assert len(video_annotation[KEY_LANDMARK]) < q_frame
 
     ratio: int= ceil(q_frame/len(video_annotation[KEY_LANDMARK]))
