@@ -109,7 +109,7 @@ def load_dataset_annotations(trim_train: bool=True) -> list[dict]:
 DS_ANNOTATIONS: list[dict]= load_dataset_annotations(trim_train=True)
 STEPS_TRAIN: int= ceil(len(DS_ANNOTATIONS) *Q_PERVIDEO_NOTSTRICT*Q_TRAIN / BATCH)
 STEPS_VAL:   int= ceil(len(DS_ANNOTATIONS) *Q_PERVIDEO_NOTSTRICT*Q_VAL   / BATCH)
-LEN_GLOSS: int= len(DS_ANNOTATIONS)
+LEN_GLOSS:   int= len(DS_ANNOTATIONS)
 
 
 if __name__=='__main__':
