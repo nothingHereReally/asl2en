@@ -299,6 +299,32 @@ def q_greaterthan_or_equal2x_p6_normal_n_speedup_half(video_annotation: dict, q_
             assert len(output[-1][KEY_LANDMARK]) == q_frame, f'q_greaterthan_or_equal2x_p6_normal_n_speedup_half(..) err: q_imgs {q_imgs}, idx {idx_init_normal}, len {len(output[-1][KEY_LANDMARK])}'
 
     return output
+def q_greaterthan_p7_continues(video_annotation: dict, q_frame: int) -> list[dict]:
+    '''
+    simply do
+    [x1, x2, ..., x(q_frame)]
+    [x2, x3, ..., x(q_frame+1)]
+    ...
+    [x(q_imgs -q_frame +1), x(q_imgs -q_frame +2), ..., x(q_imgs)]
+    '''
+    q_imgs: int= len(video_annotation[KEY_LANDMARK])
+    assert q_frame < q_imgs
+
+    output: list[dict]= []
+    for idx in range(q_imgs-q_frame +1):
+        output.append({
+            KEY_GID: video_annotation[KEY_GID],
+            KEY_PFOLDER: video_annotation[KEY_PFOLDER],
+            KEY_LANDMARK: [
+                dict(
+                    el
+                ).copy()
+                for el in video_annotation[KEY_LANDMARK][idx:idx+q_frame]
+            ],
+        })
+        assert len(output[-1][KEY_LANDMARK]) == q_frame, 'err: incorrect implementation on q_greaterthan_p7_continues(..)'
+
+    return output
 def flatten_and_check_dataset(dataset: list[dict]) -> list[dict]:
     '''
     flattens dataset to just dataset elements and checks file that they exists
