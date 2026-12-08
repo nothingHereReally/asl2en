@@ -199,30 +199,30 @@ def q_equalto_p4_little_rest(video_annotation: dict, q_frame: int) -> list[dict]
     assert len(output) == q_elements
 
     return output
-def q_greaterthan_p5_loop(video_annotation: dict, q_frame: int) -> list[dict]:
-    # loop till last ie. [x1, x2, ..., x_qf],
-    # then also [x2, x3, ..., x_qf, x_qf+1],
-    # ...,
-    # [xn, x1, x2, ..., x_qf-1] till len q_frame, due to on orig last is xn
-    assert len(video_annotation[KEY_LANDMARK]) > q_frame
+def q_greaterthan_p5_g_multiples(video_annotation: dict, q_frame: int) -> list[dict]:
+    '''
+    q_imgs, quantity of images
+    balanced use of elements via floor(q_imgs/q_frame)
+    '''
+    q_imgs: int= len(video_annotation[KEY_LANDMARK])
+    assert q_imgs > q_frame
 
+    ratio: int= floor( len(video_annotation[KEY_LANDMARK])/q_frame )
+    remains: int= q_imgs -ratio*q_frame
     output: list[dict]= []
-    for idx_init in range(len(video_annotation[KEY_LANDMARK])):
-        output.append({
-            KEY_GID: video_annotation[KEY_GID],
-            KEY_PFOLDER_FROM: video_annotation[KEY_PFOLDER_FROM],
-            KEY_PFOLDER: video_annotation[KEY_PFOLDER],
-            KEY_LANDMARK: video_annotation[KEY_LANDMARK][
-                idx_init:idx_init+q_frame
-            ],
-        })
-        if len(output[-1][KEY_LANDMARK]) < q_frame:
-            output[-1][KEY_LANDMARK].extend(
-                video_annotation[KEY_LANDMARK]
-            )
-            output[-1][KEY_LANDMARK]= output[-1][KEY_LANDMARK][:q_frame]
+    for idx_init in range(remains+1):
+        for a_mod in range(ratio):
+            output.append({
+                KEY_GID: video_annotation[KEY_GID],
+                KEY_PFOLDER: video_annotation[KEY_PFOLDER],
+                KEY_LANDMARK: [],
+            })
+            for idx4target in range(q_frame):
+                output[-1][KEY_LANDMARK].append(dict(
+                    video_annotation[KEY_LANDMARK][ idx_init +idx4target*ratio +a_mod ]
+                ).copy())
             assert len(output[-1][KEY_LANDMARK]) == q_frame
-    assert len(output) == len(video_annotation[KEY_LANDMARK])
+    assert len(output) == (remains+1)*ratio
 
     return output
 def flatten_and_check_dataset(dataset: list[dict]) -> list[dict]:
