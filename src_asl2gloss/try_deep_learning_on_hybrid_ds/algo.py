@@ -299,7 +299,81 @@ def q_greaterthan_or_equal2x_p6_normal_n_speedup_half(video_annotation: dict, q_
             assert len(output[-1][KEY_LANDMARK]) == q_frame, f'q_greaterthan_or_equal2x_p6_normal_n_speedup_half(..) err: q_imgs {q_imgs}, idx {idx_init_normal}, len {len(output[-1][KEY_LANDMARK])}'
 
     return output
-def q_greaterthan_p7_continues(video_annotation: dict, q_frame: int) -> list[dict]:
+def q_greaterthan_or_equal2x_p7_normal_n_speedup_2third(video_annotation: dict, q_frame: int) -> list[dict]:
+    '''
+    on q_frame -> 1/3 be at normal speed, while 2/3
+    be speed up via floor(remains_from__q_imgs / left_needed2fill_from__q_frame)
+    '''
+    q_imgs: int= len(video_annotation[KEY_LANDMARK])
+    assert q_frame*2 <= q_imgs
+
+    output: list[dict]= []
+    a_third_of_qf: int= floor(q_frame/3)
+    remains: int= q_imgs -a_third_of_qf
+    ratio4remains: int= floor(remains / (q_frame -a_third_of_qf)) # due2 a_third_of_qf be normal speed
+    for idx_init_normal in range(q_imgs):
+        extracted: list= []
+
+        if q_imgs < idx_init_normal+a_third_of_qf:
+            '''
+            normal speed
+            '''
+            q_needed: int= (idx_init_normal+a_third_of_qf) -q_imgs
+            extracted.extend([
+                dict(el).copy()
+                for el in video_annotation[KEY_LANDMARK][:q_needed]
+            ])
+        if ratio4remains < idx_init_normal:
+            '''
+            speed up
+            '''
+            start_speedup: int= idx_init_normal -(q_imgs -a_third_of_qf)
+            if start_speedup < 0:
+                start_speedup= 0
+            extracted.extend([
+                dict(
+                    video_annotation[KEY_LANDMARK][idx_img_speedup]
+                ).copy()
+                for idx_img_speedup in range(
+                    start_speedup,
+                    idx_init_normal,
+                    ratio4remains
+                )
+            ])
+        extracted.extend([
+            # normal speed
+            dict(el).copy()
+            for el in video_annotation[KEY_LANDMARK][
+                idx_init_normal:
+                idx_init_normal +a_third_of_qf # noProbOnLast ie. q el == 1,
+                # due2python handle that just fine
+                # eg. arr= [1,2,3,4], then arr[3:10] be [4]
+            ]
+        ])
+        if idx_init_normal+a_third_of_qf < q_imgs:
+            '''
+            speed up
+            '''
+            extracted.extend([
+                dict(
+                    video_annotation[KEY_LANDMARK][idx_img_speedup]
+                ).copy()
+                for idx_img_speedup in range(
+                    idx_init_normal +a_third_of_qf,
+                    q_imgs,
+                    ratio4remains,
+                )
+            ])
+        for idx_s in range(len(extracted)-q_frame +1):
+            output.append({
+                KEY_GID: video_annotation[KEY_GID],
+                KEY_PFOLDER: video_annotation[KEY_PFOLDER],
+                KEY_LANDMARK: extracted[idx_s:idx_s+q_frame],
+            })
+            assert len(output[-1][KEY_LANDMARK]) == q_frame, f'q_greaterthan_or_equal2x_p6_normal_n_speedup_half(..) err: q_imgs {q_imgs}, idx {idx_init_normal}, len {len(output[-1][KEY_LANDMARK])}'
+
+    return output
+def q_greaterthan_p8_continues(video_annotation: dict, q_frame: int) -> list[dict]:
     '''
     simply do
     [x1, x2, ..., x(q_frame)]
