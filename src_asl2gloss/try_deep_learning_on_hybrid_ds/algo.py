@@ -126,28 +126,74 @@ def q_lessthan_p3_spread(video_annotation: dict, q_frame: int) -> list[dict]:
     assert len(output) == q2be_created
 
     return output
-def q_equalto_p4_loop(video_annotation: dict, q_frame: int) -> list[dict]:
-    # use again loop ie. [x1, x2, ..., xn],
-    # then also [x2, x3, ..., xn, x1],
-    # ...,
-    # [xn, x1, x2, ..., x(n-1)] till len q_frame
+def q_equalto_p4_little_rest(video_annotation: dict, q_frame: int) -> list[dict]:
+    '''
+    1st is [x1, x2, ..., x_q_frame]
+    then [x1, x1, x2, x3, ... ,x(q_frame-1)]
+    then [x1, x2, x2, x3, ... ,x(q_frame-1)]
+    ...
+    then [x1, x2, x3, x4, ... ,x(q_frame-1) ,x(q_frame-1)]
+    then [x2, x3, x4, ... ,x_q_frame ,x_q_frame]
+    then [x2, x2, x3, ..., x_q_frame]
+    then [x2, x3, x3, ..., x_q_frame]
+    ...
+    then [x2, x3, x4, ... ,x(q_frame-1) ,x(q_frame-1), x_q_frame]
+    '''
     assert len(video_annotation[KEY_LANDMARK]) == q_frame
 
     output: list[dict]= []
-    for idx_init in range(len(video_annotation[KEY_LANDMARK])):
+    output.append({
+        KEY_GID: video_annotation[KEY_GID],
+        KEY_PFOLDER: video_annotation[KEY_PFOLDER],
+        KEY_LANDMARK: [dict(el).copy() for el in video_annotation[KEY_LANDMARK]],
+    })
+
+    # -- start double
+    output.append({
+        KEY_GID: video_annotation[KEY_GID],
+        KEY_PFOLDER: video_annotation[KEY_PFOLDER],
+        KEY_LANDMARK: [dict(video_annotation[KEY_LANDMARK][0]).copy()],
+    })
+    output[-1][KEY_LANDMARK].extend([
+        dict(el).copy()
+        for el in video_annotation[KEY_LANDMARK][:-1]
+    ])
+
+    # -- end double
+    output.append({
+        KEY_GID: video_annotation[KEY_GID],
+        KEY_PFOLDER: video_annotation[KEY_PFOLDER],
+        KEY_LANDMARK: [dict(el).copy() for el in video_annotation[KEY_LANDMARK][1:]],
+    })
+    output[-1][KEY_LANDMARK].append(
+        dict(video_annotation[KEY_LANDMARK][-1]).copy(),
+    )
+
+    for idx in range(
+        1,
+        len(video_annotation[KEY_LANDMARK]) -1,
+    ):
         output.append({
             KEY_GID: video_annotation[KEY_GID],
-            KEY_PFOLDER_FROM: video_annotation[KEY_PFOLDER_FROM],
             KEY_PFOLDER: video_annotation[KEY_PFOLDER],
-            KEY_LANDMARK: video_annotation[KEY_LANDMARK][idx_init:],
+            KEY_LANDMARK: [dict(el).copy() for el in video_annotation[KEY_LANDMARK][1:]],
         })
-        if len(output[-1][KEY_LANDMARK]) < q_frame:
-            output[-1][KEY_LANDMARK].extend(
-                video_annotation[KEY_LANDMARK]
-            )
-            output[-1][KEY_LANDMARK]= output[-1][KEY_LANDMARK][:q_frame]
-            assert len(output[-1][KEY_LANDMARK]) == q_frame
-    assert len(output) == len(video_annotation[KEY_LANDMARK])
+        output[-1][KEY_LANDMARK].insert(
+            idx,
+            dict(video_annotation[KEY_LANDMARK][idx]).copy(),
+        )
+
+        output.append({
+            KEY_GID: video_annotation[KEY_GID],
+            KEY_PFOLDER: video_annotation[KEY_PFOLDER],
+            KEY_LANDMARK: [dict(el).copy() for el in video_annotation[KEY_LANDMARK][:-1]],
+        })
+        output[-1][KEY_LANDMARK].insert(
+            idx,
+            dict(video_annotation[KEY_LANDMARK][idx]).copy(),
+        )
+    q_elements: int= (len(video_annotation[KEY_LANDMARK])-2)*2 +2 +1
+    assert len(output) == q_elements
 
     return output
 def q_greaterthan_p5_loop(video_annotation: dict, q_frame: int) -> list[dict]:
