@@ -42,6 +42,17 @@ def q_lessthan_p1_padding(video_annotation: dict, q_frame: int) -> list[dict]:
     '''
     q_imgs: int= len(video_annotation[KEY_LANDMARK])
     assert q_imgs < q_frame
+    if q_imgs == 1:
+        return [{
+            KEY_GID: video_annotation[KEY_GID],
+            KEY_PFOLDER: video_annotation[KEY_PFOLDER],
+            KEY_LANDMARK: [
+                dict(
+                    video_annotation[KEY_LANDMARK][0]
+                ).copy()
+                for _ in range(q_frame)
+            ]
+        }]
 
     q2be_created: int= q_frame -q_imgs +1
     output: list[dict]= []
