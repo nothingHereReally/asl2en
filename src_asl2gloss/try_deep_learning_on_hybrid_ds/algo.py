@@ -126,10 +126,11 @@ def q_lessthan_p3_spread(video_annotation: dict, q_frame: int) -> list[dict]:
     use x3, x3, x3, x4, x4, ..., xc, xc --> len q_frame
     ...
     '''
-    assert len(video_annotation[KEY_LANDMARK]) < q_frame
+    q_imgs: int= len(video_annotation[KEY_LANDMARK])
+    assert q_imgs < q_frame
 
-    ratio: int= ceil(q_frame/len(video_annotation[KEY_LANDMARK]))
-    q2be_created: int= len(video_annotation[KEY_LANDMARK]) -ceil(q_frame/ratio) +1
+    ratio: int= ceil(q_frame/q_imgs)
+    q2be_created: int= q_imgs -ceil(q_frame/ratio) +1
     output: list[dict]= []
     for init_idx in range(q2be_created):
         output.append({
