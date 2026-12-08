@@ -1,12 +1,12 @@
-import cv2
-import numpy as np
-
 from json import dump as writeJson, load as loadJson
 from mediapipe.python.solutions.holistic import Holistic
 from pathlib import Path
 from shutil import copy2 as copyfile
 from statistics import median
 from typing import Any
+
+import cv2
+import numpy as np
 
 
 
