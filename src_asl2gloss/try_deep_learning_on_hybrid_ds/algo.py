@@ -144,7 +144,12 @@ def q_lessthan_p3_spread(video_annotation: dict, q_frame: int) -> list[dict]:
             init_idx:init_idx +ceil(q_frame/ratio)
         ]:
             output[-1][KEY_LANDMARK].extend(
-                [an_img_detail for _ in range(ratio)]
+                [
+                    dict(
+                        an_img_detail
+                    ).copy()
+                    for _ in range(ratio)
+                ]
             )
         output[-1][KEY_LANDMARK]= output[-1][KEY_LANDMARK][:q_frame]
         assert len(output[-1][KEY_LANDMARK]) == q_frame
