@@ -44,7 +44,6 @@ def q_lessthan_p1_padding(video_annotation: dict, q_frame: int) -> list[dict]:
     assert q_imgs < q_frame
     if q_imgs == 1:
         return [{
-            KEY_GID: video_annotation[KEY_GID],
             KEY_PFOLDER: video_annotation[KEY_PFOLDER],
             KEY_LANDMARK: [
                 dict(
@@ -58,7 +57,6 @@ def q_lessthan_p1_padding(video_annotation: dict, q_frame: int) -> list[dict]:
     output: list[dict]= []
     for init_idx in range(q2be_created):
         output.append({
-            KEY_GID: video_annotation[KEY_GID],
             KEY_PFOLDER: video_annotation[KEY_PFOLDER],
             KEY_LANDMARK: [],
         })
@@ -113,7 +111,6 @@ def q_lessthan_p2_spread_n_fill(video_annotation: dict, q_frame: int) -> list[di
             ))
         ]
         output.append({
-            KEY_GID: video_annotation[KEY_GID],
             KEY_PFOLDER: video_annotation[KEY_PFOLDER],
             KEY_LANDMARK: spread,
         })
@@ -136,7 +133,6 @@ def q_lessthan_p3_spread(video_annotation: dict, q_frame: int) -> list[dict]:
     output: list[dict]= []
     for init_idx in range(q2be_created):
         output.append({
-            KEY_GID: video_annotation[KEY_GID],
             KEY_PFOLDER: video_annotation[KEY_PFOLDER],
             KEY_LANDMARK: [],
         })
@@ -173,14 +169,12 @@ def q_equalto_p4_little_rest(video_annotation: dict, q_frame: int) -> list[dict]
 
     output: list[dict]= []
     output.append({
-        KEY_GID: video_annotation[KEY_GID],
         KEY_PFOLDER: video_annotation[KEY_PFOLDER],
         KEY_LANDMARK: [dict(el).copy() for el in video_annotation[KEY_LANDMARK]],
     })
 
     # -- start double
     output.append({
-        KEY_GID: video_annotation[KEY_GID],
         KEY_PFOLDER: video_annotation[KEY_PFOLDER],
         KEY_LANDMARK: [dict(video_annotation[KEY_LANDMARK][0]).copy()],
     })
@@ -191,7 +185,6 @@ def q_equalto_p4_little_rest(video_annotation: dict, q_frame: int) -> list[dict]
 
     # -- end double
     output.append({
-        KEY_GID: video_annotation[KEY_GID],
         KEY_PFOLDER: video_annotation[KEY_PFOLDER],
         KEY_LANDMARK: [dict(el).copy() for el in video_annotation[KEY_LANDMARK][1:]],
     })
@@ -204,7 +197,6 @@ def q_equalto_p4_little_rest(video_annotation: dict, q_frame: int) -> list[dict]
         len(video_annotation[KEY_LANDMARK]) -1,
     ):
         output.append({
-            KEY_GID: video_annotation[KEY_GID],
             KEY_PFOLDER: video_annotation[KEY_PFOLDER],
             KEY_LANDMARK: [dict(el).copy() for el in video_annotation[KEY_LANDMARK][1:]],
         })
@@ -214,7 +206,6 @@ def q_equalto_p4_little_rest(video_annotation: dict, q_frame: int) -> list[dict]
         )
 
         output.append({
-            KEY_GID: video_annotation[KEY_GID],
             KEY_PFOLDER: video_annotation[KEY_PFOLDER],
             KEY_LANDMARK: [dict(el).copy() for el in video_annotation[KEY_LANDMARK][:-1]],
         })
@@ -240,7 +231,6 @@ def q_greaterthan_p5_g_multiples(video_annotation: dict, q_frame: int) -> list[d
     for idx_init in range(remains+1):
         for a_mod in range(ratio):
             output.append({
-                KEY_GID: video_annotation[KEY_GID],
                 KEY_PFOLDER: video_annotation[KEY_PFOLDER],
                 KEY_LANDMARK: [],
             })
@@ -319,7 +309,6 @@ def q_greaterthan_or_equal2x_p6_normal_n_speedup_half(video_annotation: dict, q_
             ])
         for idx_s in range(len(extracted)-q_frame +1):
             output.append({
-                KEY_GID: video_annotation[KEY_GID],
                 KEY_PFOLDER: video_annotation[KEY_PFOLDER],
                 KEY_LANDMARK: extracted[idx_s:idx_s+q_frame],
             })
@@ -393,7 +382,6 @@ def q_greaterthan_or_equal2x_p7_normal_n_speedup_2third(video_annotation: dict, 
             ])
         for idx_s in range(len(extracted)-q_frame +1):
             output.append({
-                KEY_GID: video_annotation[KEY_GID],
                 KEY_PFOLDER: video_annotation[KEY_PFOLDER],
                 KEY_LANDMARK: extracted[idx_s:idx_s+q_frame],
             })
@@ -414,7 +402,6 @@ def q_greaterthan_p8_continues(video_annotation: dict, q_frame: int) -> list[dic
     output: list[dict]= []
     for idx in range(q_imgs-q_frame +1):
         output.append({
-            KEY_GID: video_annotation[KEY_GID],
             KEY_PFOLDER: video_annotation[KEY_PFOLDER],
             KEY_LANDMARK: [
                 dict(
