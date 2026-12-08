@@ -40,9 +40,10 @@ def q_lessthan_p1_padding(video_annotation: dict, q_frame: int) -> list[dict]:
     '''
     padding start till end
     '''
-    assert len(video_annotation[KEY_LANDMARK]) < q_frame
+    q_imgs: int= len(video_annotation[KEY_LANDMARK])
+    assert q_imgs < q_frame
 
-    q2be_created: int= q_frame -len(video_annotation[KEY_LANDMARK]) +1
+    q2be_created: int= q_frame -q_imgs +1
     output: list[dict]= []
     for init_idx in range(q2be_created):
         output.append({
@@ -50,16 +51,24 @@ def q_lessthan_p1_padding(video_annotation: dict, q_frame: int) -> list[dict]:
             KEY_PFOLDER: video_annotation[KEY_PFOLDER],
             KEY_LANDMARK: [],
         })
-        output[-1][KEY_LANDMARK].extend([
-            video_annotation[KEY_LANDMARK][0] for _ in range(init_idx)
-        ])
-        output[-1][KEY_LANDMARK].extend([
-            el for el in video_annotation[KEY_LANDMARK]
-        ])
-        assert len(output[-1][KEY_LANDMARK]) <= q_frame, "incorrect implementation on q_lessthan_p1_padding(..)"
 
         output[-1][KEY_LANDMARK].extend([
-            video_annotation[KEY_LANDMARK][-1] for _ in range(
+            dict(
+                video_annotation[KEY_LANDMARK][0]
+            ).copy()
+            for _ in range(init_idx)
+        ])
+        output[-1][KEY_LANDMARK].extend([
+            dict(
+                el
+            ).copy()
+            for el in video_annotation[KEY_LANDMARK]
+        ])
+        output[-1][KEY_LANDMARK].extend([
+            dict(
+                video_annotation[KEY_LANDMARK][-1]
+            ).copy()
+            for _ in range(
                 q_frame -len(output[-1][KEY_LANDMARK])
             )
         ])
