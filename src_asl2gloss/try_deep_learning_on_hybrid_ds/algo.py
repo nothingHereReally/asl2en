@@ -92,8 +92,7 @@ def q_lessthan_p2_spread_n_fill(video_annotation: dict, q_frame: int) -> list[di
     Spread elements2ratio times, and fill2use all elements.
     '''
     q_imgs: int= len(video_annotation[KEY_LANDMARK])
-    assert len(video_annotation[KEY_LANDMARK]) < q_frame
-    assert q_imgs > 0
+    assert 0 < q_imgs < q_frame
 
     ratio: int= ceil(q_frame/q_imgs)
     q2remove: int= ratio*q_imgs -q_frame
