@@ -103,8 +103,10 @@ def q_lessthan_p2_spread_n_fill(video_annotation: dict, q_frame: int) -> list[di
     for shift in range(q_imgs if 0<q2remove else 1):
         start_idx: int= (q_imgs -q_imgs2adjust +shift) % q_imgs if q2remove else 0
         spread: list= [
-            landmark
-            for idx, landmark in enumerate(video_annotation[KEY_LANDMARK]) # 1st2run
+            dict(
+                an_img_details
+            ).copy()
+            for idx, an_img_details in enumerate(video_annotation[KEY_LANDMARK]) # 1st2run
             for _ in range(ratio -min( # then repeat
                 q_max_on_img2remove,
                 max(0, q2remove -((idx-start_idx) % q_imgs)*q_max_on_img2remove),
