@@ -414,7 +414,21 @@ def q_greaterthan_p8_continues(video_annotation: dict, q_frame: int) -> list[dic
         assert len(output[-1][KEY_LANDMARK]) == q_frame, 'err: incorrect implementation on q_greaterthan_p7_continues(..)'
 
     return output
-def flatten_and_check_dataset(dataset: list[dict]) -> list[dict]:
+
+
+def check_file_exists(video: dict) -> None:
+    if len(video[KEY_LANDMARK]) != QUANTITY_FRAME:
+        raise ValueError(f"{video[KEY_PFOLDER]} has {len(video[KEY_LANDMARK])} image, should be {QUANTITY_FRAME}")
+
+    if not (LANDMARK_DIR /video[KEY_PFOLDER]).exists():
+        raise FileNotFoundError(f"error: {video[KEY_PFOLDER]} doesn't exists")
+
+    for an_img_detail in video[KEY_LANDMARK]:
+        if not (LANDMARK_DIR /video[KEY_PFOLDER] /an_img_detail[KEY_FILE]).exists():
+            raise FileNotFoundError(f"error: {video[KEY_PFOLDER]}/{an_img_detail[KEY_FILE]} doesn't exists")
+
+
+def flatten_and_check_dataset(dataset: list[dict], split: str) -> list[dict]:
     '''
     flattens dataset to just dataset elements and checks file that they exists
     input( dataset ) be of [
