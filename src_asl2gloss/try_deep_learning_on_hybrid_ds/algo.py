@@ -225,6 +225,74 @@ def q_greaterthan_p5_g_multiples(video_annotation: dict, q_frame: int) -> list[d
     assert len(output) == (remains+1)*ratio
 
     return output
+def q_greaterthan_or_equal2x_p6_normal_n_speedup_half(video_annotation: dict, q_frame: int) -> list[dict]:
+    q_imgs: int= len(video_annotation[KEY_LANDMARK])
+    assert q_frame*2 <= q_imgs
+
+    output: list[dict]= []
+    half_of_qf: int= floor(q_frame/2)
+    remains: int= q_imgs -half_of_qf
+    ratio4remains: int= floor(remains / (q_frame -half_of_qf))
+    for idx_init_normal in range(q_imgs):
+        output.append({
+            KEY_GID: video_annotation[KEY_GID],
+            KEY_PFOLDER: video_annotation[KEY_PFOLDER],
+            KEY_LANDMARK: [],
+        })
+
+        if q_imgs < idx_init_normal+half_of_qf:
+            '''
+            normal speed
+            '''
+            q_needed: int= (idx_init_normal+half_of_qf) -q_imgs
+            output[-1][KEY_LANDMARK].extend([
+                dict(el).copy()
+                for el in video_annotation[:q_needed]
+            ])
+        if ratio4remains < idx_init_normal:
+            '''
+            speed up
+            '''
+            start_speedup: int= idx_init_normal -(q_imgs -half_of_qf)
+            if start_speedup < 0:
+                start_speedup= 0
+            output[-1][KEY_LANDMARK].extend([
+                dict(
+                    video_annotation[KEY_LANDMARK][idx_img_speedup]
+                ).copy()
+                for idx_img_speedup in range(
+                    start_speedup,
+                    idx_init_normal,
+                    ratio4remains
+                )
+            ])
+        output[-1][KEY_LANDMARK].extend([
+            # normal speed
+            dict(el).copy()
+            for el in video_annotation[KEY_LANDMARK][
+                idx_init_normal:
+                idx_init_normal +half_of_qf # noProbOnLast ie. q el == 1,
+                # due2python handle that just fine
+                # eg. arr= [1,2,3,4], then arr[3:10] be [4]
+            ]
+        ])
+        if idx_init_normal+half_of_qf < q_imgs:
+            '''
+            speed up
+            '''
+            output[-1][KEY_LANDMARK].extend([
+                dict(
+                    video_annotation[KEY_LANDMARK][idx_img_speedup]
+                ).copy()
+                for idx_img_speedup in range(
+                    idx_init_normal +half_of_qf,
+                    q_imgs,
+                    ratio4remains,
+                )
+            ])
+        assert len(output[-1][KEY_LANDMARK]) == q_frame, 'incorrect implementation on q_greaterthan_or_equal2x_p6_normal_n_speedup_half(..)'
+
+    return output
 def flatten_and_check_dataset(dataset: list[dict]) -> list[dict]:
     '''
     flattens dataset to just dataset elements and checks file that they exists
