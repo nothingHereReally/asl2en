@@ -1,8 +1,11 @@
 from json import dump as writeJson
-from math import ceil
-import numpy as np
+from math import ceil, floor
 from random import shuffle
 from typing import Generator
+
+import numpy as np
+
+
 
 
 from .constant import (
