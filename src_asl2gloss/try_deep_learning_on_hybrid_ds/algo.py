@@ -385,7 +385,7 @@ def q_greaterthan_or_equal2x_p7_normal_n_speedup_2third(video_annotation: dict, 
                 KEY_PFOLDER: video_annotation[KEY_PFOLDER],
                 KEY_LANDMARK: extracted[idx_s:idx_s+q_frame],
             })
-            assert len(output[-1][KEY_LANDMARK]) == q_frame, f'q_greaterthan_or_equal2x_p6_normal_n_speedup_half(..) err: q_imgs {q_imgs}, idx {idx_init_normal}, len {len(output[-1][KEY_LANDMARK])}'
+            assert len(output[-1][KEY_LANDMARK]) == q_frame, f'q_greaterthan_or_equal2x_p7_normal_n_speedup_2third(..) err: q_imgs {q_imgs}, idx {idx_init_normal}, len {len(output[-1][KEY_LANDMARK])}'
 
     return output
 def q_greaterthan_p8_continues(video_annotation: dict, q_frame: int) -> list[dict]:
