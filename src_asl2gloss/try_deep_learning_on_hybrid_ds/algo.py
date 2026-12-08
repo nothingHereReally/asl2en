@@ -226,6 +226,10 @@ def q_greaterthan_p5_g_multiples(video_annotation: dict, q_frame: int) -> list[d
 
     return output
 def q_greaterthan_or_equal2x_p6_normal_n_speedup_half(video_annotation: dict, q_frame: int) -> list[dict]:
+    '''
+    on q_frame -> half be at normal speed, while other
+    be speed up via floor(remains_from__q_imgs / left_needed2fill_from__q_frame)
+    '''
     q_imgs: int= len(video_annotation[KEY_LANDMARK])
     assert q_frame*2 <= q_imgs
 
@@ -234,20 +238,16 @@ def q_greaterthan_or_equal2x_p6_normal_n_speedup_half(video_annotation: dict, q_
     remains: int= q_imgs -half_of_qf
     ratio4remains: int= floor(remains / (q_frame -half_of_qf))
     for idx_init_normal in range(q_imgs):
-        output.append({
-            KEY_GID: video_annotation[KEY_GID],
-            KEY_PFOLDER: video_annotation[KEY_PFOLDER],
-            KEY_LANDMARK: [],
-        })
+        extracted: list= []
 
         if q_imgs < idx_init_normal+half_of_qf:
             '''
             normal speed
             '''
             q_needed: int= (idx_init_normal+half_of_qf) -q_imgs
-            output[-1][KEY_LANDMARK].extend([
+            extracted.extend([
                 dict(el).copy()
-                for el in video_annotation[:q_needed]
+                for el in video_annotation[KEY_LANDMARK][:q_needed]
             ])
         if ratio4remains < idx_init_normal:
             '''
@@ -256,7 +256,7 @@ def q_greaterthan_or_equal2x_p6_normal_n_speedup_half(video_annotation: dict, q_
             start_speedup: int= idx_init_normal -(q_imgs -half_of_qf)
             if start_speedup < 0:
                 start_speedup= 0
-            output[-1][KEY_LANDMARK].extend([
+            extracted.extend([
                 dict(
                     video_annotation[KEY_LANDMARK][idx_img_speedup]
                 ).copy()
@@ -266,7 +266,7 @@ def q_greaterthan_or_equal2x_p6_normal_n_speedup_half(video_annotation: dict, q_
                     ratio4remains
                 )
             ])
-        output[-1][KEY_LANDMARK].extend([
+        extracted.extend([
             # normal speed
             dict(el).copy()
             for el in video_annotation[KEY_LANDMARK][
@@ -280,7 +280,7 @@ def q_greaterthan_or_equal2x_p6_normal_n_speedup_half(video_annotation: dict, q_
             '''
             speed up
             '''
-            output[-1][KEY_LANDMARK].extend([
+            extracted.extend([
                 dict(
                     video_annotation[KEY_LANDMARK][idx_img_speedup]
                 ).copy()
@@ -290,7 +290,13 @@ def q_greaterthan_or_equal2x_p6_normal_n_speedup_half(video_annotation: dict, q_
                     ratio4remains,
                 )
             ])
-        assert len(output[-1][KEY_LANDMARK]) == q_frame, 'incorrect implementation on q_greaterthan_or_equal2x_p6_normal_n_speedup_half(..)'
+        for idx_s in range(len(extracted)-q_frame +1):
+            output.append({
+                KEY_GID: video_annotation[KEY_GID],
+                KEY_PFOLDER: video_annotation[KEY_PFOLDER],
+                KEY_LANDMARK: extracted[idx_s:idx_s+q_frame],
+            })
+            assert len(output[-1][KEY_LANDMARK]) == q_frame, f'q_greaterthan_or_equal2x_p6_normal_n_speedup_half(..) err: q_imgs {q_imgs}, idx {idx_init_normal}, len {len(output[-1][KEY_LANDMARK])}'
 
     return output
 def flatten_and_check_dataset(dataset: list[dict]) -> list[dict]:
