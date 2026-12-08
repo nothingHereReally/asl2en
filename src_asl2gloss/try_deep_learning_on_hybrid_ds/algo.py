@@ -434,14 +434,13 @@ def flatten_and_check_dataset(dataset: list[dict], split: str) -> list[dict]:
     input( dataset ) be of [
         {
             KEY_G: str,
-            KEY_VIDS: [...]
+            split( KEY_TRAIN|KEY_VAL|KEY_TEST ): [...]
         }
     ]
     -----------------------
     returns list[dict] of [
         {
             KEY_GID: int,
-            KEY_PFOLDER_FROM: Path,
             KEY_PFOLDER: str,
             KEY_LANDMARK: [ -- length of KEY_LANDMARK --> QUANTITY_FRAME
                 {
@@ -457,25 +456,17 @@ def flatten_and_check_dataset(dataset: list[dict], split: str) -> list[dict]:
     ]
     '''
     output: list[dict]= []
-    for a_gloss in dataset:
-        for a_video in a_gloss[KEY_VIDS]:
-            if len(a_video[KEY_LANDMARK]) != QUANTITY_FRAME:
-                raise ValueError(f"{a_video[KEY_PFOLDER]} has {len(a_video[KEY_LANDMARK])} image, should be {QUANTITY_FRAME}")
-
-            if not (a_video[KEY_PFOLDER_FROM] /a_video[KEY_PFOLDER]).exists():
-                raise FileNotFoundError(f"error: {a_video[KEY_PFOLDER]} doesn't exists")
-
-            for an_img_detail in a_video[KEY_LANDMARK]:
-                if not (a_video[KEY_PFOLDER_FROM] /a_video[KEY_PFOLDER] /an_img_detail[KEY_FILE]).exists():
-                    raise FileNotFoundError(f"error: {a_video[KEY_PFOLDER]}/{an_img_detail[KEY_FILE]} doesn't exists")
-
+    for idx_g, a_gloss in enumerate(dataset):
+        for a_video in a_gloss[split]:
+            check_file_exists(a_video)
             output.append({
-                KEY_GID: a_video[KEY_GID],
-                KEY_PFOLDER_FROM: a_video[KEY_PFOLDER_FROM],
+                KEY_GID: idx_g,
                 KEY_PFOLDER: a_video[KEY_PFOLDER],
                 KEY_LANDMARK: a_video[KEY_LANDMARK],
             })
     return output
+
+
 def create_labels_jsonfile() -> None:
     labels: list[str]= []
     for a_gloss in DS_ANNOTATIONS:
@@ -484,14 +475,18 @@ def create_labels_jsonfile() -> None:
     with open(LABELS_PATH, 'w') as f:
         writeJson(labels, f, indent=4)
 
-def extract_ds_annotation_split(split: str, q_pervideo_notstrict: int, show_dist: bool=False) -> list[dict]:
+
+def extract_ds_annotation_split(
+    split: str,
+    q_pervideo_notstrict: int,
+    show_dist: bool=False,
+) -> list[dict]:
     '''
     if q_pervideo_notstrict is -1, then use all elements on train XOR test
     -----------------------
     returns list[dict] of [
         {
             KEY_GID: int,
-            KEY_PFOLDER_FROM: Path,
             KEY_PFOLDER: str,
             KEY_LANDMARK: [ -- length of KEY_LANDMARK --> QUANTITY_FRAME
                 {
@@ -506,54 +501,39 @@ def extract_ds_annotation_split(split: str, q_pervideo_notstrict: int, show_dist
         }
     ]
     '''
-    # assert split in (VAL_TRAIN, VAL_TEST), due2already check on dataset_generator(...)
+    # assert split in (KEY_TRAIN, KEY_VAL, KEY_TEST), due2already check on dataset_generator(...)
     assert q_pervideo_notstrict == -1 or 0 < q_pervideo_notstrict
 
     output: list[dict]= []
-    min_element_count_on_gloss: int= 999_999
-    min_element_count_on_video: int= 999_999
+    min_element_count_on_gloss: int= 99_999_999
+    min_element_count_on_video: int= 99_999_999
     if show_dist:
         print(f"---- dataset {split} -- elements(obeys QUANTITY_FRAME) count ----")
     for a_gloss in DS_ANNOTATIONS:
-        output.append({
-            KEY_G: a_gloss[KEY_G],
-            KEY_VIDS: [],
-        })
-
-        # -- to follow 80% train, 20% test
-        assert len(a_gloss[KEY_VIDS]) == Q_VIDS_PER_G
         q_elements_per_g: int= -1
-        if split == VAL_TRAIN:
-            # ie. 80% quantity videos for train --> RATIO4TRAIN
-            output[-1][KEY_VIDS]= a_gloss[KEY_VIDS][:ceil(RATIO4TRAIN*Q_VIDS_PER_G)]
-            if 0 < q_pervideo_notstrict:
-                q_elements_per_g= q_pervideo_notstrict*ceil(RATIO4TRAIN*Q_VIDS_PER_G)
-        elif split == VAL_TEST:
-            # ie. 20% quantity videos for train --> 1-RATIO4TRAIN
-            output[-1][KEY_VIDS]= a_gloss[KEY_VIDS][ceil(RATIO4TRAIN*Q_VIDS_PER_G):]
-            if 0 < q_pervideo_notstrict:
-                q_elements_per_g= q_pervideo_notstrict*ceil((1-RATIO4TRAIN)*Q_VIDS_PER_G)
+        if 0 < q_pervideo_notstrict:
+            q_elements_per_g= q_pervideo_notstrict*len(a_gloss[split])
 
         ds_elements_per_gloss: list[dict]= []
         ds_elements_notused: list[dict]= []
         pergloss_pervideo_count: list[int]= []
-        for a_video in output[-1][KEY_VIDS]:
+        for a_video in a_gloss[split]:
             tmp_elements_a_video: list[dict]= []
             if len(a_video[KEY_LANDMARK]) < QUANTITY_FRAME:
                 q_added: int= 0
 
                 # part 1
-                elements: list[dict]= q_lessthan_p1_spread(a_video, q_frame=QUANTITY_FRAME)
+                elements: list[dict]= q_lessthan_p1_padding(a_video, q_frame=QUANTITY_FRAME)
                 tmp_elements_a_video.extend(elements)
                 q_added+= len(elements)
 
                 # part 2
-                elements= q_lessthan_p2_loop(a_video, q_frame=QUANTITY_FRAME)
+                elements= q_lessthan_p2_spread_n_fill(a_video, q_frame=QUANTITY_FRAME)
                 tmp_elements_a_video.extend(elements)
                 q_added+= len(elements)
 
                 # part 3
-                elements= q_lessthan_p3_stretch_startend(a_video, q_frame=QUANTITY_FRAME)
+                elements= q_lessthan_p3_spread(a_video, q_frame=QUANTITY_FRAME)
                 tmp_elements_a_video.extend(elements)
                 q_added+= len(elements)
 
@@ -562,7 +542,7 @@ def extract_ds_annotation_split(split: str, q_pervideo_notstrict: int, show_dist
                 pergloss_pervideo_count.append(q_added)
             elif len(a_video[KEY_LANDMARK]) == QUANTITY_FRAME:
                 # part 4
-                elements: list[dict]= q_equalto_p4_loop(a_video, q_frame=QUANTITY_FRAME)
+                elements: list[dict]= q_equalto_p4_little_rest(a_video, q_frame=QUANTITY_FRAME)
                 tmp_elements_a_video.extend(elements)
 
                 if len(elements) < min_element_count_on_video:
@@ -570,7 +550,19 @@ def extract_ds_annotation_split(split: str, q_pervideo_notstrict: int, show_dist
                 pergloss_pervideo_count.append(len(elements))
             else:
                 # part 5
-                elements: list[dict]= q_greaterthan_p5_loop(a_video, q_frame=QUANTITY_FRAME)
+                elements: list[dict]= q_greaterthan_p5_g_multiples(a_video, q_frame=QUANTITY_FRAME)
+                tmp_elements_a_video.extend(elements)
+
+                # part 6
+                elements= q_greaterthan_or_equal2x_p6_normal_n_speedup_half(a_video, q_frame=QUANTITY_FRAME)
+                tmp_elements_a_video.extend(elements)
+
+                # part 7
+                elements= q_greaterthan_or_equal2x_p7_normal_n_speedup_2third(a_video, q_frame=QUANTITY_FRAME)
+                tmp_elements_a_video.extend(elements)
+
+                # part 8
+                elements= q_greaterthan_p8_continues(a_video, q_frame=QUANTITY_FRAME)
                 tmp_elements_a_video.extend(elements)
 
                 if len(elements) < min_element_count_on_video:
@@ -599,24 +591,25 @@ def extract_ds_annotation_split(split: str, q_pervideo_notstrict: int, show_dist
 
                 ds_elements_per_gloss.extend(ds_elements_notused[:q_missing_elements])
             assert len(ds_elements_per_gloss) == q_elements_per_g
-        output[-1][KEY_VIDS]= ds_elements_per_gloss
+        output.append({
+            KEY_G: a_gloss[KEY_G],
+            split: ds_elements_per_gloss,
+        })
 
         if show_dist:
-            print(f"-- gloss( {output[-1][KEY_G]} ) -- quantity elements max: {sum(pergloss_pervideo_count)} --(to)--> {len(output[-1][KEY_VIDS])}")
+            print(f"-- gloss( {output[-1][KEY_G]} ) -- quantity elements max: {sum(pergloss_pervideo_count)} --(to)--> {len(output[-1][split])}")
             for idx_video, elements_count_on_a_video in enumerate(pergloss_pervideo_count):
                 print(f"    {str(idx_video+1).zfill(3)}: {elements_count_on_a_video}")
             print()
-            if len(output[-1][KEY_VIDS]) < min_element_count_on_gloss:
-                min_element_count_on_gloss= len(output[-1][KEY_VIDS])
+            if len(output[-1][split]) < min_element_count_on_gloss:
+                min_element_count_on_gloss= len(output[-1][split])
     if show_dist:
         print('------------------------')
         print(f"minimum elements count on a gloss: {min_element_count_on_gloss}")
         print(f"minimum elements count on a video: {min_element_count_on_video}")
         print('------------------------')
 
-    output= flatten_and_check_dataset(output)
-
-    return output
+    return flatten_and_check_dataset(output, split)
 
 
 def flip_vertical_y_axis(landmarks) -> np.ndarray:
@@ -676,14 +669,13 @@ def loadnpfiles(annotation: dict) -> list[np.ndarray]:
     '''
     annotation is dict having keys
     -- KEY_GID: int
-    -- KEY_PFOLDER_FROM: Path
     -- KEY_PFOLDER: str
     -- KEY_LANDMARK: list[dict]
     '''
     output: list[np.ndarray]= []
     for an_img_detail in annotation[KEY_LANDMARK]:
         with open(
-            annotation[KEY_PFOLDER_FROM] /annotation[KEY_PFOLDER] /an_img_detail[KEY_FILE],
+            LANDMARK_DIR /annotation[KEY_PFOLDER] /an_img_detail[KEY_FILE],
             'rb',
         ) as f:
             output.append(np.load(f))
@@ -695,7 +687,6 @@ def from86extract87andflip(annotation: dict) -> list[np.ndarray]:
     '''
     annotation dict has keys
     -- KEY_GID: int
-    -- KEY_PFOLDER_FROM: Path
     -- KEY_PFOLDER: str
     -- KEY_LANDMARK: list[dict] of length QUANTITY_FRAME
     '''
@@ -724,8 +715,8 @@ def from86extract87andflip(annotation: dict) -> list[np.ndarray]:
             output[1, idx, 86, 0]= 0.0
 
     return [output[0], output[1]]
-def calculate_steps(train_test: str=VAL_TRAIN, batch_size: int=BATCH) -> int:
-    assert train_test in (VAL_TRAIN, VAL_TEST)
+def calculate_steps(train_test: str=KEY_TRAIN, batch_size: int=BATCH) -> int:
+    assert train_test in (KEY_TRAIN, KEY_VAL, KEY_TEST)
 
     quantity_elements: int= len(extract_ds_annotation_split(
         split=train_test,
@@ -736,8 +727,8 @@ def calculate_steps(train_test: str=VAL_TRAIN, batch_size: int=BATCH) -> int:
     return ceil(quantity_elements / batch_size)
 
 
-def dataset_generator(train_test: str=VAL_TRAIN, batch_size: int=BATCH) -> Generator:
-    assert train_test in (VAL_TRAIN, VAL_TEST)
+def dataset_generator(train_test: str=KEY_TRAIN, batch_size: int=BATCH) -> Generator:
+    assert train_test in (KEY_TRAIN, KEY_VAL, KEY_TEST)
     assert 0 < batch_size
 
     dataset: list[dict]= extract_ds_annotation_split(
@@ -786,7 +777,6 @@ if __name__=='__main__':
     for a_ds_element in ds_train:
         output.append({
             KEY_GID: a_ds_element[KEY_GID],
-            KEY_PFOLDER_FROM: a_ds_element[KEY_PFOLDER_FROM].name,
             KEY_PFOLDER: a_ds_element[KEY_PFOLDER],
             KEY_LANDMARK: a_ds_element[KEY_LANDMARK],
         })
@@ -795,7 +785,6 @@ if __name__=='__main__':
     for a_ds_element in ds_test:
         output.append({
             KEY_GID: a_ds_element[KEY_GID],
-            KEY_PFOLDER_FROM: a_ds_element[KEY_PFOLDER_FROM].name,
             KEY_PFOLDER: a_ds_element[KEY_PFOLDER],
             KEY_LANDMARK: a_ds_element[KEY_LANDMARK],
         })
