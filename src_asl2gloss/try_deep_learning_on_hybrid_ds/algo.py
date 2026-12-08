@@ -727,12 +727,12 @@ def calculate_steps(train_test: str=KEY_TRAIN, batch_size: int=BATCH) -> int:
     return ceil(quantity_elements / batch_size)
 
 
-def dataset_generator(train_test: str=KEY_TRAIN, batch_size: int=BATCH) -> Generator:
-    assert train_test in (KEY_TRAIN, KEY_VAL, KEY_TEST)
+def dataset_generator(split: str=KEY_TRAIN, batch_size: int=BATCH) -> Generator:
+    assert split in (KEY_TRAIN, KEY_VAL, KEY_TEST)
     assert 0 < batch_size
 
     dataset: list[dict]= extract_ds_annotation_split(
-        split=train_test,
+        split=split,
         q_pervideo_notstrict=Q_PERVIDEO_NOTSTRICT,
         show_dist=False,
     )
