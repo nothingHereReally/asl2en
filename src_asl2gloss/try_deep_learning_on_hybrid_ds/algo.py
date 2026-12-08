@@ -16,6 +16,7 @@ from .constant import (
     KEY_GID,
     KEY_PFOLDER,
     KEY_LANDMARK,
+    LANDMARK_DIR,
     LANDMARK_SHAPE,
 
     LABELS_PATH,
