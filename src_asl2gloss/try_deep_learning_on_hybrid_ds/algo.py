@@ -20,6 +20,8 @@ from .constant import (
     LANDMARK_SHAPE,
 
     LABELS_PATH,
+    Q_PERVID_NS_TEST,
+    Q_PERVID_NS_VAL,
     Q_W_FACE,
     Q_W_POSE,
     Q_W_HAND,
@@ -767,36 +769,26 @@ def dataset_generator(
 
 
 if __name__=='__main__':
-    pass
-    '''
     ds_train: list[dict]= extract_ds_annotation_split(
-        split=VAL_TRAIN,
-        q_pervideo_notstrict=Q_PERVIDEO_NOTSTRICT,
+        split=KEY_TRAIN,
+        q_pervideo_notstrict=Q_PERVID_NS_TRAIN,
+        show_dist=True,
+    )
+    ds_val: list[dict]= extract_ds_annotation_split(
+        split=KEY_VAL,
+        q_pervideo_notstrict=Q_PERVID_NS_VAL,
         show_dist=True,
     )
     ds_test: list[dict]= extract_ds_annotation_split(
-        split=VAL_TEST,
-        q_pervideo_notstrict=Q_PERVIDEO_NOTSTRICT,
+        split=KEY_TEST,
+        q_pervideo_notstrict=Q_PERVID_NS_TEST,
         show_dist=True,
     )
-    output: list[dict]= []
-    for a_ds_element in ds_train:
-        output.append({
-            KEY_GID: a_ds_element[KEY_GID],
-            KEY_PFOLDER: a_ds_element[KEY_PFOLDER],
-            KEY_LANDMARK: a_ds_element[KEY_LANDMARK],
-        })
-    ds_train= output
-    output= []
-    for a_ds_element in ds_test:
-        output.append({
-            KEY_GID: a_ds_element[KEY_GID],
-            KEY_PFOLDER: a_ds_element[KEY_PFOLDER],
-            KEY_LANDMARK: a_ds_element[KEY_LANDMARK],
-        })
-    ds_test= output
+    '''
     with open('/tmp/ds_train_flatten.json', 'w') as f:
         writeJson(ds_train, f, indent=4)
+    with open('/tmp/ds_val_flatten.json', 'w') as f:
+        writeJson(ds_val, f, indent=4)
     with open('/tmp/ds_test_flatten.json', 'w') as f:
         writeJson(ds_test, f, indent=4)
     '''
