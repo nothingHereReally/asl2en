@@ -510,31 +510,27 @@ def extract_ds_annotation_split(
     if show_dist:
         print(f"---- dataset {split} -- elements(obeys QUANTITY_FRAME) count ----")
     for a_gloss in DS_ANNOTATIONS:
-        q_elements_per_g: int= -1
-        if 0 < q_pervideo_notstrict:
-            q_elements_per_g= q_pervideo_notstrict*len(a_gloss[split])
-
         ds_elements_per_gloss: list[dict]= []
         ds_elements_notused: list[dict]= []
         pergloss_pervideo_count: list[int]= []
         for a_video in a_gloss[split]:
-            tmp_elements_a_video: list[dict]= []
+            elements_a_video: list[dict]= []
             if len(a_video[KEY_LANDMARK]) < QUANTITY_FRAME:
                 q_added: int= 0
 
                 # part 1
                 elements: list[dict]= q_lessthan_p1_padding(a_video, q_frame=QUANTITY_FRAME)
-                tmp_elements_a_video.extend(elements)
+                elements_a_video.extend(elements)
                 q_added+= len(elements)
 
                 # part 2
                 elements= q_lessthan_p2_spread_n_fill(a_video, q_frame=QUANTITY_FRAME)
-                tmp_elements_a_video.extend(elements)
+                elements_a_video.extend(elements)
                 q_added+= len(elements)
 
                 # part 3
                 elements= q_lessthan_p3_spread(a_video, q_frame=QUANTITY_FRAME)
-                tmp_elements_a_video.extend(elements)
+                elements_a_video.extend(elements)
                 q_added+= len(elements)
 
                 if q_added < min_element_count_on_video:
@@ -543,7 +539,7 @@ def extract_ds_annotation_split(
             elif len(a_video[KEY_LANDMARK]) == QUANTITY_FRAME:
                 # part 4
                 elements: list[dict]= q_equalto_p4_little_rest(a_video, q_frame=QUANTITY_FRAME)
-                tmp_elements_a_video.extend(elements)
+                elements_a_video.extend(elements)
 
                 if len(elements) < min_element_count_on_video:
                     min_element_count_on_video= len(elements)
@@ -551,20 +547,20 @@ def extract_ds_annotation_split(
             else:
                 # part 5
                 elements: list[dict]= q_greaterthan_p5_g_multiples(a_video, q_frame=QUANTITY_FRAME)
-                tmp_elements_a_video.extend(elements)
+                elements_a_video.extend(elements)
 
                 if QUANTITY_FRAME*2 <= len(a_video[KEY_LANDMARK]):
                     # part 6
                     elements= q_greaterthan_or_equal2x_p6_normal_n_speedup_half(a_video, q_frame=QUANTITY_FRAME)
-                    tmp_elements_a_video.extend(elements)
+                    elements_a_video.extend(elements)
 
                     # part 7
                     elements= q_greaterthan_or_equal2x_p7_normal_n_speedup_2third(a_video, q_frame=QUANTITY_FRAME)
-                    tmp_elements_a_video.extend(elements)
+                    elements_a_video.extend(elements)
 
                 # part 8
                 elements= q_greaterthan_p8_continues(a_video, q_frame=QUANTITY_FRAME)
-                tmp_elements_a_video.extend(elements)
+                elements_a_video.extend(elements)
 
                 if len(elements) < min_element_count_on_video:
                     min_element_count_on_video= len(elements)
@@ -572,23 +568,22 @@ def extract_ds_annotation_split(
 
 
             if 0 < q_pervideo_notstrict:
-                if len(tmp_elements_a_video) <= q_pervideo_notstrict:
-                    ds_elements_per_gloss.extend(tmp_elements_a_video)
+                if len(elements_a_video) <= q_pervideo_notstrict:
+                    ds_elements_per_gloss.extend(elements_a_video)
                 else:
-                    ds_elements_per_gloss.extend(tmp_elements_a_video[:q_pervideo_notstrict])
-                    ds_elements_notused.extend(tmp_elements_a_video[q_pervideo_notstrict:])
+                    ds_elements_per_gloss.extend(elements_a_video[:q_pervideo_notstrict])
+                    ds_elements_notused.extend(elements_a_video[   q_pervideo_notstrict:])
             else:
-                ds_elements_per_gloss.extend(tmp_elements_a_video)
+                ds_elements_per_gloss.extend(elements_a_video)
 
 
         if 0 < q_pervideo_notstrict:
             # -- fill missing due2target --> q_elements_per_g, ie. elements per gloss
             # due2above only appends int(q_pervideo_notstrict) or less than int(q_pervideo_notstrict)
-            assert 0 < q_elements_per_g
-
+            q_elements_per_g: int= q_pervideo_notstrict*len(a_gloss[split])
             if len(ds_elements_per_gloss) < q_elements_per_g:
                 q_missing_elements: int= q_elements_per_g -len(ds_elements_per_gloss)
-                assert q_missing_elements <= len(ds_elements_notused) # due2mandatory enough dataset
+                assert q_missing_elements <= len(ds_elements_notused), f"please set less q_pervideo {q_pervideo_notstrict}" # due2mandatory enough dataset
 
                 ds_elements_per_gloss.extend(ds_elements_notused[:q_missing_elements])
             assert len(ds_elements_per_gloss) == q_elements_per_g
