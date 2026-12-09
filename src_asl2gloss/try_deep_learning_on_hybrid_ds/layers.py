@@ -1,8 +1,6 @@
-from keras.src.activations.activations import ReLU
-from keras.src.layers import Dense, Input, LayerNormalization, MultiHeadAttention, Layer
-from keras.src.activations import softmax
-from keras.src import ops
-from keras.src.saving import register_keras_serializable
+from keras.layers import Dense, Input, LayerNormalization, MultiHeadAttention, Layer
+from keras import ops
+from keras.saving import register_keras_serializable
 from typing import Any
 
 
@@ -58,11 +56,11 @@ class EncoderTransformer( Layer ):
         self.normAfterMHA= LayerNormalization()
         self.ann= Dense(
             units=self.ann_units,
-            activation=ReLU(negative_slope=0.0, max_value=256.0, threshold=0.0),
+            activation='relu'
         )
         self.annBringBackShape= Dense(
             units=d_model,
-            activation=ReLU(negative_slope=0.0, max_value=256.0, threshold=0.0),
+            activation='relu'
         )
         self.normAfterAnn= LayerNormalization()
     def call(self, data_input):
@@ -239,4 +237,4 @@ x= NTimesEncoderTransformer(
     name='multi_encoder_in_sequence',
 )(x)
 ann= AttentionPooling()(x)
-layer_out= Dense(LEN_GLOSS, activation=softmax, name='batch_class')(ann)
+layer_out= Dense(LEN_GLOSS, activation='softmax', name='batch_class')(ann)
