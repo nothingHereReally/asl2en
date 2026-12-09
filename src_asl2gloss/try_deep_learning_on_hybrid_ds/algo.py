@@ -20,6 +20,8 @@ from .constant import (
     LANDMARK_SHAPE,
 
     LABELS_PATH,
+    LM_IDX_LEFT_ARM_TIP,
+    LM_IDX_RIGHT_ARM_TIP,
     Q_PERVID_NS_TEST,
     Q_PERVID_NS_VAL,
     Q_W_FACE,
@@ -682,7 +684,26 @@ def loadnpfiles(annotation: dict) -> list[np.ndarray]:
             LANDMARK_DIR /annotation[KEY_PFOLDER] /an_img_detail[KEY_FILE],
             'rb',
         ) as f:
-            output.append(np.load(f))
+            an_img_landmarks: np.ndarray= np.load(f)
+            assert an_img_landmarks.shape == (86, 2)
+            if not an_img_detail[KEY_LHAND]:
+                an_img_landmarks[
+                    Q_W_FACE+Q_W_POSE:
+                    Q_W_FACE+Q_W_POSE+Q_W_HAND,
+                    :
+                ]= (
+                    float(an_img_landmarks[LM_IDX_LEFT_ARM_TIP][0]),
+                    float(an_img_landmarks[LM_IDX_LEFT_ARM_TIP][1]),
+                )
+            if not an_img_detail[KEY_RHAND]:
+                an_img_landmarks[
+                    Q_W_FACE+Q_W_POSE+Q_W_HAND:,
+                    :
+                ]= (
+                    float(an_img_landmarks[LM_IDX_RIGHT_ARM_TIP][0]),
+                    float(an_img_landmarks[LM_IDX_RIGHT_ARM_TIP][1]),
+                )
+            output.append(an_img_landmarks)
 
     return output
 
