@@ -76,6 +76,10 @@ LM_IDX_RIGHT_SHOULDER: int = 37
 LM_IDX_LEFT_HIP: int       = 42
 LM_IDX_RIGHT_HIP: int      = 43
 # -----------------------------
+# -- tip of arm
+LM_IDX_LEFT_ARM_TIP:  int= 40
+LM_IDX_RIGHT_ARM_TIP: int= 41
+# -----------------------------
 # -- index finger from hands
 LM_IDX_LEFT_INDEXF_TIP: int= 52
 LM_IDX_RIGHT_INDEXF_TIP:int= 73
