@@ -1,0 +1,157 @@
+---- dataset val -- elements(obeys QUANTITY_FRAME) count ----
+-- gloss( book ) -- quantity elements max: 62 --(to)--> 18
+    001: 30
+    002: 32
+
+-- gloss( drink ) -- quantity elements max: 63 --(to)--> 18
+    001: 49
+    002: 14
+
+-- gloss( computer ) -- quantity elements max: 54 --(to)--> 18
+    001: 18
+    002: 36
+
+-- gloss( before ) -- quantity elements max: 70 --(to)--> 18
+    001: 38
+    002: 32
+
+-- gloss( chair ) -- quantity elements max: 32 --(to)--> 18
+    001: 14
+    002: 18
+
+-- gloss( go ) -- quantity elements max: 675 --(to)--> 18
+    001: 32
+    002: 643
+
+-- gloss( clothes ) -- quantity elements max: 491 --(to)--> 18
+    001: 467
+    002: 24
+
+-- gloss( who ) -- quantity elements max: 74 --(to)--> 18
+    001: 37
+    002: 37
+
+-- gloss( candy ) -- quantity elements max: 65 --(to)--> 18
+    001: 49
+    002: 16
+
+-- gloss( cousin ) -- quantity elements max: 44 --(to)--> 18
+    001: 8
+    002: 36
+
+-- gloss( mine_my ) -- quantity elements max: 68 --(to)--> 18
+    001: 33
+    002: 35
+
+-- gloss( me ) -- quantity elements max: 34 --(to)--> 18
+    001: 22
+    002: 12
+
+-- gloss( stomach ) -- quantity elements max: 55 --(to)--> 18
+    001: 35
+    002: 20
+
+-- gloss( have ) -- quantity elements max: 20 --(to)--> 18
+    001: 12
+    002: 8
+
+-- gloss( need ) -- quantity elements max: 1052 --(to)--> 18
+    001: 409
+    002: 643
+
+-- gloss( see ) -- quantity elements max: 42 --(to)--> 18
+    001: 8
+    002: 34
+
+-- gloss( feel ) -- quantity elements max: 54 --(to)--> 18
+    001: 27
+    002: 27
+
+-- gloss( hurt ) -- quantity elements max: 1046 --(to)--> 18
+    001: 523
+    002: 523
+
+-- gloss( fever ) -- quantity elements max: 54 --(to)--> 18
+    001: 20
+    002: 34
+
+-- gloss( dizzy ) -- quantity elements max: 766 --(to)--> 18
+    001: 758
+    002: 8
+
+-- gloss( headache ) -- quantity elements max: 62 --(to)--> 18
+    001: 33
+    002: 29
+
+-- gloss( doctor ) -- quantity elements max: 98 --(to)--> 18
+    001: 49
+    002: 49
+
+-- gloss( body ) -- quantity elements max: 65 --(to)--> 18
+    001: 32
+    002: 33
+
+-- gloss( ear ) -- quantity elements max: 39 --(to)--> 18
+    001: 8
+    002: 31
+
+-- gloss( eyes ) -- quantity elements max: 62 --(to)--> 18
+    001: 32
+    002: 30
+
+-- gloss( head ) -- quantity elements max: 56 --(to)--> 18
+    001: 27
+    002: 29
+
+-- gloss( nose ) -- quantity elements max: 61 --(to)--> 18
+    001: 34
+    002: 27
+
+-- gloss( chin ) -- quantity elements max: 18 --(to)--> 18
+    001: 14
+    002: 4
+
+-- gloss( gum ) -- quantity elements max: 72 --(to)--> 18
+    001: 37
+    002: 35
+
+-- gloss( mouth ) -- quantity elements max: 70 --(to)--> 18
+    001: 46
+    002: 24
+
+-- gloss( neck ) -- quantity elements max: 67 --(to)--> 18
+    001: 49
+    002: 18
+
+-- gloss( tongue ) -- quantity elements max: 64 --(to)--> 18
+    001: 30
+    002: 34
+
+-- gloss( arm ) -- quantity elements max: 59 --(to)--> 18
+    001: 30
+    002: 29
+
+-- gloss( finger ) -- quantity elements max: 39 --(to)--> 18
+    001: 6
+    002: 33
+
+-- gloss( hands ) -- quantity elements max: 57 --(to)--> 18
+    001: 29
+    002: 28
+
+-- gloss( heart ) -- quantity elements max: 32 --(to)--> 18
+    001: 10
+    002: 22
+
+-- gloss( lungs ) -- quantity elements max: 51 --(to)--> 18
+    001: 14
+    002: 37
+
+-- gloss( shoulder ) -- quantity elements max: 67 --(to)--> 18
+    001: 30
+    002: 37
+
+------------------------
+minimum elements count on a gloss: 18
+minimum elements count on a video: 4
+------------------------
