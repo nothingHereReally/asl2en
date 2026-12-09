@@ -29,7 +29,9 @@ KEY_POSE:     str= 'pose'
 KEY_LHAND:    str= 'left_hand'
 KEY_RHAND:    str= 'right_hand'
 
-Q_PERVIDEO_NOTSTRICT: int= 18  # TODO: to revise after q_imgs<QF, q_imgs==QF, q_imgs>QF
+Q_PERVID_NS_TRAIN: int= 18
+Q_PERVID_NS_VAL:   int=  9
+Q_PERVID_NS_TEST:  int= 18
 QUANTITY_FRAME:       int= 25
 
 WORTHY_FACE_IDX: tuple[int, ...]= (
@@ -106,9 +108,9 @@ def load_dataset_annotations(trim_train: bool=True) -> list[dict]:
     return dataset_annotations
 
 
-DS_ANNOTATIONS: list[dict]= load_dataset_annotations(trim_train=True)
-STEPS_TRAIN: int= ceil(len(DS_ANNOTATIONS) *Q_PERVIDEO_NOTSTRICT*Q_TRAIN / BATCH)
-STEPS_VAL:   int= ceil(len(DS_ANNOTATIONS) *Q_PERVIDEO_NOTSTRICT*Q_VAL   / BATCH)
+DS_ANNOTATIONS: list[dict]= load_dataset_annotations(trim_train=False)
+STEPS_TRAIN: int= ceil(len(DS_ANNOTATIONS) *Q_PERVID_NS_TRAIN*Q_TRAIN / BATCH)
+STEPS_VAL:   int= ceil(len(DS_ANNOTATIONS) *Q_PERVID_NS_VAL*Q_VAL     / BATCH)
 LEN_GLOSS:   int= len(DS_ANNOTATIONS)
 
 
