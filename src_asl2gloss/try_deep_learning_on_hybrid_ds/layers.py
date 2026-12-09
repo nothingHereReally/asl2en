@@ -233,7 +233,7 @@ x= NTimesEncoderTransformer(
     key_dim=8,
     value_dim=8,
     dropout=0.1,
-    ann_units=16,
+    ann_units=21,
     name='multi_encoder_in_sequence',
 )(x)
 ann= AttentionPooling()(x)
