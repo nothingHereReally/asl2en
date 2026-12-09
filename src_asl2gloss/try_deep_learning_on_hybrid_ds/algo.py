@@ -545,26 +545,32 @@ def extract_ds_annotation_split(
                     min_element_count_on_video= len(elements)
                 pergloss_pervideo_count.append(len(elements))
             else:
+                q_added: int= 0
+
                 # part 5
                 elements: list[dict]= q_greaterthan_p5_g_multiples(a_video, q_frame=QUANTITY_FRAME)
                 elements_on_a_video.extend(elements)
+                q_added+= len(elements)
 
                 if QUANTITY_FRAME*2 <= len(a_video[KEY_LANDMARK]):
                     # part 6
                     elements= q_greaterthan_or_equal2x_p6_normal_n_speedup_half(a_video, q_frame=QUANTITY_FRAME)
                     elements_on_a_video.extend(elements)
+                    q_added+= len(elements)
 
                     # part 7
                     elements= q_greaterthan_or_equal2x_p7_normal_n_speedup_2third(a_video, q_frame=QUANTITY_FRAME)
                     elements_on_a_video.extend(elements)
+                    q_added+= len(elements)
 
                 # part 8
                 elements= q_greaterthan_p8_continues(a_video, q_frame=QUANTITY_FRAME)
                 elements_on_a_video.extend(elements)
+                q_added+= len(elements)
 
-                if len(elements) < min_element_count_on_video:
-                    min_element_count_on_video= len(elements)
-                pergloss_pervideo_count.append(len(elements))
+                if q_added < min_element_count_on_video:
+                    min_element_count_on_video= q_added
+                pergloss_pervideo_count.append(q_added)
 
 
             if 0 < q_pervideo_notstrict:
