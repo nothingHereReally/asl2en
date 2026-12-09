@@ -740,11 +740,11 @@ def from86extract87andflip(annotation: dict) -> list[np.ndarray]:
             output[1, idx, 86, 0]= 0.0
 
     return [output[0], output[1]]
-def calculate_steps(train_test: str=KEY_TRAIN, q_pervid: int=Q_PERVID_NS_TRAIN, batch_size: int=BATCH) -> int:
-    assert train_test in (KEY_TRAIN, KEY_VAL, KEY_TEST)
+def calculate_steps(split: str=KEY_TRAIN, q_pervid: int=Q_PERVID_NS_TRAIN, batch_size: int=BATCH) -> int:
+    assert split in (KEY_TRAIN, KEY_VAL, KEY_TEST)
 
     quantity_elements: int= len(extract_ds_annotation_split(
-        split=train_test,
+        split=split,
         q_pervideo_notstrict=q_pervid,
         show_dist=False,
     ))
