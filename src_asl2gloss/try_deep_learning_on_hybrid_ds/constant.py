@@ -108,7 +108,7 @@ def load_dataset_annotations(trim_train: bool=True) -> list[dict]:
     return dataset_annotations
 
 
-DS_ANNOTATIONS: list[dict]= load_dataset_annotations(trim_train=False)
+DS_ANNOTATIONS: list[dict]= load_dataset_annotations(trim_train=True)
 STEPS_TRAIN: int= ceil(len(DS_ANNOTATIONS) *Q_PERVID_NS_TRAIN*Q_TRAIN / BATCH)
 STEPS_VAL:   int= ceil(len(DS_ANNOTATIONS) *Q_PERVID_NS_VAL*Q_VAL     / BATCH)
 LEN_GLOSS:   int= len(DS_ANNOTATIONS)
