@@ -28,7 +28,7 @@ from .constant import (
     KEY_LHAND,
     KEY_RHAND,
 
-    Q_PERVIDEO_NOTSTRICT,
+    Q_PERVID_NS_TRAIN,
     QUANTITY_FRAME,
 
     KEY_TRAIN,
@@ -716,25 +716,29 @@ def from86extract87andflip(annotation: dict) -> list[np.ndarray]:
             output[1, idx, 86, 0]= 0.0
 
     return [output[0], output[1]]
-def calculate_steps(train_test: str=KEY_TRAIN, batch_size: int=BATCH) -> int:
+def calculate_steps(train_test: str=KEY_TRAIN, q_pervid: int=Q_PERVID_NS_TRAIN, batch_size: int=BATCH) -> int:
     assert train_test in (KEY_TRAIN, KEY_VAL, KEY_TEST)
 
     quantity_elements: int= len(extract_ds_annotation_split(
         split=train_test,
-        q_pervideo_notstrict=Q_PERVIDEO_NOTSTRICT,
+        q_pervideo_notstrict=q_pervid,
         show_dist=False,
     ))
 
     return ceil(quantity_elements / batch_size)
 
 
-def dataset_generator(split: str=KEY_TRAIN, batch_size: int=BATCH) -> Generator:
+def dataset_generator(
+    split: str=KEY_TRAIN,
+    q_pervideo_notstrict: int=Q_PERVID_NS_TRAIN,
+    batch_size: int=BATCH,
+) -> Generator:
     assert split in (KEY_TRAIN, KEY_VAL, KEY_TEST)
     assert 0 < batch_size
 
     dataset: list[dict]= extract_ds_annotation_split(
         split=split,
-        q_pervideo_notstrict=Q_PERVIDEO_NOTSTRICT,
+        q_pervideo_notstrict=q_pervideo_notstrict,
         show_dist=False,
     )
     dataset_idxs: list[int]= list(range(len(dataset)))
