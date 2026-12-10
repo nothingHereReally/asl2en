@@ -43,3 +43,4 @@ Restoring model weights from the end of the best epoch: 5.
 Quantity images --> 25
 Quantity categories --> 38
 model( --> aslvid2gloss_v83.keras <-- )
+--> took about 17 minutes 7s seconds
