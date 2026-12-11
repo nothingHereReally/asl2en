@@ -1357,7 +1357,7 @@ def main():
         validation_steps=calculate_steps(KEY_VAL, -1),
         validation_freq=1
     )
-    model_file_name: str= "aslvid2gloss_v85.keras"
+    model_file_name: str= "aslvid2gloss_v83.keras"
     print(f"Quantity images --> {model.input_shape[1]}")
     print(f"Quantity categories --> {model.output_shape[-1]}")
     print(f"model( --> {model_file_name} <-- )")
