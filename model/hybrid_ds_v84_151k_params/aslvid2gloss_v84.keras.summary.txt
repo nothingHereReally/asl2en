@@ -1,0 +1,50 @@
+model v84
+-- 8 videos for train, and on a video all DS elements
+
+
+Model: "functional"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Layer (type)                         ┃ Output Shape                ┃         Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ batch_vid (InputLayer)               │ (None, 25, 87, 2)           │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ extract_features (ExtractFeatures)   │ (None, 25, 120)             │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ multi_encoder_in_sequence            │ (None, 25, 120)             │         146,772 │
+│ (NTimesEncoderTransformer)           │                             │                 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ attention_pooling (AttentionPooling) │ (None, 120)                 │             121 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ batch_class (Dense)                  │ (None, 38)                  │           4,598 │
+└──────────────────────────────────────┴─────────────────────────────┴─────────────────┘
+ Total params: 151,491 (591.76 KB)
+ Trainable params: 151,491 (591.76 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/20
+1087/1087 ━━━━━━━━━━━━━━━━━━━━ 121s 94ms/step - accuracy: 0.6642 - loss: 1.3126 - val_accuracy: 0.7464 - val_loss: 0.9185 - learning_rate: 1.0000e-04
+Epoch 2/20
+1087/1087 ━━━━━━━━━━━━━━━━━━━━ 98s 90ms/step - accuracy: 0.9382 - loss: 0.2798 - val_accuracy: 0.8959 - val_loss: 0.5418 - learning_rate: 1.0000e-04
+Epoch 3/20
+1087/1087 ━━━━━━━━━━━━━━━━━━━━ 0s 68ms/step - accuracy: 0.9753 - loss: 0.1304
+Epoch 3: ReduceLROnPlateau reducing learning rate to 9.999999747378752e-06.
+1087/1087 ━━━━━━━━━━━━━━━━━━━━ 99s 91ms/step - accuracy: 0.9753 - loss: 0.1304 - val_accuracy: 0.8415 - val_loss: 0.4656 - learning_rate: 1.0000e-04
+Epoch 4/20
+1087/1087 ━━━━━━━━━━━━━━━━━━━━ 102s 94ms/step - accuracy: 0.9943 - loss: 0.0668 - val_accuracy: 0.9480 - val_loss: 0.3093 - learning_rate: 1.0000e-05
+Epoch 5/20
+1087/1087 ━━━━━━━━━━━━━━━━━━━━ 104s 96ms/step - accuracy: 0.9952 - loss: 0.0600 - val_accuracy: 0.9490 - val_loss: 0.2957 - learning_rate: 1.0000e-05
+Epoch 6/20
+1087/1087 ━━━━━━━━━━━━━━━━━━━━ 0s 66ms/step - accuracy: 0.9957 - loss: 0.0538
+Epoch 6: ReduceLROnPlateau reducing learning rate to 9.999999747378752e-07.
+1087/1087 ━━━━━━━━━━━━━━━━━━━━ 109s 101ms/step - accuracy: 0.9957 - loss: 0.0538 - val_accuracy: 0.9495 - val_loss: 0.2829 - learning_rate: 1.0000e-05
+Epoch 7/20
+1087/1087 ━━━━━━━━━━━━━━━━━━━━ 119s 110ms/step - accuracy: 0.9967 - loss: 0.0486 - val_accuracy: 0.9520 - val_loss: 0.2850 - learning_rate: 1.0000e-06
+Epoch 8/20
+1087/1087 ━━━━━━━━━━━━━━━━━━━━ 0s 60ms/step - accuracy: 0.9967 - loss: 0.0478
+Epoch 8: ReduceLROnPlateau reducing learning rate to 9.999999974752428e-08.
+1087/1087 ━━━━━━━━━━━━━━━━━━━━ 138s 127ms/step - accuracy: 0.9967 - loss: 0.0478 - val_accuracy: 0.9520 - val_loss: 0.2878 - learning_rate: 1.0000e-06
+Epoch 8: early stopping
+Restoring model weights from the end of the best epoch: 6.
+Quantity images --> 25
+Quantity categories --> 38
+model( --> aslvid2gloss_v83.keras <-- )
+--> took about 15 minutes 15 seconds
