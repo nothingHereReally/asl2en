@@ -531,3 +531,6 @@ model/hybrid_ds_v84_151k_params/tfboard_logs/validation/events.out.tfevents.1796
 model/hybrid_ds_v85_146k_params/tfboard_logs/validation/events.out.tfevents.1796890055.doxob.30930.1.v2 filter=lfs diff=lfs merge=lfs -text
 model/hybrid_ds_v85_146k_params/aslvid2gloss_v84.keras filter=lfs diff=lfs merge=lfs -text
 model/hybrid_ds_v85_146k_params/tfboard_logs/train/events.out.tfevents.1796890008.doxob.30930.0.v2 filter=lfs diff=lfs merge=lfs -text
+model/hybrid_ds_v85_151k_params/aslvid2gloss_v85.keras filter=lfs diff=lfs merge=lfs -text
+model/hybrid_ds_v85_151k_params/tfboard_logs/train/events.out.tfevents.1796890820.doxob.62654.0.v2 filter=lfs diff=lfs merge=lfs -text
+model/hybrid_ds_v85_151k_params/tfboard_logs/validation/events.out.tfevents.1796890861.doxob.62654.1.v2 filter=lfs diff=lfs merge=lfs -text
