@@ -46,7 +46,7 @@ Epoch 8: early stopping
 Restoring model weights from the end of the best epoch: 6.
 Quantity images --> 25
 Quantity categories --> 38
-model( --> aslvid2gloss_v83.keras <-- )
+model( --> aslvid2gloss_v84.keras <-- )
 --> took about 15 minutes 15 seconds
 
 
@@ -1353,7 +1353,7 @@ def main():
         validation_steps=calculate_steps(KEY_VAL, -1),
         validation_freq=1
     )
-    model_file_name: str= "aslvid2gloss_v85.keras"
+    model_file_name: str= "aslvid2gloss_v84.keras"
     print(f"Quantity images --> {model.input_shape[1]}")
     print(f"Quantity categories --> {model.output_shape[-1]}")
     print(f"model( --> {model_file_name} <-- )")
