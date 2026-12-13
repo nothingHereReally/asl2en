@@ -829,6 +829,82 @@ def flatten_and_check_dataset(dataset: list[dict], split: str) -> list[dict]:
                 KEY_LANDMARK: a_video[KEY_LANDMARK],
             })
     return output
+def extract1per_video_ds_annotation_split(
+    dataset: list[dict],
+    split: str,
+    q_frame: int,
+) -> list[dict]:
+    '''
+    for each video only 1 dataset element be extracted
+    -----------------------
+    returns list[dict] of [
+        {
+            KEY_GID: int,
+            KEY_PFOLDER: str,
+            KEY_LANDMARK: [ -- length of KEY_LANDMARK --> QUANTITY_FRAME
+                {
+                    KEY_FILE: str,
+                    KEY_FACE: bool,
+                    KEY_POSE: bool,
+                    KEY_LHAND: bool,
+                    KEY_RHAND: bool,
+                },
+                ...
+            ]
+        }
+    ]
+    '''
+    # assert split in (KEY_TRAIN, KEY_VAL, KEY_TEST), due2already check on dataset_generator(...)
+
+    output: list[dict]= []
+    for a_gloss in dataset:
+        ds_elements_per_gloss: list[dict]= []
+        for a_video in a_gloss[split]:
+            elements_on_a_video: list[dict]= []
+            if len(a_video[KEY_LANDMARK]) < q_frame:
+                # # part 1
+                # elements: list[dict]= q_lessthan_p1_padding(a_video, q_frame=q_frame)
+                # elements_on_a_video.extend(elements)
+                # q_added+= len(elements)
+
+                # part 2
+                elements= q_lessthan_p2_spread_n_fill(a_video, q_frame=q_frame)
+                elements_on_a_video.extend([ elements[0] ])
+
+                # # part 3
+                # elements= q_lessthan_p3_spread(a_video, q_frame=q_frame)
+                # elements_on_a_video.extend(elements)
+                # q_added+= len(elements)
+
+            elif len(a_video[KEY_LANDMARK]) == q_frame:
+                # part 4
+                elements: list[dict]= q_equalto_p4_little_rest(a_video, q_frame=q_frame)
+                elements_on_a_video.extend([ elements[0] ])
+
+            else:
+                # # part 5
+                # elements: list[dict]= q_greaterthan_p5_g_multiples(a_video, q_frame=q_frame)
+                # elements_on_a_video.extend(elements)
+                #
+                # if q_frame*2 <= len(a_video[KEY_LANDMARK]):
+                #     # part 6
+                #     elements= q_greaterthan_or_equal2x_p6_normal_n_speedup_half(a_video, q_frame=q_frame)
+                #     elements_on_a_video.extend(elements)
+                #
+                #     # part 7
+                #     elements= q_greaterthan_or_equal2x_p7_normal_n_speedup_2third(a_video, q_frame=q_frame)
+                #     elements_on_a_video.extend(elements)
+
+                # part 8
+                elements: list[dict]= q_greaterthan_p8_continues(a_video, q_frame=q_frame)
+                elements_on_a_video.extend([ elements[0] ])
+            ds_elements_per_gloss.extend(elements_on_a_video)
+        output.append({
+            KEY_G: a_gloss[KEY_G],
+            split: ds_elements_per_gloss,
+        })
+
+    return flatten_and_check_dataset(output, split)
 def extract2mimic_live_ds_annotation_split(
     dataset: list[dict],
     split: str,
