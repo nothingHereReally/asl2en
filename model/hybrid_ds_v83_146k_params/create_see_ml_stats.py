@@ -829,6 +829,144 @@ def flatten_and_check_dataset(dataset: list[dict], split: str) -> list[dict]:
                 KEY_LANDMARK: a_video[KEY_LANDMARK],
             })
     return output
+def extract2mimic_live_ds_annotation_split(
+    dataset: list[dict],
+    split: str,
+    q_frame: int,
+    q_pervideo_notstrict: int,
+    show_dist: bool=False,
+) -> list[dict]:
+    '''
+    if q_pervideo_notstrict is -1, then use all elements on train XOR test
+    -----------------------
+    returns list[dict] of [
+        {
+            KEY_GID: int,
+            KEY_PFOLDER: str,
+            KEY_LANDMARK: [ -- length of KEY_LANDMARK --> QUANTITY_FRAME
+                {
+                    KEY_FILE: str,
+                    KEY_FACE: bool,
+                    KEY_POSE: bool,
+                    KEY_LHAND: bool,
+                    KEY_RHAND: bool,
+                },
+                ...
+            ]
+        }
+    ]
+    '''
+    # assert split in (KEY_TRAIN, KEY_VAL, KEY_TEST), due2already check on dataset_generator(...)
+    assert q_pervideo_notstrict == -1 or 0 < q_pervideo_notstrict
+
+    output: list[dict]= []
+    min_element_count_on_gloss: int= 99_999_999
+    min_element_count_on_video: int= 99_999_999
+    if show_dist:
+        print(f"---- dataset {split} -- elements(obeys QUANTITY_FRAME) count ----")
+    for a_gloss in dataset:
+        ds_elements_per_gloss: list[dict]= []
+        ds_elements_notused: list[dict]= []
+        pergloss_pervideo_count: list[int]= []
+        for a_video in a_gloss[split]:
+            elements_on_a_video: list[dict]= []
+            if len(a_video[KEY_LANDMARK]) < q_frame:
+                q_added: int= 0
+
+                # # part 1
+                # elements: list[dict]= q_lessthan_p1_padding(a_video, q_frame=q_frame)
+                # elements_on_a_video.extend(elements)
+                # q_added+= len(elements)
+
+                # part 2
+                elements= q_lessthan_p2_spread_n_fill(a_video, q_frame=q_frame)
+                elements_on_a_video.extend(elements)
+                q_added+= len(elements)
+
+                # # part 3
+                # elements= q_lessthan_p3_spread(a_video, q_frame=q_frame)
+                # elements_on_a_video.extend(elements)
+                # q_added+= len(elements)
+
+                if q_added < min_element_count_on_video:
+                    min_element_count_on_video= q_added
+                pergloss_pervideo_count.append(q_added)
+            elif len(a_video[KEY_LANDMARK]) == q_frame:
+                # part 4
+                elements: list[dict]= q_equalto_p4_little_rest(a_video, q_frame=q_frame)
+                elements_on_a_video.extend(elements)
+
+                if len(elements) < min_element_count_on_video:
+                    min_element_count_on_video= len(elements)
+                pergloss_pervideo_count.append(len(elements))
+            else:
+                q_added: int= 0
+
+                # # part 5
+                # elements: list[dict]= q_greaterthan_p5_g_multiples(a_video, q_frame=q_frame)
+                # elements_on_a_video.extend(elements)
+                # q_added+= len(elements)
+                #
+                # if q_frame*2 <= len(a_video[KEY_LANDMARK]):
+                #     # part 6
+                #     elements= q_greaterthan_or_equal2x_p6_normal_n_speedup_half(a_video, q_frame=q_frame)
+                #     elements_on_a_video.extend(elements)
+                #     q_added+= len(elements)
+                #
+                #     # part 7
+                #     elements= q_greaterthan_or_equal2x_p7_normal_n_speedup_2third(a_video, q_frame=q_frame)
+                #     elements_on_a_video.extend(elements)
+                #     q_added+= len(elements)
+
+                # part 8
+                elements= q_greaterthan_p8_continues(a_video, q_frame=q_frame)
+                elements_on_a_video.extend(elements)
+                q_added+= len(elements)
+
+                if q_added < min_element_count_on_video:
+                    min_element_count_on_video= q_added
+                pergloss_pervideo_count.append(q_added)
+
+
+            if 0 < q_pervideo_notstrict:
+                if len(elements_on_a_video) <= q_pervideo_notstrict:
+                    ds_elements_per_gloss.extend(elements_on_a_video)
+                else:
+                    ds_elements_per_gloss.extend(elements_on_a_video[:q_pervideo_notstrict])
+                    ds_elements_notused.extend(elements_on_a_video[   q_pervideo_notstrict:])
+            else:
+                ds_elements_per_gloss.extend(elements_on_a_video)
+
+
+        if 0 < q_pervideo_notstrict:
+            # -- fill missing due2target --> q_elements_per_g, ie. elements per gloss
+            # due2above only appends int(q_pervideo_notstrict) or less than int(q_pervideo_notstrict)
+            q_elements_per_g: int= q_pervideo_notstrict*len(a_gloss[split])
+            if len(ds_elements_per_gloss) < q_elements_per_g:
+                q_missing_elements: int= q_elements_per_g -len(ds_elements_per_gloss)
+                assert q_missing_elements <= len(ds_elements_notused), f"please set less q_pervideo {q_pervideo_notstrict}" # due2mandatory enough dataset
+
+                ds_elements_per_gloss.extend(ds_elements_notused[:q_missing_elements])
+            assert len(ds_elements_per_gloss) == q_elements_per_g
+        output.append({
+            KEY_G: a_gloss[KEY_G],
+            split: ds_elements_per_gloss,
+        })
+
+        if show_dist:
+            print(f"-- gloss( {output[-1][KEY_G]} ) -- quantity elements max: {sum(pergloss_pervideo_count)} --(to)--> {len(output[-1][split])}")
+            for idx_video, elements_count_on_a_video in enumerate(pergloss_pervideo_count):
+                print(f"    {str(idx_video+1).zfill(3)}: {elements_count_on_a_video}")
+            print()
+            if len(output[-1][split]) < min_element_count_on_gloss:
+                min_element_count_on_gloss= len(output[-1][split])
+    if show_dist:
+        print('------------------------')
+        print(f"minimum elements count on a gloss: {min_element_count_on_gloss}")
+        print(f"minimum elements count on a video: {min_element_count_on_video}")
+        print('------------------------')
+
+    return flatten_and_check_dataset(output, split)
 def extract_ds_annotation_split(
     dataset: list[dict],
     split: str,
