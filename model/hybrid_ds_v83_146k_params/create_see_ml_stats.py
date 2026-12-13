@@ -1489,4 +1489,28 @@ def main() -> None:
 
 
 if __name__=='__main__':
+    '''
+    -------------------------
+    ---- train ----
+    accuracy on train: 99.25987 %
+    precision on train: 99.26574 %
+    recall on train: 99.25987 %
+    f1_score on train: 99.25014 %
+
+
+    -------------------------
+    ---- val ----
+    accuracy on val: 86.18421 %
+    precision on val: 86.04263 %
+    recall on val: 86.18421 %
+    f1_score on val: 85.15672 %
+
+
+    -------------------------
+    ---- test ----
+    accuracy on test: 89.37135 %
+    precision on test: 90.12143 %
+    recall on test: 89.37135 %
+    f1_score on test: 88.92462 %
+    '''
     main()
