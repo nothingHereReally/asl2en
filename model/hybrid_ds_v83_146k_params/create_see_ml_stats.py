@@ -1650,56 +1650,128 @@ def main() -> None:
     )
 
 
-    ds_train_annotations: list[dict]= extract_ds_annotation_split(
-        dataset=ds_annotations,
-        split=KEY_TRAIN,
-        q_pervideo_notstrict=Q_PERVID_NS_TRAIN,
-        show_dist=False,
-    )
-    ds_val_annotations: list[dict]= extract_ds_annotation_split(
-        dataset=ds_annotations,
-        split=KEY_VAL,
-        q_pervideo_notstrict=Q_PERVID_NS_VAL,
-        show_dist=False,
-    )
-    ds_test_annotations: list[dict]= extract_ds_annotation_split(
-        dataset=ds_annotations,
-        split=KEY_TEST,
-        q_pervideo_notstrict=Q_PERVID_NS_TEST,
-        show_dist=False,
-    )
+    ds_annotations_diff: dict= {
+        'only1per_video': {
+            KEY_TRAIN: extract1per_video_ds_annotation_split(
+                dataset=ds_annotations,
+                split=KEY_TRAIN,
+                q_frame=QUANTITY_FRAME,
+            ),
+            KEY_VAL: extract1per_video_ds_annotation_split(
+                dataset=ds_annotations,
+                split=KEY_VAL,
+                q_frame=QUANTITY_FRAME,
+            ),
+            KEY_TEST: extract1per_video_ds_annotation_split(
+                dataset=ds_annotations,
+                split=KEY_TEST,
+                q_frame=QUANTITY_FRAME,
+            ),
+        },
+        'mimic_live4many': {
+            KEY_TRAIN: extract2mimic_live4many_ds_annotation_split(
+                dataset=ds_annotations,
+                split=KEY_TRAIN,
+                q_frame=QUANTITY_FRAME,
+                q_pervideo_notstrict=9,
+                show_dist=False,
+            ),
+            KEY_VAL: extract2mimic_live4many_ds_annotation_split(
+                dataset=ds_annotations,
+                split=KEY_VAL,
+                q_frame=QUANTITY_FRAME,
+                q_pervideo_notstrict=4,
+                show_dist=False,
+            ),
+            KEY_TEST: extract2mimic_live4many_ds_annotation_split(
+                dataset=ds_annotations,
+                split=KEY_TEST,
+                q_frame=QUANTITY_FRAME,
+                q_pervideo_notstrict=10,
+                show_dist=False,
+            ),
+        },
+        'ds_extractor': {
+            KEY_TRAIN: extract_ds_annotation_split(
+                dataset=ds_annotations,
+                split=KEY_TRAIN,
+                q_pervideo_notstrict=Q_PERVID_NS_TRAIN,
+                show_dist=False,
+            ),
+            KEY_VAL: extract_ds_annotation_split(
+                dataset=ds_annotations,
+                split=KEY_VAL,
+                q_pervideo_notstrict=Q_PERVID_NS_VAL,
+                show_dist=False,
+            ),
+            KEY_TEST: extract_ds_annotation_split(
+                dataset=ds_annotations,
+                split=KEY_TEST,
+                q_pervideo_notstrict=Q_PERVID_NS_TEST,
+                show_dist=False,
+            ),
+        }
+    }
     model= load_model(str(MODEL_PATH))
     with open(LABEL_PATH, 'r') as f:
         labels: list[str]= loadJson(f)
-    actual_y_train, pred_y_train= model_prediction(model, ds_train_annotations)
-    actual_y_val, pred_y_val    = model_prediction(model, ds_val_annotations)
-    actual_y_test, pred_y_test  = model_prediction(model, ds_test_annotations)
+    results: dict= {
+        'only1per_video': {
+            KEY_TRAIN: model_prediction(
+                model,
+                ds_annotations_diff['only1per_video'][KEY_TRAIN],
+            ),
+            KEY_VAL: model_prediction(
+                model,
+                ds_annotations_diff['only1per_video'][KEY_VAL],
+            ),
+            KEY_TEST: model_prediction(
+                model,
+                ds_annotations_diff['only1per_video'][KEY_TEST],
+            ),
+        },
+        'mimic_live4many': {
+            KEY_TRAIN: model_prediction(
+                model,
+                ds_annotations_diff['mimic_live4many'][KEY_TRAIN],
+            ),
+            KEY_VAL: model_prediction(
+                model,
+                ds_annotations_diff['mimic_live4many'][KEY_VAL],
+            ),
+            KEY_TEST: model_prediction(
+                model,
+                ds_annotations_diff['mimic_live4many'][KEY_TEST],
+            ),
+        },
+        'ds_extractor': {
+            KEY_TRAIN: model_prediction(
+                model,
+                ds_annotations_diff['ds_extractor'][KEY_TRAIN],
+            ),
+            KEY_VAL: model_prediction(
+                model,
+                ds_annotations_diff['ds_extractor'][KEY_VAL],
+            ),
+            KEY_TEST: model_prediction(
+                model,
+                ds_annotations_diff['ds_extractor'][KEY_TEST],
+            ),
+        },
+    }
 
 
-    save_stats(
-        split=KEY_TRAIN,
-        y_true=np.array(actual_y_train),
-        y_pred=np.array(pred_y_train),
-        labels=labels,
-        untill=len(labels),
-        create_files=True,
-    )
-    save_stats(
-        split=KEY_VAL,
-        y_true=np.array(actual_y_val),
-        y_pred=np.array(pred_y_val),
-        labels=labels,
-        untill=len(labels),
-        create_files=True,
-    )
-    save_stats(
-        split=KEY_TEST,
-        y_true=np.array(actual_y_test),
-        y_pred=np.array(pred_y_test),
-        labels=labels,
-        untill=len(labels),
-        create_files=True,
-    )
+    for a_key, a_value in results.items():
+        for a_split in (KEY_TRAIN, KEY_VAL, KEY_TEST):
+            actual_y_val, pred_y_val= a_value[a_split]
+            save_stats(
+                split=f"{a_key}_{a_split}",
+                y_true=np.array(actual_y_val),
+                y_pred=np.array(pred_y_val),
+                labels=labels,
+                untill=len(labels),
+                create_files=True,
+            )
 
 
 if __name__=='__main__':
