@@ -591,3 +591,4 @@ model/hybrid_ds_v85_151k_params/ml_stats_image/only1per_video_test_confusion_mat
 model/hybrid_ds_v85_151k_params/ml_stats_image/ds_extractor_test_confusion_matrix.png filter=lfs diff=lfs merge=lfs -text
 model/hybrid_ds_v85_151k_params/ml_stats_image/mimic_live4many_val_confusion_matrix.png filter=lfs diff=lfs merge=lfs -text
 model/hybrid_ds_v85_151k_params/ml_stats_image/only1per_video_train_confusion_matrix.png filter=lfs diff=lfs merge=lfs -text
+model/mp_holistic_lm_2026_12_14__f16.task filter=lfs diff=lfs merge=lfs -text
