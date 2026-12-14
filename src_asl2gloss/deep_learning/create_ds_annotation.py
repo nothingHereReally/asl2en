@@ -3352,7 +3352,7 @@ def blah() -> None:
             (Q_TRAIN,   Q_VAL,   Q_TEST)
         ):
             q_vids: int= len(a_gloss[a_split])
-            assert q_vids <= min_q, f'err: {a_gloss[KEY_G]} {a_split} has {q_vids}, should be atleast {min_q}'
+            assert min_q <= q_vids, f'err: {a_gloss[KEY_G]} {a_split} has {q_vids}, should be atleast {min_q}'
             for a_video in a_gloss[a_split]:
                 if not (VIDEO_DIR /a_video[KEY_FILE]).exists():
                     print(f"Not exists -> {a_gloss[KEY_G]} -> {a_video[KEY_FILE]}")
