@@ -3347,7 +3347,12 @@ def blah() -> None:
     print('-------------------')
     print('-------------------')
     for a_gloss in VIDEO_LIST:
-        for a_split in (KEY_TRAIN, KEY_VAL, KEY_TEST):
+        for a_split, min_q in zip(
+            (KEY_TRAIN, KEY_VAL, KEY_TEST),
+            (Q_TRAIN,   Q_VAL,   Q_TEST)
+        ):
+            q_vids: int= len(a_gloss[a_split])
+            assert q_vids <= min_q, f'err: {a_gloss[KEY_G]} {a_split} has {q_vids}, should be atleast {min_q}'
             for a_video in a_gloss[a_split]:
                 if not (VIDEO_DIR /a_video[KEY_FILE]).exists():
                     print(f"Not exists -> {a_gloss[KEY_G]} -> {a_video[KEY_FILE]}")
