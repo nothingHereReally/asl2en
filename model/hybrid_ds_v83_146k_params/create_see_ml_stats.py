@@ -1777,26 +1777,74 @@ def main() -> None:
 if __name__=='__main__':
     '''
     -------------------------
-    ---- train ----
-    accuracy on train: 99.25987 %
-    precision on train: 99.26574 %
-    recall on train: 99.25987 %
-    f1_score on train: 99.25014 %
+    ---- only1per_video_train ----
+    accuracy on only1per_video_train: 98.19079 %
+    precision on only1per_video_train: 98.29033 %
+    recall on only1per_video_train: 98.19079 %
+    f1_score on only1per_video_train: 98.13552 %
 
 
     -------------------------
-    ---- val ----
-    accuracy on val: 86.18421 %
-    precision on val: 86.04263 %
-    recall on val: 86.18421 %
-    f1_score on val: 85.15672 %
+    ---- only1per_video_val ----
+    accuracy on only1per_video_val: 84.86842 %
+    precision on only1per_video_val: 85.14411 %
+    recall on only1per_video_val: 84.86842 %
+    f1_score on only1per_video_val: 83.67035 %
 
 
     -------------------------
-    ---- test ----
-    accuracy on test: 89.37135 %
-    precision on test: 90.12143 %
-    recall on test: 89.37135 %
-    f1_score on test: 88.92462 %
+    ---- only1per_video_test ----
+    accuracy on only1per_video_test: 90.26316 %
+    precision on only1per_video_test: 91.05506 %
+    recall on only1per_video_test: 90.26316 %
+    f1_score on only1per_video_test: 90.04504 %
+
+
+    -------------------------
+    ---- mimic_live4many_train ----
+    accuracy on mimic_live4many_train: 99.32383 %
+    precision on mimic_live4many_train: 99.34094 %
+    recall on mimic_live4many_train: 99.32383 %
+    f1_score on mimic_live4many_train: 99.31680 %
+
+
+    -------------------------
+    ---- mimic_live4many_val ----
+    accuracy on mimic_live4many_val: 84.86842 %
+    precision on mimic_live4many_val: 85.18480 %
+    recall on mimic_live4many_val: 84.86842 %
+    f1_score on mimic_live4many_val: 83.65126 %
+
+
+    -------------------------
+    ---- mimic_live4many_test ----
+    accuracy on mimic_live4many_test: 89.89474 %
+    precision on mimic_live4many_test: 90.70401 %
+    recall on mimic_live4many_test: 89.89474 %
+    f1_score on mimic_live4many_test: 89.60913 %
+
+
+    -------------------------
+    ---- ds_extractor_train ----
+    accuracy on ds_extractor_train: 99.25987 %
+    precision on ds_extractor_train: 99.26574 %
+    recall on ds_extractor_train: 99.25987 %
+    f1_score on ds_extractor_train: 99.25014 %
+
+
+    -------------------------
+    ---- ds_extractor_val ----
+    accuracy on ds_extractor_val: 86.18421 %
+    precision on ds_extractor_val: 86.04263 %
+    recall on ds_extractor_val: 86.18421 %
+    f1_score on ds_extractor_val: 85.15672 %
+
+
+    -------------------------
+    ---- ds_extractor_test ----
+    accuracy on ds_extractor_test: 89.37135 %
+    precision on ds_extractor_test: 90.12143 %
+    recall on ds_extractor_test: 89.37135 %
+    f1_score on ds_extractor_test: 88.92462 %
     '''
     main()
