@@ -80,7 +80,7 @@ VIDEO_LIST: list[dict]= [
             {KEY_FILE: "07078.mp4", KEY_IMGSTART:  38, KEY_IMGEND:  58, KEY_P_ID: "18",},
             {KEY_FILE: "07079.mp4", KEY_IMGSTART:  43, KEY_IMGEND:  58, KEY_P_ID: "49",},
             {KEY_FILE: "07080.mp4", KEY_IMGSTART:  57, KEY_IMGEND:  76, KEY_P_ID: "18",},
-            {KEY_FILE: "07081.mp4", KEY_IMGSTART:  65, KEY_IMGEND:  85, KEY_P_ID: "18",},
+            {KEY_FILE: "07081.mp4", KEY_IMGSTART:  39, KEY_IMGEND:  60, KEY_P_ID: "18",},
             {KEY_FILE: "07082.mp4", KEY_IMGSTART:  39, KEY_IMGEND:  58, KEY_P_ID: "18",},
             {KEY_FILE: "07083.mp4", KEY_IMGSTART:  47, KEY_IMGEND:  66, KEY_P_ID: "18",},
             {KEY_FILE: "07084.mp4", KEY_IMGSTART:  45, KEY_IMGEND:  68, KEY_P_ID: "18",},
