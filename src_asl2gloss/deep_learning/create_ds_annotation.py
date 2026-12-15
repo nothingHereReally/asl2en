@@ -657,7 +657,7 @@ VIDEO_LIST: list[dict]= [
         ],
     },
     {
-        KEY_G: 'mine_my',
+        KEY_G: 'my',
         KEY_TRAIN: [
             {KEY_FILE: "37471.mp4",                     KEY_IMGSTART:   1, KEY_IMGEND:  40, KEY_P_ID: "13",},
             {KEY_FILE: "36140.mp4",                     KEY_IMGSTART:   1, KEY_IMGEND:  42, KEY_P_ID: "13",},
