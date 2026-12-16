@@ -81,8 +81,8 @@ VIDEO_LIST: list[dict]= [
             {KEY_FILE: "07079.mp4",                    KEY_IMGSTART:  57, KEY_IMGEND:  78, KEY_P_ID: "49",},
             {KEY_FILE: "07080.mp4",                    KEY_IMGSTART:  64, KEY_IMGEND:  90, KEY_P_ID: "18",},
             {KEY_FILE: "07081.mp4",                    KEY_IMGSTART:  39, KEY_IMGEND:  60, KEY_P_ID: "18",},
-            {KEY_FILE: "07082.mp4",                    KEY_IMGSTART:  39, KEY_IMGEND:  58, KEY_P_ID: "18",},
-            {KEY_FILE: "07083.mp4",                    KEY_IMGSTART:  47, KEY_IMGEND:  66, KEY_P_ID: "18",},
+            {KEY_FILE: "07082.mp4",                    KEY_IMGSTART:  46, KEY_IMGEND:  67, KEY_P_ID: "18",},
+            {KEY_FILE: "07083.mp4",                    KEY_IMGSTART:  59, KEY_IMGEND:  83, KEY_P_ID: "18",},
             {KEY_FILE: "07084.mp4",                    KEY_IMGSTART:  45, KEY_IMGEND:  68, KEY_P_ID: "18",},
             {KEY_FILE: "26739488577485493-BOOK.mp4",   KEY_IMGSTART:  30, KEY_IMGEND:  52, KEY_P_ID: "P40",},
             {KEY_FILE: "8093798343741647-BOOK.mp4",    KEY_IMGSTART:  18, KEY_IMGEND:  40, KEY_P_ID: "P7",}, # not good
@@ -93,7 +93,7 @@ VIDEO_LIST: list[dict]= [
             {KEY_FILE: "13472212573182674-BOOK.mp4",   KEY_IMGSTART:  10, KEY_IMGEND:  36, KEY_P_ID: "P14",},
             {KEY_FILE: "9959161578599864-BOOK.mp4",    KEY_IMGSTART:  28, KEY_IMGEND:  52, KEY_P_ID: "P10",},
             {KEY_FILE: "5770462994666947-BOOK.mp4",    KEY_IMGSTART:  11, KEY_IMGEND:  36, KEY_P_ID: "P31",},
-            {KEY_FILE: "11275273156810672-BOOK.mp4",   KEY_IMGSTART:  51, KEY_IMGEND:  75, KEY_P_ID: "P33",},
+            {KEY_FILE: "11275273156810672-BOOK.mp4",   KEY_IMGSTART:  51, KEY_IMGEND:  97, KEY_P_ID: "P33",},
             {KEY_FILE: "32682862970131943-BOOK.mp4",   KEY_IMGSTART:  10, KEY_IMGEND:  30, KEY_P_ID: "P29",},
             {KEY_FILE: "35577698333107777-BOOK.mp4",   KEY_IMGSTART:  14, KEY_IMGEND:  19, KEY_P_ID: "P11",},
             {KEY_FILE: "4865367417269335-BOOK.mp4",    KEY_IMGSTART:  16, KEY_IMGEND:  40, KEY_P_ID: "P30",},
@@ -114,7 +114,7 @@ VIDEO_LIST: list[dict]= [
             {KEY_FILE: "29872450360285696-BOOK.mp4",   KEY_IMGSTART:  10, KEY_IMGEND:  21, KEY_P_ID: "P22",},
             {KEY_FILE: "7868496581211555-BOOK.mp4",    KEY_IMGSTART:  15, KEY_IMGEND:  29, KEY_P_ID: "P17",},
             {KEY_FILE: "4195318114915252-BOOK.mp4",    KEY_IMGSTART:  51, KEY_IMGEND:  92, KEY_P_ID: "P9",},
-            {KEY_FILE: "16644724898055996-BOOK.mp4",   KEY_IMGSTART:  32, KEY_IMGEND:  59, KEY_P_ID: "P9",},
+            {KEY_FILE: "16644724898055996-BOOK.mp4",   KEY_IMGSTART:  35, KEY_IMGEND:  59, KEY_P_ID: "P9",},
         ],
         KEY_VAL: [
             {KEY_FILE: "07069.mp4", KEY_IMGSTART:  10, KEY_IMGEND:  25, KEY_P_ID: "31",},
