@@ -362,12 +362,6 @@ VIDEO_LIST: list[dict]= [
             {KEY_FILE: "24971.mp4",                   KEY_IMGSTART:  21, KEY_IMGEND:  39, KEY_P_ID: "65",},
             {KEY_FILE: "24965.mp4",                   KEY_IMGSTART:  17, KEY_IMGEND:  37, KEY_P_ID: "65",},
             {KEY_FILE: "68292.mp4",                   KEY_IMGSTART:  19, KEY_IMGEND:  38, KEY_P_ID: "113",},
-            {KEY_FILE: "24960.mp4",                   KEY_IMGSTART:   1, KEY_IMGEND:  45, KEY_P_ID: "10",}, # not good
-            {KEY_FILE: "24961.mp4",                   KEY_IMGSTART:   1, KEY_IMGEND:  45, KEY_P_ID: "10",}, # not good
-            {KEY_FILE: "24962.mp4",                   KEY_IMGSTART:   1, KEY_IMGEND:  42, KEY_P_ID: "10",}, # not good
-            {KEY_FILE: "24972.mp4",                   KEY_IMGSTART:  10, KEY_IMGEND:  45, KEY_P_ID: "25",},
-            {KEY_FILE: "24950.mp4",                   KEY_IMGSTART:   1, KEY_IMGEND:  55, KEY_P_ID: "14",}, # not good
-            {KEY_FILE: "24952.mp4",                   KEY_IMGSTART:   1, KEY_IMGEND:  33, KEY_P_ID: "10",}, # not good
             {KEY_FILE: "5363852654946244-GO.mp4",     KEY_IMGSTART:  28, KEY_IMGEND:  56, KEY_P_ID: "P40",},
             {KEY_FILE: "2290456408074184-GO.mp4",     KEY_IMGSTART:  11, KEY_IMGEND:  39, KEY_P_ID: "P14",},
             {KEY_FILE: "47175728440552755-GO.mp4",    KEY_IMGSTART:  16, KEY_IMGEND:  60, KEY_P_ID: "P34",},
