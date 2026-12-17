@@ -305,7 +305,6 @@ VIDEO_LIST: list[dict]= [
             {KEY_FILE: "09867.mp4",                       KEY_IMGSTART:  23, KEY_IMGEND:  45, KEY_P_ID: "72",},
             {KEY_FILE: "09856.mp4",                       KEY_IMGSTART:  41, KEY_IMGEND:  45, KEY_P_ID: "65",},
             {KEY_FILE: "4163191601306442-CHAIR.mp4",      KEY_IMGSTART:  31, KEY_IMGEND:  67, KEY_P_ID: "P40",},
-            {KEY_FILE: "17659395377249743-CHAIR.mp4",     KEY_IMGSTART:  51, KEY_IMGEND:  91, KEY_P_ID: "P7",},
             {KEY_FILE: "06332710786774087-CHAIR.mp4",     KEY_IMGSTART:   9, KEY_IMGEND:  42, KEY_P_ID: "P37",},
             {KEY_FILE: "8018668876575192-CHAIR.mp4",      KEY_IMGSTART:   2, KEY_IMGEND:  97, KEY_P_ID: "P51",},
             {KEY_FILE: "2550058561972437-CHAIR.mp4",      KEY_IMGSTART:  40, KEY_IMGEND: 220, KEY_P_ID: "P46",},
