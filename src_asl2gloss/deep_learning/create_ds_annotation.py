@@ -3191,44 +3191,15 @@ def get_median_quantity_imgs(annotations: list[dict], show_dist: bool=False) -> 
     return median(sorted(all_q_imgs_on_given_vids))
 
 
-def blah() -> None:
-    print('-------------------')
-    print('-------------------')
-    print('-------------------')
-    print('checking file exist')
-    print('-------------------')
-    print('-------------------')
-    print('-------------------')
-    for a_gloss in VIDEO_LIST:
-        for a_split, min_q in zip(
-            (KEY_TRAIN, KEY_VAL, KEY_TEST),
-            (Q_TRAIN,   Q_VAL,   Q_TEST)
-        ):
-            q_vids: int= len(a_gloss[a_split])
-            assert min_q <= q_vids, f'err: {a_gloss[KEY_G]} {a_split} has {q_vids}, should be atleast {min_q}'
-            for a_video in a_gloss[a_split]:
-                if not (VIDEO_DIR /a_video[KEY_FILE]).exists():
-                    print(f"Not exists -> {a_gloss[KEY_G]} -> {a_video[KEY_FILE]}")
-    print('-------------------')
-    print('-------------------')
-    print('-------------------')
-    print('-- done checking file exist --')
-    print('-------------------')
-    print('-------------------')
-    print('-------------------')
-    print(len(VIDEO_LIST))
-
-
 def main() -> None:
-    blah()
-    # if do_all_files_exist(False):
-    #     create_video_annotations()
-    #     # create_startend_video_annotations()
-    #     # check_images_n_hands()
-    #     # show_videos_fps_distribution()
-    #     # show_videos_quantity_imgs_distribution()
-    # else:
-    #     do_all_files_exist(True)
+    if do_all_files_exist(False):
+        # create_video_annotations()
+        # create_startend_video_annotations()
+        # check_images_n_hands()
+        # show_videos_fps_distribution()
+        show_videos_quantity_imgs_distribution()
+    else:
+        do_all_files_exist(True)
 if __name__=="__main__":
     main()
     '''
